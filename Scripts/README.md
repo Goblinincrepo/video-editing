@@ -21,6 +21,13 @@ For a requested cleanup, start with spelling, punctuation and paragraph breaks. 
 - Use a short question when it exposes a real problem. Answer immediately, then explain the mechanic. Cut sentences that only announce the explanation or repeat the result.
 - Keep the strongest practical detail when tightening a paragraph. If an effect needs enough attack speed to chain, preserve that condition even when the rest of the explanation gets shorter.
 
+## Explain the reasoning
+
+- Tie each recommendation to a viewer goal. Turn abstract criteria into practical questions. How often do you have to stop moving? How much gear does it take to clear comfortably?
+- Explain what a familiar benchmark measures and where it falls short. If an advantage stops mattering past a threshold, say what decides the choice from there.
+- Compare alternatives directly. Explain shared mechanics once, then focus on what changes, what each option gives up and who would prefer it.
+- Give close calls and surprising conclusions more room. Keep supplied jokes and personal anecdotes near the point they illustrate. Never invent firsthand experience.
+
 ## Choose the format
 
 Open with the topic and what viewers will learn. Organize each section around a question, show the evidence or demonstration, and explain the practical takeaway. Close when the main question is answered. Use only the format guidance that fits the brief.
@@ -52,9 +59,12 @@ For an unranked roundup, close briefly. Point to creator links, ask what viewers
 | --- | --- | --- | --- |
 | Tutorial | State the goal and prerequisites. | Walk through the steps and show how to check each result. | Explain how to confirm success. |
 | Analysis or opinion | Pose the question. | Weigh evidence, tradeoffs and uncertainty. | Give the supported conclusion. |
-| [Tier list](Rankings.md) | Explain what the ranking rewards and why. | Signal tier changes aloud. Compare close picks on the deciding tradeoff. | Finish with the requested takeaway or sign-off. |
 | Single build | Show what the build does and who should play it. | Explain the loop, minimum setup, rotation, failure points and upgrades in that order. | Give the first thing to check if the loop breaks. |
 | Patch update | Lead with the change that affects the most players in scope. | Compare old and new behavior, then give the practical adjustment. Separate confirmed changes from predictions. | Tell viewers what to change first. |
+
+### Rankings and tier lists
+
+State the goal, criteria and tie-breaker before the first pick. Explain how exceptions or outliers affect placement. Announce tier changes aloud. When ranking groups and individual picks, distinguish the strongest group from the strongest single option. Explain why a runner-up loses even where it excels. Check the count, order and tier transitions against the brief.
 
 ## Before recording
 

@@ -8,7 +8,7 @@ Use this template for new scripts. Keep a supplied spoken draft in its existing 
 - Format, language, target runtime and supporting sources
 - Optional details from the brief, such as presenter preferences, game version, sponsor terms or footage credits
 
-For [ranked videos](Rankings.md), record the ranking goal, criteria, tie-breaker, order and any exceptions. For groups with multiple picks, note what each runner-up does better and why it still loses.
+For [ranked videos](README.md#rankings-and-tier-lists), record the ranking goal, criteria, tie-breaker, order and any exceptions. For groups with multiple picks, note what each runner-up does better and why it still loses.
 
 ## Spoken draft
 
