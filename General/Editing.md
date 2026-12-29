@@ -1,17 +1,17 @@
 # Goblin Inc · ARPG video editing guide
 
-Use this guide for Sanctum’s build roundups, tier lists and endgame guides. The latest project brief and the recorded delivery take priority.
+Apply these defaults to Goblin Inc videos. Use build labels, facecam, tooltips and sponsor cues only where relevant. The latest project brief and the recorded delivery take priority.
 
 ## Editing priorities
 
 1. Let viewers see how the build plays as early as possible.
 2. Keep the commentary natural. A small stumble is preferable to an audible jump cut.
-3. Show the actual item, skill or passive as Sanctum explains it. Give viewers enough time to read and compare related effects.
+3. Show the actual item, skill or passive as the presenter explains it. Give viewers enough time to read and compare related effects.
 4. Keep the build and footage creator easy to identify.
 
 ## Opening and framing
 
-- Start with Sanctum full screen for roughly **2–3 seconds**, then cut to gameplay with his facecam in the bottom left.
+- When using facecam, start with the presenter full screen for roughly **2–3 seconds**, then cut to gameplay with their facecam in the bottom left.
 - Use an exciting gameplay clip as a teaser. Credit the creator when the footage starts. Hold back the build title until the formal introduction.
 - Once the build is introduced, keep its name and class or ascendancy visible in the upper left for the entire section. Use a large, bold uppercase class name with a smaller italic build name underneath. Warm off-white or muted gold lettering against a dark gradient works well.
 - On a change of source, briefly show the incoming creator’s name prominently in the center with a red YouTube play icon and high-contrast text. Check the spelling against the channel. Credit each variant separately when two creators share one build.
@@ -30,10 +30,10 @@ For short sources, keep the creator’s video playing under the commentary and t
 
 ## Tooltip timing and layout
 
-Use the [D4](../D4/Editing.md) or [PoE2](../PoE2/Editing.md) guide for current tooltip sources.
+Use the [D4](D4/Editing.md) or [PoE2](PoE2/Editing.md) guide for current tooltip sources.
 
-- **Trigger by meaning.** Show the tooltip when the explanation starts, even if Sanctum never says the node’s name.
-- **Pair every item with its granted skill.** Check the “Grants Skill” line on the actual item. Show the item first and bring in the skill alongside it within about half a second, even when Sanctum never names the skill. Keep both readable together. Apply the same rule to ascendancy nodes that grant skills.
+- **Trigger by meaning.** Show the tooltip when the explanation starts, even if the presenter never says the node’s name.
+- **Pair every item with its granted skill.** Check the “Grants Skill” line on the actual item. Show the item first and bring in the skill alongside it within about half a second, even when the presenter never names the skill. Keep both readable together. Apply the same rule to ascendancy nodes that grant skills.
 - **Add, don’t replace.** When related effects are mentioned in quick succession, keep the first tooltip visible and add the next one alongside it.
 - **Hold through the explanation.** If the same item comes up again a few seconds later, keep it on screen continuously. Avoid blinking it off between clauses or restarting its entrance.
 - **Keep positions stable.** Plan space for the whole group before the first screenshot appears. Stack short cards down the right. For tall pairs, put one on each side, keeping the left one between the title and facecam.

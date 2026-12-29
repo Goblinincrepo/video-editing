@@ -1,49 +1,39 @@
 # [Working title]
 
-## Writer’s brief · remove before recording
+## Brief · remove before recording
 
-- Game, patch or season, audience, language, format and runtime including ads
-- Count, order, selection criteria and viewer question
-- Each pick’s full spoken name, creator pronunciation, source link and relevant footage
-- Enabling mechanic, required conditions, practical use, cost or drawback
-- Sanctum’s verdict, confidence, humor to preserve and untested ideas
-- Sponsor obligations, exact placements, approved lines, asset lengths and closing request
+- Topic, audience, viewer question and intended takeaway
+- Format, language, target runtime and supporting sources
+- Optional details from the brief, such as presenter preferences, game version, sponsor terms or footage credits
 
-## Recording draft · build roundup
+## Spoken draft
 
-Replace the prompts with spoken paragraphs. Remove unused sections. Keep only production directions in brackets. For other formats, follow the [writing guide](README.md).
+Replace prompts with natural speech. Repeat the section as needed. Remove unused prompts. Use the [writing guide](README.md) for format-specific advice.
 
-### Intro
+### Opening
 
-{Greet viewers, introduce Sanctum and Goblin Inc, and give the patch context and topic. Include the sponsor acknowledgment here only if requested.}
+{Introduce the topic and give viewers a reason to keep watching. Include a personal introduction only when supplied and appropriate.}
 
-{Explain why these builds made the list, whether order matters and what viewers can contribute.}
+### [Section title]
 
-### Pick {number}
+{Make the point. Explain or demonstrate how it works. Give the practical consequence, including any condition that changes the result.}
 
-{Say the full build name and creator in one sentence. Give the verdict or the key interaction.}
-
-{Explain the trigger and result. Include any requirement that would make the build fail if missed. Connect it to what the player does or sees.}
-
-{Add a useful tradeoff, personal take or bridge if it earns its place. Repeat for the remaining picks. For variants, identify both creators and explain when you would choose each.}
-
-### Optional sponsor break · move to the approved position
-
-{Speak the handoff or approved read.}
-
-[INSERT — approved asset and duration, if prerecorded]
+{If another section follows, connect it to the viewer’s next question.}
 
 ### Closing
 
-{Point to the creator links and ask one short question about the list.}
+{Answer the opening question. Add a relevant next step, viewer question or sign-off if appropriate.}
 
-[REMINDER — only at the contracted position]
+## Optional production cues
 
-{Sign off in one line.}
+Move approved cues to their exact positions in the draft. Delete this section before recording.
 
-## Notes · do not record
+[VISUAL — spoken trigger, asset and removal cue]
 
-- Creator links in order, name checks and patch sources
-- Unverified mechanics, alternative setups and questions for Sanctum
-- Spoken word count, WPM, timed inserts and total runtime
-- Recording version and changes awaiting approval
+[SPONSOR — approved placement, asset or read, duration and return cue]
+
+## Review notes · do not record
+
+- Sources, credits, unresolved facts and questions for the team
+- Spoken word count, narration pace, timed inserts and total runtime
+- Recording version and outstanding approvals

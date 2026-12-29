@@ -1,12 +1,12 @@
 # Edit sheet · [video title]
 
-Copy this file for each video. Remove unused rows. Use a new cut ID for each review, for example PoE2_Ritualist_v03. Keep earlier review copies until approval.
+Copy this file for each video. Remove unused rows. Use a new cut ID for each review, for example Topic_v03. Keep earlier review copies until approval.
 
 ## Brief
 
 | Field | Decision |
 | --- | --- |
-| Game, patch or season, audience | |
+| Topic, audience, game or version if relevant | |
 | Format, ranking rules and target runtime including ads | |
 | Approved script, voiceover and camera filenames | |
 | Sponsor asset, exact spoken cue, duration and reminder | |
@@ -31,7 +31,7 @@ For a single-frame issue include the exact frame and timeline fps. For pacing, m
 
 ## Handoff
 
-- [ ] Check names, patch, gameplay rights, tooltip sources and creator links.
+- [ ] Check names, rights and credits. Verify version-specific details and tooltip sources where relevant.
 - [ ] Watch the opening, one dense fight and every sponsor boundary with headphones. Check labels at phone size.
 - [ ] Record the approved filename, duration, actual stream settings and decode result.
 - [ ] Attach final chapters, credits, thumbnail direction and any unresolved exceptions.

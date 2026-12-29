@@ -1,12 +1,12 @@
 # Goblin Inc | ARPG video editing guide
 
-Use this guide when editing Sanctum’s **Diablo 4**, **Path of Exile 2** and other ARPG videos. It covers build guides, top picks, ranked tier lists, patch updates and farming guides. The current brief and Sanctum’s latest feedback take priority.
+Use this guide when editing the presenter’s **Diablo 4**, **Path of Exile 2** and other ARPG videos. It covers build guides, top picks, ranked tier lists, patch updates and farming guides. The current brief and the presenter’s latest feedback take priority.
 
 **Visual reference** — [Goblin Inc’s Diablo 4 tier list](https://www.youtube.com/watch?v=HXwp7j7LdkA). Around 6:48, look at the creator introduction, upper-left typography and lower-left facecam. Follow the rules below for persistent credits and grouped tooltips.
 
 ## 1. Establish the brief
 
-Before cutting, identify the game, season or patch, audience, video format, recording files, footage sources and any sponsor cues. Use the approved script as a map and the final voiceover for timing. Follow what Sanctum actually says when he goes off script.
+Before cutting, identify the game, version if relevant, audience, video format, recording files, footage sources and any sponsor cues. Use the approved script as a map and the final voiceover for timing. Follow what the presenter actually says when they go off script.
 
 | Video format | What the viewer needs on screen |
 | --- | --- |
@@ -20,7 +20,7 @@ If a runtime target is specified, include the actual length of the sponsor clips
 
 ## 2. Open quickly
 
-- Start with Sanctum full screen for roughly **2–3 seconds**, then switch to compelling gameplay with his facecam in the bottom left.
+- Start with the presenter full screen for roughly **2–3 seconds**, then switch to compelling gameplay with their facecam in the bottom left.
 - Pick a teaser that demonstrates the point of this video. Show a fast pack clear, a boss kill, a skill interaction or a farming payoff.
 - Credit outside footage as soon as it appears. During a teaser, hold back the build name and rank until the formal introduction.
 - Get straight to the subject. For a roundup, say whether the list is ranked and briefly explain the selection criteria. Give viewers the details they need without filler.
@@ -31,9 +31,9 @@ If a runtime target is specified, include the actual length of the sponsor clips
 
 **Creator credit.** When another creator’s footage first appears, briefly center their name beside the red YouTube play icon. Use bold white text with a subtle shadow. After roughly two seconds, fade the introduction away and show the creator’s name in smaller white text beneath the upper-left build title. Keep it visible while that footage plays. During a teaser, display the smaller credit alone until the title is introduced.
 
-Check channel spelling and capitalization. When two creators demonstrate different variants, change both the credit and variant label with the footage. Don’t repeat the introduction after every cut within the same source. For Sanctum’s own footage, omit the external creator treatment unless requested.
+Check channel spelling and capitalization. When two creators demonstrate different variants, change both the credit and variant label with the footage. Don’t repeat the introduction after every cut within the same source. For the presenter’s own footage, omit the external creator treatment unless requested.
 
-**Bottom left.** Keep Sanctum’s facecam stable and unobstructed. Preserve the source aspect ratio. Reserve the central combat area for the player, enemies and effects. Keep essential UI visible when it proves a point, such as a cooldown resetting or a resource refilling.
+**Bottom left.** Keep the presenter’s facecam stable and unobstructed. Preserve the source aspect ratio. Reserve the central combat area for the player, enemies and effects. Keep essential UI visible when it proves a point, such as a cooldown resetting or a resource refilling.
 
 ## 4. Choose footage that demonstrates the narration
 
@@ -57,12 +57,12 @@ Capture the correct tooltip from the game or a reliable database for the stated 
 
 ### Match the explanation, even when no name is spoken
 
-When Sanctum describes an effect, identify the specific node, item or upgrade responsible. Verify the effect against the current build and patch. A class name alone isn’t enough to justify showing a particular node.
+When the presenter describes an effect, identify the specific node, item or upgrade responsible. Verify the effect against the current build and patch. A class name alone isn’t enough to justify showing a particular node.
 
-**If an item or passive grants a skill, show both tooltips.** Start with the source and add the granted skill alongside it shortly afterward, even if Sanctum never says the skill name. If the item modifies an existing skill, pair them when the interaction is being explained. Don’t confuse granting a skill with changing its behavior.
+**If an item or passive grants a skill, show both tooltips.** Start with the source and add the granted skill alongside it shortly afterward, even if the presenter never says the skill name. If the item modifies an existing skill, pair them when the interaction is being explained. Don’t confuse granting a skill with changing its behavior.
 
 - **Diablo 4 example.** In a Death Trap Rogue explanation, show Death Trap with Scoundrel’s Leather when discussing the Core Skill interaction. Add Beastfall Boots when the explanation reaches Energy spending, then show Preparation for the cooldown interaction. Check the current season’s text before using this example.
-- **PoE2 example.** When discussing Ritualist’s extra ring slot, show [Unfurled Finger](https://poe2db.tw/us/Unfurled_Finger). Add [Mystic Attunement](https://poe2db.tw/us/Mystic_Attunement) when Sanctum describes stronger jewelry bonuses. Keep both visible.
+- **PoE2 example.** When discussing Ritualist’s extra ring slot, show [Unfurled Finger](https://poe2db.tw/us/Unfurled_Finger). Add [Mystic Attunement](https://poe2db.tw/us/Mystic_Attunement) when the presenter describes stronger jewelry bonuses. Keep both visible.
 - **Granted-skill example.** Pair [Radiant Grief](https://poe2db.tw/us/Radiant_Grief) with [Radiance](https://poe2db.tw/us/Radiance), or [Solerai’s Radiance](https://poe2db.tw/us/Solerais_Radiance) with [Blazing Glare](https://poe2db.tw/us/Blazing_Glare).
 
 If the name or effect is ambiguous, flag it for review. Don’t silently substitute a similar-sounding item or invent a tooltip.
@@ -87,7 +87,7 @@ Keep explanations direct. For example, say “Sprinting increases the damage and
 
 - Use short, understated fades at major section changes. Keep ordinary gameplay cuts clean. Avoid flashy wipes, zooms, glitches and transition sounds.
 - Never restart the title animation or fade through black simply because the camera recording was split across files.
-- **No background music by default.** Keep Sanctum’s narration clear and consistent. Mute outside gameplay audio. Preserve the supplied sponsor audio.
+- **No background music by default.** Keep the presenter’s narration clear and consistent. Mute outside gameplay audio. Preserve the supplied sponsor audio.
 - Treat bracketed ad cues as editing instructions. Insert the approved sponsor assets at those cues. Remove build labels, creator credits, facecam overlays and tooltips during the ads.
 - Check each midroll, reminder and return to commentary. Don’t assume a fixed number of ads or reuse timestamps from a previous video.
 

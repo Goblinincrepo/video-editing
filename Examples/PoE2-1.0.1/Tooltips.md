@@ -2,7 +2,7 @@
 
 Historical pairings from this edit. Verify any reused mechanic against the current patch.
 
-| What Sanctum describes | What to show |
+| What the presenter describes | What to show |
 | --- | --- |
 | Ritualist gets another ring slot, then stronger jewelry bonuses | Start with [Unfurled Finger](https://poe2db.tw/us/Unfurled_Finger). Add [Mystic Attunement](https://poe2db.tw/us/Mystic_Attunement) as the 25% ring and amulet bonus comes up. Keep both visible. |
 | Infiltrator gets faster cooldown recovery and an extra use | Show [Expert Planning](https://poe2db.tw/us/Expert_Planning) through both parts of the explanation. |

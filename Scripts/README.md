@@ -1,25 +1,29 @@
 # Writing Goblin Inc videos
 
-Start with the [script template](Template.md) and the current brief. Verify mechanics for the requested season or patch. Use a past script only if a specific voice or structure needs matching.
+Start with the [script template](Template.md) and the brief. Identify the viewer’s question and the intended takeaway. Mention a patch or season only when it affects the answer or the brief requests it. If no host is named, omit the personal introduction.
 
 ## Reusable prompt
 
-> Write the spoken script in Sanctum’s voice using the brief below. Give me clean paragraphs I can read into the mic. Say each build and creator name aloud. Keep my opinions, humor, uncertainty and technical conditions intact. Put production cues in brackets on separate lines. Keep links, runtime and open questions after the spoken draft. If I send one section, revise only that section. When editing my draft, preserve lines that already work.
+> Write a recording-ready Goblin Inc script for the audience and format in the brief. Preserve the supplied opinions, humor and level of certainty. Never invent a host, personal experience, sponsorship or release context. Give me spoken paragraphs first, bracketed production cues on separate lines, then sources, runtime and open questions. If I provide one section, revise only that section.
 
 ## Voice and mechanics
 
-- Talk to fellow players. Use “I” for your judgment and “you” for what the player does. Keep natural turns like “Anyways” or “you guys” where they fit. Fix run-ons and typos while keeping the rhythm.
+- Talk to fellow players. Use “I” for your judgment and “you” for what the player does. Preserve the speaker’s natural phrasing without imposing catchphrases. Fix run-ons and typos while keeping the rhythm.
 - Keep a punchline when it explains the playstyle or sums up a verdict. Let it land after the viewer understands the interaction. Avoid adding a joke to every build.
-- Match the strength of the claim. Keep “probably the fastest” when that is the assessment. Separate the creator’s demonstrated setup from a swap Sanctum thinks could work. Say what the swap would change and when you’d still use the original skill.
-- Name the enabling item, skill or passive early. Explain what the player does, what triggers and what the player gets. Include the slot, threshold, uptime condition or downside that makes the advice usable. Verify numbers for the current patch.
+- Match the strength of the claim. Keep “probably the fastest” when that is the assessment. Separate the creator’s demonstrated setup from a proposed alternative. Say what the swap would change and when you’d still use the original skill.
+- For build explanations, name the enabling item, skill or passive early. Explain what the player does, what triggers and what the player gets. Include the slot, threshold, uptime condition or downside that makes the advice usable. Verify numbers against the relevant source.
 - Use a short question when it exposes a real problem. Answer immediately, then explain the mechanic. Cut sentences that only announce the explanation or repeat the result.
 - Keep the strongest practical detail when tightening a paragraph. If an effect needs enough attack speed to chain, preserve that condition even when the rest of the explanation gets shorter.
 
+## Choose the format
+
+Open with the topic and what viewers will learn. Organize each section around a question, show the evidence or demonstration, and explain the practical takeaway. Close when the main question is answered. Use only the format guidance that fits the brief.
+
 ## Build roundups
 
-### Open in Sanctum’s voice
+### Introduce the list
 
-Start with a short greeting, Sanctum and Goblin Inc, then the patch context and what the video covers. A natural opening is “Hey guys, my name is Sanctum from Goblin Inc, and today we’re going over…” Get to the topic before teasing individual builds.
+Start with the [script template](Template.md) and the brief. Identify the viewer’s question and the intended takeaway. Mention a patch or season only when it affects the answer or the brief requests it. If no host is named, omit the personal introduction.
 
 For an unranked list, explain how you chose the builds and say they’re in no particular order. Use the actual criteria from the brief. A quick invitation to suggest overlooked builds fits here.
 
@@ -40,13 +44,15 @@ For an unranked roundup, close briefly. Point to creator links, ask what viewers
 
 | Format | Opening | Body | Closing |
 | --- | --- | --- | --- |
+| Tutorial | State the goal and prerequisites. | Walk through the steps and show how to check each result. | Explain how to confirm success. |
+| Analysis or opinion | Pose the question. | Weigh evidence, tradeoffs and uncertainty. | Give the supported conclusion. |
 | Tier list | Define the content, budget and tier criteria. | Explain each placement against the same criteria. Give the deciding tradeoff for close calls. | Name the safest starter and strongest investment if supported. |
 | Single build | Show what the build does and who should play it. | Explain the loop, minimum setup, rotation, failure points and upgrades in that order. | Give the first thing to check if the loop breaks. |
 | Patch update | Lead with the change that affects the most players in scope. | Compare old and new behavior, then give the practical adjustment. Separate confirmed changes from predictions. | Tell viewers what to change first. |
 
 ## Before recording
 
-1. Check creator spelling against the channel or supplied source. Flag conflicting names instead of guessing. Verify patch, item names and breakpoints. Keep missing evidence in the review notes.
+1. Check creator spelling against the channel or supplied source. Flag conflicting names instead of guessing. Verify any relevant versions, item names and breakpoints. Keep missing evidence in the review notes.
 2. Count only spoken words. Estimate seconds as spoken words × 60 ÷ narration WPM, plus timed inserts and planned silent holds. Count a spoken ad once. Use a measured read when available.
-3. Read aloud. Remove repeated explanations and check that the sponsor return picks up the next idea naturally.
+3. Read aloud. Remove repeated explanations and, if sponsored, check that the sponsor return picks up the next idea naturally.
 4. After approval, record the voiceover and transfer cue phrases to the [edit sheet](../General/Edit-Sheet.md). Save the approved script with its finished project under Examples.
