@@ -1,12 +1,15 @@
 param([ValidateSet('Menu','Main','Extra','All','Check')][string]$Mode='Menu',[string]$Root=$PSScriptRoot)
 $ErrorActionPreference='Stop'
+# Decimal MB, with headroom below the requested 512 MB upload ceiling.
+$MaxClipBytes=500000000
 function Seconds($stamp){
     if($stamp -notmatch '^\d{2}:[0-5]\d:[0-5]\d$'){throw "Invalid timestamp: $stamp"}
     $h,$m,$s=$stamp.Split(':')
     return (3600*[int]$h+60*[int]$m+[int]$s)
 }
-function TestClip($path,$length){
+function TestClip($path,$length,[switch]$IgnoreSize){
     if(!(Test-Path -LiteralPath $path -PathType Leaf)){return $false}
+    if(!$IgnoreSize -and (Get-Item -LiteralPath $path).Length -gt $MaxClipBytes){return $false}
     $raw= & ffprobe -v error -show_streams -show_format -of json $path
     if($LASTEXITCODE){return $false}
     $meta=$raw | ConvertFrom-Json
@@ -65,10 +68,24 @@ foreach($r in $rows){
         [IO.Directory]::CreateDirectory($temp) | Out-Null
         $target=Join-Path $temp 'clip.%(ext)s'
         Write-Host "$($r.Creator) - $($r.Filename)"
-        & yt-dlp --ignore-config --no-playlist --js-runtimes deno -f 'bv[width=1920][height=1080]' -S 'fps,br' --download-sections "*$($r.Start)-$($r.End)" --remux-video mp4 -o $target -- $r.URL
+        & yt-dlp --ignore-config --no-playlist --js-runtimes deno -f 'bv[width=1920][height=1080]' -S 'fps,br' --downloader ffmpeg --download-sections "*$($r.Start)-$($r.End)" --remux-video mp4 -o $target -- $r.URL
         if($LASTEXITCODE){throw "yt-dlp failed ($LASTEXITCODE)"}
         $clip=Join-Path $temp 'clip.mp4'
-        if(!(TestClip $clip $length)){throw 'Check dimensions, audio and duration.'}
+        if(!(TestClip $clip $length -IgnoreSize)){throw 'Section extraction failed: wrong dimensions, audio or duration. No full-video fallback.'}
+        if((Get-Item -LiteralPath $clip).Length -gt $MaxClipBytes){
+            # Preserve native FPS and resolution; reduce bitrate only when needed.
+            $bounded=Join-Path $temp 'bounded.mp4'
+            $kbps=[math]::Floor(0.94*$MaxClipBytes*8/(1000*($length+3)))
+            for($attempt=0;$attempt -lt 3;$attempt++){
+                $rate="${kbps}k"
+                & ffmpeg -hide_banner -loglevel error -y -i $clip -map 0:v:0 -an -c:v libx264 -preset medium -b:v $rate -maxrate $rate -bufsize "$(2*$kbps)k" -pix_fmt yuv420p -movflags +faststart $bounded
+                if($LASTEXITCODE){throw 'Size-limited encoding failed.'}
+                if(TestClip $bounded $length){break}
+                $kbps=[math]::Floor($kbps*0.75)
+            }
+            $clip=$bounded
+        }
+        if(!(TestClip $clip $length)){throw 'Final clip failed size, dimensions, audio or duration verification.'}
         [IO.File]::Move($clip,$out)
         Write-Host "Verified $out"
     }catch{
