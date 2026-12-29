@@ -8,7 +8,7 @@ The goal is a consistent set of editing-ready assets that look like the in-game 
 | --- | --- |
 | [D4Builds](https://d4builds.gg/) | Current item, skill and build data; candidate for automated tooltip capture. |
 | [Wowhead](https://www.wowhead.com/diablo-4) | Current data and documented external tooltip rendering; candidate for automated capture. |
-| [Maxroll](https://maxroll.gg/d4) | Alternate data and build reference. |
+| [Maxroll](https://maxroll.gg/d4) | Alternate data and build reference; preferred manual screenshot fallback for missing icons. |
 | [Mobalytics](https://mobalytics.gg/diablo-4) | Build and mechanics cross-check; not the preferred final visual style. |
 | [Fextralife](https://diablo4.wiki.fextralife.com/Diablo+4+Wiki) | Optional reference or image source if accessible and current. |
 | [Blizzard patch notes](https://news.blizzard.com/en-us/diablo4) | Official change verification; not a complete visual asset database. |
@@ -23,6 +23,14 @@ These are candidates, not certified data feeds. Availability, coverage, permissi
 3. If an existing renderer is accurate enough, use it. Otherwise build a consistent in-game-style renderer using verified text and appropriately licensed assets. Do not present a reconstruction as an actual in-game screenshot.
 4. Validate coverage across relevant categories: items, aspects, skills and upgrades, passives, class mechanics, seasonal effects, Paragon, runes and Tempers. A simple item capture does not prove support for other categories.
 5. Cross-check disputed values against the relevant patch and in-game evidence when available. Flag conflicts rather than picking a value silently. Distinguish confirmed displayed text from inferred mechanics.
+
+## Missing icon fallback
+
+Attempt automated retrieval of the exact icon first, using the resolved entity, class, variant and game version. Validate its identity, not just whether the image downloads successfully. Check whether the in-game tooltip category actually requires an icon.
+
+If a required icon cannot be reliably located, retrieved or identified, promptly ask the user to take a screenshot from Maxroll showing that specific icon. Provide the exact asset name, class, variant and relevant Maxroll page or build guide link when verified. Group multiple missing icons into one concise request. Ask for screenshots rather than requiring the user to download individual image files or search game texture archives. Crop the icon from the supplied screenshot, preserving its proportions and using the correct in-game frame. Record the screenshot as the icon source in the manifest.
+
+Continue processing assets with verified icons while the missing ones remain flagged. Do not use unrelated artwork, AI-generated substitutes or unverified candidate icons, and do not mark an incomplete tooltip as production-ready.
 
 ## Batch asset contract
 
