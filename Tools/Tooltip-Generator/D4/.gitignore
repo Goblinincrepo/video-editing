@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.png
+*.webp
+*.jpg
+*.jpeg
+*.zip
+*.ttf
+*.otf
+private/
+output/
+d4_v*_assets/
+d4_v7_batch/

@@ -1,0 +1,144 @@
+[
+  {
+    "file": "01_druid_insatiable-fury.png",
+    "name": "Insatiable Fury",
+    "character_class": "Druid",
+    "source": "https://db.duskforge.gg/d4/item/insatiable-fury-00m1nix",
+    "recreated": true,
+    "status": "review preview",
+    "icon": "icons/insatiable-fury.png",
+    "notes": " Illustrative build-informed affix choices; ranges verified for 850 item power, exact guide slot selections not accessible; no actual roll implied. Prior V8 data retained except updated unique item records; verify before use.",
+    "guide": "https://mobalytics.gg/diablo-4/builds/druid-trample-endgame-build-guide",
+    "additional_guide": "https://mobalytics.gg/diablo-4/builds/druid-build-trampleslide-screamheart",
+    "affix_sources": [
+      "https://db.duskforge.gg/d4/affix/willpower-1bl6fho",
+      "https://db.duskforge.gg/d4/affix/maximum-life-1vstodl",
+      "https://db.duskforge.gg/d4/affix/armor-0gvpvvy"
+    ]
+  },
+  {
+    "file": "02_druid_trample.png",
+    "name": "Trample",
+    "source": "User screenshot",
+    "status": "approved V7 style; learning status omitted",
+    "recreated": true,
+    "notes": "V11: removed 40 pixels of empty padding below Physical Damage; preserved existing icon, text and frame."
+  },
+  {
+    "file": "03_warlock_ritualist-shard.png",
+    "name": "Ritualist Shard",
+    "character_class": "Warlock",
+    "source": "User in-game screenshot",
+    "recreated": true,
+    "status": "review preview",
+    "icon": "ritualist-shard-3.png",
+    "notes": " Screenshot-derived values."
+  },
+  {
+    "file": "04_warlock_abyssal-fragment.png",
+    "name": "Abyssal Fragment",
+    "character_class": "Warlock",
+    "source": "User in-game screenshot",
+    "recreated": true,
+    "status": "review preview",
+    "icon": null,
+    "notes": " Screenshot-derived values."
+  },
+  {
+    "file": "05_warlock_the-hemat-stone.png",
+    "name": "The Hemat Stone",
+    "character_class": "Warlock",
+    "source": "https://db.duskforge.gg/d4/item/the-hemat-stone-08lprwi",
+    "recreated": true,
+    "status": "review preview",
+    "icon": "icons/the-hemat-stone.png",
+    "notes": " Illustrative build-informed affix choices; ranges verified for 850 item power, exact guide slot selections not accessible; no actual roll implied. Prior V8 data retained except updated unique item records; verify before use.",
+    "guide": "https://mobalytics.gg/diablo-4/builds/warlock-umbral-chains-endgame-build-guide",
+    "affix_sources": [
+      "https://db.duskforge.gg/d4/affix/critical-strike-chance-11ury37",
+      "https://db.duskforge.gg/d4/affix/critical-strike-damage-multiplier-196kl84",
+      "https://db.duskforge.gg/d4/affix/maximum-life-1x9vbcj"
+    ]
+  },
+  {
+    "file": "06_warlock_litany-of-sable.png",
+    "name": "Litany of Sable",
+    "character_class": "Warlock",
+    "source": "User in-game Litany of Sable screenshot",
+    "recreated": true,
+    "status": "review preview",
+    "icon": "icons/litany-of-sable.png",
+    "notes": "User screenshot affixes retained; guide confirms item selection. Item Power to DPS spacing reduced.",
+    "guide": "https://mobalytics.gg/diablo-4/builds/warlock-dread-claws"
+  },
+  {
+    "file": "07_warlock_dread-claws.png",
+    "name": "Dread Claws",
+    "character_class": "Warlock",
+    "source": "https://d4guides.gg/en/database/skills/dread-claws",
+    "recreated": true,
+    "status": "review preview",
+    "icon": "dread-claws-0.png",
+    "notes": " Prior V8 data retained except updated unique item records; verify before use."
+  },
+  {
+    "file": "08_warlock_terror-demon.png",
+    "name": "Terror Demon",
+    "character_class": "Warlock",
+    "source": "User in-game Terror Demon screenshot",
+    "recreated": true,
+    "status": "review preview",
+    "icon": "icons/terror-demon.png",
+    "notes": "Exact screenshot transcription; dedicated variant template. Screenshot-derived values."
+  },
+  {
+    "file": "09_warlock_nether-step.png",
+    "name": "Nether Step",
+    "character_class": "Warlock",
+    "source": "https://diablo4.gg/skills/",
+    "recreated": true,
+    "status": "review preview",
+    "icon": "nether-step-0.png",
+    "notes": " Prior V8 data retained except updated unique item records; verify before use."
+  },
+  {
+    "file": "10_necromancer_sever.png",
+    "name": "Sever",
+    "character_class": "Necromancer",
+    "source": "https://d4guides.gg/en/database/skills/sever",
+    "recreated": true,
+    "status": "review preview",
+    "icon": "sever-0.png",
+    "notes": " Prior V8 data retained except updated unique item records; verify before use."
+  },
+  {
+    "file": "11_spiritborn_aspect-of-metamorphosis.png",
+    "name": "Aspect of Metamorphosis",
+    "character_class": "Spiritborn",
+    "source": "User in-game Aspect of Metamorphosis screenshot",
+    "recreated": true,
+    "status": "review preview",
+    "icon": "icons/aspect-of-metamorphosis.png",
+    "notes": "Candidate for requested Spiritborn mechanic; does not explain animation bug. Damage is variable. Screenshot-derived values."
+  },
+  {
+    "file": "12_barbarian_flay.png",
+    "name": "Flay",
+    "character_class": "Barbarian",
+    "source": "https://d4guides.gg/en/database/skills/flay",
+    "recreated": true,
+    "status": "review preview",
+    "icon": "flay-0.png",
+    "notes": " Prior V8 data retained except updated unique item records; verify before use."
+  },
+  {
+    "file": "13_necromancer_inexorable-reaper.png",
+    "name": "Inexorable Reaper",
+    "character_class": "Necromancer",
+    "source": "https://www.wowhead.com/diablo-4/skill/inexorable-reaper-481785?mod=2",
+    "recreated": true,
+    "status": "review preview",
+    "icon": "icons/inexorable-reaper.png",
+    "notes": "Variant layout and modifier restriction inferred from Terror Demon; exact wording and footer require verification. Prior V8 data retained except updated unique item records; verify before use."
+  }
+]

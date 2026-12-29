@@ -8,6 +8,8 @@ The goal is a consistent set of editing-ready assets that look like the in-game 
 | --- | --- |
 | [D4Builds](https://d4builds.gg/) | Current item, skill and build data; candidate for automated tooltip capture. |
 | [Wowhead](https://www.wowhead.com/diablo-4) | Current data and documented external tooltip rendering; candidate for automated capture. |
+| [Duskforge](https://db.duskforge.gg/d4) | Versioned icon and game-data source; Flay retrieval tested via GitHub Actions, exact identity and coverage still require validation. |
+| [Diablo4.gg](https://diablo4.gg/) | User-approved data source; verify current version and accessibility. |
 | [Maxroll](https://maxroll.gg/d4) | Alternate data and build reference; preferred manual screenshot fallback for missing icons. |
 | [Mobalytics](https://mobalytics.gg/diablo-4) | Build and mechanics cross-check; not the preferred final visual style. |
 | [Fextralife](https://diablo4.wiki.fextralife.com/Diablo+4+Wiki) | Optional reference or image source if accessible and current. |
@@ -42,4 +44,4 @@ Continue processing assets with verified icons while the missing ones remain fla
 
 ## Implementation status
 
-This is a reusable specification, not an implemented or validated generator. Browser automation, provider adapters, rendering templates and PNG export must be tested before adoption. If a generator is added later, keep its implementation and usage instructions separate from this editing policy and link them here.
+The [V11 review implementation](../../Tools/Tooltip-Generator/D4/README.md) is available. It preserves the original texture renderer, six category layouts, corrected text alignment, spacing refinements and a historical icon acquisition experiment. It still depends on private inputs and historical review assets; automated name resolution and production validation are incomplete. Keep implementation separate from this policy.

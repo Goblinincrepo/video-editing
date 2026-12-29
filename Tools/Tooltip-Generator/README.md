@@ -1,3 +1,6 @@
 # Tooltip generator
 
-Planned tool; no implementation is present here yet. See the [Diablo 4 tooltip specification](../../General/D4/Tooltips.md) for the requirements and validation steps. Add tested code and usage instructions here when implemented. Do not treat candidate providers as verified integrations.
+- [Diablo IV — V11 review implementation](D4/README.md): renderer source, original texture composition, typography, category-specific templates, icon acquisition experiment and reproducibility instructions.
+- [Diablo IV tooltip sourcing policy](../../General/D4/Tooltips.md): verification, missing-icon fallback and output requirements.
+
+Keep game-specific implementations separate. Store extracted game artwork, fonts, screenshots and generated outputs outside Git. V11 is a review-stage batch, not a fully portable or validated production generator.
