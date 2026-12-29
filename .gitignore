@@ -9,7 +9,7 @@
 Thumbs.db
 .DS_Store
 
-General/Downloader/Sources.csv
-General/Downloader/failed_HQ.txt
-General/Downloader/Gameplay_HQ_1080p/
-General/Downloader/Extras_HQ_1080p/
+Downloader/Sources.csv
+Downloader/failed_HQ.txt
+Downloader/Gameplay_HQ_1080p/
+Downloader/Extras_HQ_1080p/

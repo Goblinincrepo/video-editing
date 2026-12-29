@@ -1,4 +1,4 @@
-﻿# Gameplay downloader for Windows
+# Gameplay downloader for Windows
 
 Use only footage you have permission to download and reuse. Keep the creator and original link with the edit sheet.
 
@@ -11,4 +11,4 @@ The downloader requests video-only 1920 x 1080 streams, preferring higher native
 
 Failures append to failed_HQ.txt. Check the console for the original error. Correct the source or times and rerun. Verified files are skipped by filename and media checks. **Use a new filename when changing a URL or time range.** The tool cannot tell whether two clips of equal length show the same scene. Move failed existing files aside before retrying.
 
-[Editing](../Editing.md) · [Export](../Export.md)
+[Editing](../General/Editing.md) · [Export](../General/Export.md)
