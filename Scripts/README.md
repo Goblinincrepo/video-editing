@@ -2,13 +2,19 @@
 
 Start with the [script template](Template.md) and the brief. Identify the viewer’s question and the intended takeaway. Mention a patch or season only when it affects the answer or the brief requests it. If no host is named, omit the personal introduction.
 
+## When a presenter supplies a script
+
+Treat a full draft as the words the presenter intends to say. Preserve their order, phrasing, emphasis and pauses by default. When a script is supplied as a style reference, extract reusable writing patterns. Leave the script untouched and keep it out of the repo unless asked to save it.
+
+For a requested cleanup, start with spelling, punctuation and paragraph breaks. Keep conversational openings, asides, rhetorical questions and repeated words that carry emphasis. Flag unclear facts separately. Ask before changing a line if the change would alter the speaker's judgment or meaning.
+
 ## Reusable prompt
 
 > Write a recording-ready Goblin Inc script for the audience and format in the brief. Preserve the supplied opinions, humor and level of certainty. Never invent a host, personal experience, sponsorship or release context. Give me spoken paragraphs first, bracketed production cues on separate lines, then sources, runtime and open questions. If I provide one section, revise only that section.
 
 ## Voice and mechanics
 
-- Talk to fellow players. Use “I” for your judgment and “you” for what the player does. Preserve the speaker’s natural phrasing without imposing catchphrases. Fix run-ons and typos while keeping the rhythm.
+- Talk to fellow players. Use “I” for your judgment and “you” for what the player does. Preserve the speaker’s natural phrasing without imposing catchphrases. Use punctuation and line breaks to make the intended delivery easy to read aloud.
 - Keep a punchline when it explains the playstyle or sums up a verdict. Let it land after the viewer understands the interaction. Avoid adding a joke to every build.
 - Match the strength of the claim. Keep “probably the fastest” when that is the assessment. Separate the creator’s demonstrated setup from a proposed alternative. Say what the swap would change and when you’d still use the original skill.
 - For build explanations, name the enabling item, skill or passive early. Explain what the player does, what triggers and what the player gets. Include the slot, threshold, uptime condition or downside that makes the advice usable. Verify numbers against the relevant source.
@@ -46,7 +52,7 @@ For an unranked roundup, close briefly. Point to creator links, ask what viewers
 | --- | --- | --- | --- |
 | Tutorial | State the goal and prerequisites. | Walk through the steps and show how to check each result. | Explain how to confirm success. |
 | Analysis or opinion | Pose the question. | Weigh evidence, tradeoffs and uncertainty. | Give the supported conclusion. |
-| Tier list | Define the content, budget and tier criteria. | Explain each placement against the same criteria. Give the deciding tradeoff for close calls. | Name the safest starter and strongest investment if supported. |
+| [Tier list](Rankings.md) | Explain what the ranking rewards and why. | Signal tier changes aloud. Compare close picks on the deciding tradeoff. | Finish with the requested takeaway or sign-off. |
 | Single build | Show what the build does and who should play it. | Explain the loop, minimum setup, rotation, failure points and upgrades in that order. | Give the first thing to check if the loop breaks. |
 | Patch update | Lead with the change that affects the most players in scope. | Compare old and new behavior, then give the practical adjustment. Separate confirmed changes from predictions. | Tell viewers what to change first. |
 
@@ -54,5 +60,5 @@ For an unranked roundup, close briefly. Point to creator links, ask what viewers
 
 1. Check creator spelling against the channel or supplied source. Flag conflicting names instead of guessing. Verify any relevant versions, item names and breakpoints. Keep missing evidence in the review notes.
 2. Count only spoken words. Estimate seconds as spoken words × 60 ÷ narration WPM, plus timed inserts and planned silent holds. Count a spoken ad once. Use a measured read when available.
-3. Read aloud. Remove repeated explanations and, if sponsored, check that the sponsor return picks up the next idea naturally.
+3. Read aloud. In new copy, trim redundant explanations while keeping repetition that adds emphasis or sets up a comparison. Check the return from any sponsor break.
 4. After approval, record the voiceover and transfer cue phrases to the [edit sheet](../General/Edit-Sheet.md). Save the approved script with its finished project under Examples.
