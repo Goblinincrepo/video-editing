@@ -1,8 +1,14 @@
 # Goblin Inc · Video editing
 
+## Choose the task
+
+Use the current brief and only the guides needed for the task. For a script, start in Scripts. For an edit, use General/Editing.md and the matching game guide. For an export, use General/Export.md.
+
+Skip Examples and General/Archive by default. Open a specific reference only when the brief requests a match, you are revising that project, or a concrete question remains unanswered. Use only the relevant passage. Never carry an old timestamp, sponsor cue or patch value into a new edit without current evidence.
+
 ## Start a video
 
-1. Draft the voiceover with the [script generation guide](Scripts/README.md) and [template](Scripts/Template.md). Copy [Edit sheet](General/Edit-Sheet.md) into the project workspace. Fill in the brief, recording and sponsor cues. See the [PoE2 example](Examples/PoE2-1.0.1/Edit-Sheet.md).
+1. Draft the voiceover with the [script generation guide](Scripts/README.md) and [template](Scripts/Template.md). Copy [Edit sheet](General/Edit-Sheet.md) into the project workspace. Fill in the brief, recording and sponsor cues.
 2. Follow [General editing](General/Editing.md) and the [Diablo 4](D4/Editing.md) or [Path of Exile 2](PoE2/Editing.md) guide. Use the recorded delivery to time each reveal.
 3. Log feedback against a specific cut. After picture lock, follow [Export and delivery](General/Export.md). Recheck chapters after any timing change.
 4. Save the approved script, edit sheet and handoff under `Examples/Game-Version-Topic/`. Keep media outside Git.
@@ -11,8 +17,9 @@
 
 Apply the latest approved brief and feedback first, then game-specific guidance, then general defaults. Examples record past decisions. An old sponsor cue, patch mechanic or runtime target stays with that video.
 
-## Reference
+## Optional references
 
+- [D4 framing and writing samples](Examples/D4/References.md) · [PoE2 tooltip groups](Examples/PoE2-1.0.1/Tooltips.md)
 - [PoE2 Top 10 script](Examples/PoE2-1.0.1/Script.md) · [Handoff, thumbnail, chapters and credits](Examples/PoE2-1.0.1/Handoff.md)
 - [Sources and editorial decisions](General/Sources.md) · [Archived first guide](General/Archive/Editing-Guide-v1.md)
 

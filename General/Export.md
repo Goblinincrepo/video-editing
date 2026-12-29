@@ -1,6 +1,6 @@
 # Export and delivery
 
-Use the approved brief for each video. The settings below reproduce the [PoE2 HQ workflow](../Examples/PoE2-1.0.1/Handoff.md).
+Use the approved delivery settings for this video. If the brief leaves settings open, use the defaults below for mixed-rate gameplay edits.
 
 ## 1. Prepare footage
 
@@ -10,7 +10,7 @@ Use the approved brief for each video. The settings below reproduce the [PoE2 HQ
 
 ## 2. Set up the timeline
 
-| Setting | HQ reference |
+| Setting | Channel default |
 | --- | --- |
 | Frame size and rate | 1920 × 1080, progressive, constant 60 fps |
 | Motion | Preserve 60 fps gameplay. Repeat frames for 24/30 fps sources. Disable optical flow and frame blending. |

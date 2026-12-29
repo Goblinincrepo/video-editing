@@ -2,8 +2,6 @@
 
 Use this guide for Sanctum’s build roundups, tier lists and endgame guides. The latest project brief and the recorded delivery take priority.
 
-See the [framing reference](../D4/Editing.md) for title placement and facecam size.
-
 ## Editing priorities
 
 1. Let viewers see how the build plays as early as possible.
@@ -32,7 +30,7 @@ For short sources, keep the creator’s video playing under the commentary and t
 
 ## Tooltip timing and layout
 
-Use the [D4](../D4/Editing.md) or [PoE2](../PoE2/Editing.md) guide for tooltip sources and examples.
+Use the [D4](../D4/Editing.md) or [PoE2](../PoE2/Editing.md) guide for current tooltip sources.
 
 - **Trigger by meaning.** Show the tooltip when the explanation starts, even if Sanctum never says the node’s name.
 - **Pair every item with its granted skill.** Check the “Grants Skill” line on the actual item. Show the item first and bring in the skill alongside it within about half a second, even when Sanctum never names the skill. Keep both readable together. Apply the same rule to ascendancy nodes that grant skills.
@@ -46,9 +44,7 @@ Use the [D4](../D4/Editing.md) or [PoE2](../PoE2/Editing.md) guide for tooltip s
 
 Cut abandoned takes, clear restarts, accidental repeats and long dead air. Preserve natural breaths, conversational pauses, emphasis and humor. Avoid stitching together tiny fragments to remove every filler word. Listen across each cut at normal speed with your eyes off the screen.
 
-**Review example** — The first PoE2 cut sounded choppy around 0:20–0:22. The fix was to restore the continuous take. Gameplay can hide a camera jump, but it can’t hide an unnatural sentence.
-
-For scripts, get to the point quickly. Explain the interaction directly. Say “Thunderous Impact deals more damage and covers a larger area if you’ve sprinted recently.” Skip lead-ins such as “What makes this particularly interesting is…” Give mechanics enough room to make sense.
+If a dialogue cut sounds rushed or clips a syllable, restore the continuous take or move the cut to a natural pause. Replay the full sentence at normal speed without watching the picture. Keep the small stumble if the cleaner wording makes the delivery sound unnatural.
 
 ## Music and sponsors
 

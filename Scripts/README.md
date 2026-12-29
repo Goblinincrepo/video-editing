@@ -1,6 +1,6 @@
 # Writing Goblin Inc videos
 
-Start with the [script template](Template.md). For a complete voice reference, read the [PoE2 Top 10 script](../Examples/PoE2-1.0.1/Script.md). Treat old examples as writing samples. Verify mechanics for the requested season or patch.
+Start with the [script template](Template.md) and the current brief. Verify mechanics for the requested season or patch. Use a past script only if a specific voice or structure needs matching.
 
 ## Reusable prompt
 
@@ -23,14 +23,6 @@ Paste the filled brief from the template below the prompt.
 | Tier list | Define the content, budget and tier criteria. | Explain each placement against the same criteria. Give the deciding tradeoff for close calls. | Name the safest starter and strongest investment if supported. |
 | Single build | Show what the build does and who should play it. | Explain the loop, minimum setup, rotation, failure points and upgrades in that order. | Give the first thing to check if the loop breaks. |
 | Patch update | Lead with the change that affects the most players in scope. | Compare old and new behavior, then give the practical adjustment. Separate confirmed changes from predictions. | Tell viewers what to change first. |
-
-## Example of the voice
-
-From the channel’s earlier Death Trap notes, pending a season check.
-
-> If you’re trying to spam Death Trap, the first item you need is Beastfall Boots. After you cast your Ultimate, your next Core Skill spends all your Energy.
->
-> So how do we get Death Trap to spend that Energy? Scoundrel’s Leather makes Death Trap a Core Skill too. Now every cast spends Energy, and Preparation uses that spend to cut the cooldown. If you can’t refill your Energy in time, the loop falls apart.
 
 ## Before recording
 
