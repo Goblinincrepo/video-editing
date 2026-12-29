@@ -4,7 +4,7 @@ Use the approved delivery settings for this video. If the brief leaves settings 
 
 ## 1. Prepare footage
 
-- In Get_Gameplay_HQ.bat, check for “1920x1080 only”. Select 1 for main clips, 2 for extra demonstrations or 3 for a single source. Check failed_HQ.txt for missing clips.
+- Follow the [downloader setup](Downloader/README.md). In Get_Gameplay_HQ.bat, check for “1920x1080 only”. Select 1 for main clips, 2 for extra demonstrations or 3 for a single source. Check failed_HQ.txt for missing clips.
 - Verify resolution and frame rate with MediaInfo or ffprobe. Scrub the first seconds of each clip because stream copies can start at a nearby keyframe.
 - Use original camera, gameplay and sponsor assets. Avoid upscaling, artificial sharpening and recompressing a previous render. Stream copy preserves source quality during extraction. Compositing the final video requires encoding.
 

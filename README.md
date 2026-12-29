@@ -8,6 +8,8 @@ Use the current brief and only the guides needed for the task. For a script, sta
 
 Skip Examples and General/Archive by default. Open a specific reference only when the brief requests a match, you are revising that project, or a concrete question remains unanswered. Use only the relevant passage. Never carry an old timestamp, sponsor cue or patch value into a new edit without current evidence.
 
+For gameplay acquisition, use the [Windows downloader](General/Downloader/README.md) and [clip list instructions](General/Downloader/Generation.md).
+
 ## Start a video
 
 1. Draft the voiceover with the [script generation guide](Scripts/README.md) and [template](Scripts/Template.md). Copy [Edit sheet](General/Edit-Sheet.md) into the project workspace. Fill in the brief, recording and sponsor cues.
