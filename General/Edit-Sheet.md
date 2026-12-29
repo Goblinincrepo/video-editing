@@ -21,6 +21,16 @@ Use elapsed HH:MM:SS.mmm from the start of each named file. Source times locate 
 | --- | --- | --- | --- | --- | --- |
 | | | | | | |
 
+## Asset preparation
+
+For ranked class videos, organize cues and footage by tier → class → activity. Use exact spoken triggers for tier reveals, class placements, activity changes, leaderboard comparisons, tooltip entrances and removals. Include intro and outro. Split pushing and farming into separate rows even for the same build. Do not force a new graphic onto every sentence; continuous gameplay is often the best demonstration.
+
+| Asset / segment | Type and intended use | Source / creator / version | Status or blocker |
+| --- | --- | --- | --- |
+| | Gameplay, tooltip, leaderboard or graphic | | |
+
+Keep a deduplicated tooltip inventory, including granted skills and related effects needed together. Record unverified text, missing footage, credits, benchmark capture dates and pending graphic decisions. Mark optional comparisons separately from required assets. Keep timestamps TBD until the relevant media is available; never invent them.
+
 ## Review
 
 For a single-frame issue include the exact frame and timeline fps. For pacing, mark the full affected range. Rewatch the revised section before closing a note.
