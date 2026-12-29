@@ -23,7 +23,7 @@ Use elapsed HH:MM:SS.mmm from the start of each named file. Source times locate 
 
 ## Asset preparation
 
-For ranked class videos, organize cues and footage by tier → class → activity. Use exact spoken triggers for tier reveals, class placements, activity changes, leaderboard comparisons, tooltip entrances and removals. Include intro and outro. Split pushing and farming into separate rows even for the same build. Do not force a new graphic onto every sentence; continuous gameplay is often the best demonstration.
+Organize cues and footage according to the relevant format guide. Use exact spoken triggers for graphics, tooltip entrances and removals, and section changes. Include intro and outro. Do not force a new graphic onto every sentence; continuous gameplay is often the best demonstration.
 
 | Asset / segment | Type and intended use | Source / creator / version | Status or blocker |
 | --- | --- | --- | --- |

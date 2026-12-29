@@ -8,4 +8,4 @@
 | [YouTube encoding recommendations](https://support.google.com/youtube/answer/1722171?hl=en) | Compare SDR upload guidance against the channel’s tested gameplay settings. |
 | [YouTube chapters](https://support.google.com/youtube/answer/9884579?hl=en) | Validate chapter starts and lengths after the last cut. |
 
-The [PoE2 handoff](../Examples/PoE2-1.0.1/Handoff.md) documents the channel’s actual export. Its average bitrate is a measured result. Use the [export guide](Export.md) for targets. Facecam placement, grouped tooltips, credits and no background music are channel preferences.
+The [PoE2 handoff](../Examples/PoE2/1.0.1/Handoff.md) documents the channel’s actual export. Its average bitrate is a measured result. Use the [export guide](Export.md) for targets. Facecam placement, grouped tooltips, credits and no background music are channel preferences.

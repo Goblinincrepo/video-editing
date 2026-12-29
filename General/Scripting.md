@@ -1,6 +1,6 @@
 # Writing Goblin Inc videos
 
-Start with the [script template](Template.md) and the brief. Identify the viewer’s question and the intended takeaway. Mention a patch or season only when it affects the answer or the brief requests it. If no host is named, omit the personal introduction.
+Start with the [script template](Script-Template.md) and the brief. Identify the viewer’s question and the intended takeaway. Mention a patch or season only when it affects the answer or the brief requests it. If no host is named, omit the personal introduction.
 
 ## When a presenter supplies a script
 
@@ -36,7 +36,7 @@ Open with the topic and what viewers will learn. Organize each section around a 
 
 ### Introduce the list
 
-Start with the [script template](Template.md) and the brief. Identify the viewer’s question and the intended takeaway. Mention a patch or season only when it affects the answer or the brief requests it. If no host is named, omit the personal introduction.
+Start with the [script template](Script-Template.md) and the brief. Identify the viewer’s question and the intended takeaway. Mention a patch or season only when it affects the answer or the brief requests it. If no host is named, omit the personal introduction.
 
 For an unranked list, explain how you chose the builds and say they’re in no particular order. Use the actual criteria from the brief. A quick invitation to suggest overlooked builds fits here.
 
@@ -66,14 +66,11 @@ For an unranked roundup, close briefly. Point to creator links, ask what viewers
 
 State the goal, criteria and tie-breaker before the first pick. Explain how exceptions or outliers affect placement. Announce tier changes aloud. When ranking groups and individual picks, distinguish the strongest group from the strongest single option. Explain why a runner-up loses even where it excels. Check the count, order and tier transitions against the brief.
 
-- For class tier lists with activity-specific recommendations, use the hierarchy **Tier → Class → Push build → Speedfarm build**. Introduce the class and placement, then announce each activity and build aloud in separate subsections. If the same build wins both, keep both sections and explain its distinct advantages without repeating the same mechanical explanation. Preserve the supplied tier order and build choices; do not silently change them.
-- For overall class rankings, weigh damage, survivability and farming speed when those are the stated criteria. Use leaderboard results as one benchmark, not as the overall ranking. Once damage is sufficient for the content, explain why mobility, uptime, durability or ease of play may matter more. Distinguish class records from verified build records; record the season, patch, capture date and relevant leaderboard filters. Do not infer a build from a class result alone.
-- If a ranking depends on a bug, distinguish observed performance from the unverified cause, and state the alternative placement without the interaction if the presenter supplies one. Distinguish legitimate play from prohibited automation; verify applicable game rules before stating them. Do not turn the discussion into instructions for reproducing prohibited automation.
-- Allocate explanation time according to complexity. A straightforward build may need only a short description; a multi-effect synergy deserves a clear explanation of the linked effects. When push and farming variants share mechanics, explain the meaningful trade-off rather than repeating their entire setup. Keep missing details in review notes rather than inventing them.
+For game-specific ranking structures and benchmarks, follow the relevant format guide in the [game index](README.md).
 
 ## Before recording
 
 1. Check creator spelling against the channel or supplied source. Flag conflicting names instead of guessing. Verify any relevant versions, item names and breakpoints. Keep missing evidence in the review notes.
 2. Count only spoken words. Estimate seconds as spoken words × 60 ÷ narration WPM, plus timed inserts and planned silent holds. Count a spoken ad once. Use a measured read when available.
 3. Read aloud. In new copy, trim redundant explanations while keeping repetition that adds emphasis or sets up a comparison. Check the return from any sponsor break.
-4. After approval, record the voiceover and transfer cue phrases to the [edit sheet](../General/Edit-Sheet.md). Save the approved script with its finished project under Examples.
+4. After approval, record the voiceover and transfer cue phrases to the [edit sheet](Edit-Sheet.md). Save the approved script with its finished project under Examples.

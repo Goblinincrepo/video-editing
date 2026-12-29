@@ -1,6 +1,6 @@
 # Create a project download package
 
-Use the approved footage list and [edit sheet](../General/Edit-Sheet.md). Reuse the launcher and helper unchanged. Generate a new Sources.csv for each project.
+Use the approved footage list and [edit sheet](../../General/Edit-Sheet.md). Reuse the launcher and helper unchanged. Generate a new Sources.csv for each project.
 
 ## Instructions for the writer or AI
 

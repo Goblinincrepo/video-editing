@@ -1,30 +1,20 @@
 # Goblin Inc · Video editing
 
-Keep shared guidance presenter-neutral and reusable across topics. Take names, format, sponsors and version details from the current brief. Keep project-specific choices in the project folder.
+Keep shared guidance presenter-neutral and reusable. Read the current project brief and only the relevant instruction hierarchy.
 
 ## Choose the task
 
-Use the current brief and only the guides needed for the task. For a script, start in Scripts. For an edit, use General/Editing.md and any relevant game guide. For an export, use General/Export.md.
-
-Skip Examples and General/Archive by default. Open a specific reference only when the brief requests a match, you are revising that project, or a concrete question remains unanswered. Use only the relevant passage. Never carry an old timestamp, sponsor cue or patch value into a new edit without current evidence.
-
-For gameplay acquisition, use the [Windows downloader](Downloader/README.md) and [clip list instructions](Downloader/Generation.md).
-
-## Start a video
-
-1. Draft the voiceover with the [script generation guide](Scripts/README.md) and [template](Scripts/Template.md). Copy [Edit sheet](General/Edit-Sheet.md) into the project workspace. Fill in the brief, recording and sponsor cues.
-2. Follow [General editing](General/Editing.md) and, where relevant, [Diablo 4](General/D4/Editing.md) or [Path of Exile 2](General/PoE2/Editing.md) guide. Use the recorded delivery to time each reveal.
-3. Log feedback against a specific cut. After picture lock, follow [Export and delivery](General/Export.md). Recheck chapters after any timing change.
-4. Save the approved script, edit sheet and handoff under `Examples/Project-Title/`. Keep media outside Git.
+1. Start with [General](General/README.md): [scripting](General/Scripting.md), [script template](General/Script-Template.md), [editing](General/Editing.md) and [edit sheet](General/Edit-Sheet.md), as needed.
+2. Choose the game and format: [Diablo 4](General/D4/README.md) or [Path of Exile 2](General/PoE2/README.md). For example, a D4 class ranking adds the [tier list guide](General/D4/Tier-List/README.md), its script template and editing rules.
+3. For asset acquisition, use [Tools](Tools/README.md), including the [Windows downloader](Tools/Downloader/README.md) and [clip list instructions](Tools/Downloader/Generation.md).
+4. Follow [export and delivery](General/Export.md) after picture lock. Recheck chapters after timing changes. Save approved project documents under `Examples/<Game>/<Project-Title>/`; keep media outside Git.
 
 ## Which instruction wins?
 
-Apply the latest approved brief and feedback first, then game-specific guidance, then general defaults. Examples record past decisions. An old sponsor cue, patch mechanic or runtime target stays with that video.
+Latest approved brief and feedback → video format within the game → game-specific guidance → general defaults. Keep each recurring rule at the broadest applicable level and link to it elsewhere. Never carry old patch values, sponsor cues or timestamps into a new project without evidence.
 
 ## Optional references
 
-- [D4 framing and writing samples](Examples/D4/References.md) · [PoE2 tooltip groups](Examples/PoE2-1.0.1/Tooltips.md)
-- [PoE2 Top 10 script](Examples/PoE2-1.0.1/Script.md) · [Handoff, thumbnail, chapters and credits](Examples/PoE2-1.0.1/Handoff.md)
-- [Sources and editorial decisions](General/Sources.md) · [Archived first guide](General/Archive/Editing-Guide-v1.md)
+[Examples](Examples/README.md) · [Sources and editorial decisions](General/Sources.md) · [Archived first guide](General/Archive/Editing-Guide-v1.md)
 
-Keep each recurring rule in one guide and link to it elsewhere. Update the matching example when a new convention needs a demonstration.
+Skip examples and archives by default; open only relevant passages. Format folders without established specialized rules inherit their parent instructions.
