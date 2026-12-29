@@ -4,7 +4,7 @@ Start with the [script template](Template.md) and the brief. Identify the viewer
 
 ## When a presenter supplies a script
 
-Treat a full draft as the words the presenter intends to say. Preserve their order, phrasing, emphasis and pauses by default. When a script is supplied as a style reference, extract reusable writing patterns. Leave the script untouched and keep it out of the repo unless asked to save it.
+Treat a full draft as the words the presenter intends to say. Preserve their order, phrasing, emphasis and pauses by default. When a script is supplied as a style reference, extract reusable writing patterns. Leave the reference script untouched and keep it out of the repo unless asked to save it. Write fresh phrasing and transitions for the new video rather than recycling whole paragraphs. Carry over only mechanics and opinions that still apply to the new brief. Match the time perspective to the video: a launch forecast, mid-season update and final retrospective are different formats; do not carry predictions into a retrospective as established results.
 
 For a requested cleanup, start with spelling, punctuation and paragraph breaks. Keep conversational openings, asides, rhetorical questions and repeated words that carry emphasis. Flag unclear facts separately. Ask before changing a line if the change would alter the speaker's judgment or meaning.
 
@@ -65,6 +65,11 @@ For an unranked roundup, close briefly. Point to creator links, ask what viewers
 ### Rankings and tier lists
 
 State the goal, criteria and tie-breaker before the first pick. Explain how exceptions or outliers affect placement. Announce tier changes aloud. When ranking groups and individual picks, distinguish the strongest group from the strongest single option. Explain why a runner-up loses even where it excels. Check the count, order and tier transitions against the brief.
+
+- For class tier lists with activity-specific recommendations, use the hierarchy **Tier → Class → Push build → Speedfarm build**. Introduce the class and placement, then announce each activity and build aloud in separate subsections. If the same build wins both, keep both sections and explain its distinct advantages without repeating the same mechanical explanation. Preserve the supplied tier order and build choices; do not silently change them.
+- For overall class rankings, weigh damage, survivability and farming speed when those are the stated criteria. Use leaderboard results as one benchmark, not as the overall ranking. Once damage is sufficient for the content, explain why mobility, uptime, durability or ease of play may matter more. Distinguish class records from verified build records; record the season, patch, capture date and relevant leaderboard filters. Do not infer a build from a class result alone.
+- If a ranking depends on a bug, distinguish observed performance from the unverified cause, and state the alternative placement without the interaction if the presenter supplies one. Distinguish legitimate play from prohibited automation; verify applicable game rules before stating them. Do not turn the discussion into instructions for reproducing prohibited automation.
+- Allocate explanation time according to complexity. A straightforward build may need only a short description; a multi-effect synergy deserves a clear explanation of the linked effects. When push and farming variants share mechanics, explain the meaningful trade-off rather than repeating their entire setup. Keep missing details in review notes rather than inventing them.
 
 ## Before recording
 
