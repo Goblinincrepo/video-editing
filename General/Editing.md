@@ -2,7 +2,7 @@
 
 Use this guide for Sanctum’s build roundups, tier lists and endgame guides. The latest project brief and the recorded delivery take priority.
 
-**Visual reference** — [Season 16 Tier List – Most OP Builds Ranked | Diablo 4](https://www.youtube.com/watch?v=HXwp7j7LdkA). Around 6:48, look at the creator credit, upper-left build label and lower-left facecam. Use the reference for framing and typography. Follow the updated tooltip rules below when several mechanics come up together.
+See the [framing reference](../D4/Editing.md) for title placement and facecam size.
 
 ## Editing priorities
 
@@ -32,7 +32,7 @@ For short sources, keep the creator’s video playing under the commentary and t
 
 ## Tooltip timing and layout
 
-For PoE2, capture **actual English tooltip screenshots from [PoE2DB](https://poe2db.tw/us/)**. Preserve the game text, stats, icons, colors and borders. Verify that the screenshot describes the exact mechanic, especially when the spoken name is shorthand or sounds like another item.
+Use the [D4](../D4/Editing.md) or [PoE2](../PoE2/Editing.md) guide for tooltip sources and examples.
 
 - **Trigger by meaning.** Show the tooltip when the explanation starts, even if Sanctum never says the node’s name.
 - **Pair every item with its granted skill.** Check the “Grants Skill” line on the actual item. Show the item first and bring in the skill alongside it within about half a second, even when Sanctum never names the skill. Keep both readable together. Apply the same rule to ascendancy nodes that grant skills.
@@ -41,17 +41,6 @@ For PoE2, capture **actual English tooltip screenshots from [PoE2DB](https://poe
 - **Keep positions stable.** Plan space for the whole group before the first screenshot appears. Stack short cards down the right. For tall pairs, put one on each side, keeping the left one between the title and facecam.
 - **Clear by topic.** Remove the group when the explanation moves on. If space runs out, retire the oldest unrelated card first. Keep text readable at normal playback size.
 - If a tooltip can’t be verified, flag the mismatch. Don’t display a different item solely because its name sounds close.
-
-### Examples from the PoE2 edit
-
-| What Sanctum describes | What to show |
-| --- | --- |
-| Ritualist gets another ring slot, then stronger jewelry bonuses | Start with [Unfurled Finger](https://poe2db.tw/us/Unfurled_Finger). Add [Mystic Attunement](https://poe2db.tw/us/Mystic_Attunement) as the 25% ring and amulet bonus comes up. Keep both visible. |
-| Infiltrator gets faster cooldown recovery and an extra use | Show [Expert Planning](https://poe2db.tw/us/Expert_Planning) through both parts of the explanation. |
-| Knight grants the Squire | Pair [Esteemed Mentor](https://poe2db.tw/us/Esteemed_Mentor) with [Summon Squire](https://poe2db.tw/us/Summon_Squire). |
-| Radiant Grief ignites nearby enemies | Show [Radiant Grief](https://poe2db.tw/us/Radiant_Grief) together with [Radiance](https://poe2db.tw/us/Radiance). |
-| Solerai’s Radiance blinds enemies | Pair [Solerai’s Radiance](https://poe2db.tw/us/Solerais_Radiance) with [Blazing Glare](https://poe2db.tw/us/Blazing_Glare). |
-| Fireflower triggers a charm and an anoint boosts the result | Build the group in order with Fireflower, Ruby Charm and Magnum Opus. Keep the charm visible when it’s mentioned again. |
 
 ## Dialogue and pacing
 
@@ -75,6 +64,4 @@ For scripts, get to the point quickly. Explain the interaction directly. Say “
 - [ ] Verify final runtime, audio/video sync, levels and chapter positions after the last pacing change.
 - [ ] Deliver a downloadable MP4 and updated YouTube chapters with creator names and source links.
 
-## Project-specific choices · PoE2 patch 1.0.1
-
-This was an unranked top ten. Selection weighed damage, tankiness, speed, budget and scaling. The opening used 2.5 seconds of full-screen camera, then Phylaris’s Sandblast footage without the build title. The two Radiant Fire variants shared one list entry. The target was over eight minutes including a roughly 90-second War Thunder midroll, plus a separate reminder near the end. The export used 30 fps. Recheck these choices against each new brief.
+[Export and delivery instructions](Export.md)

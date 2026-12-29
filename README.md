@@ -1,16 +1,12 @@
 # Goblin Inc · Video editing
 
-Start with the [editing guide](Editing-Guide.md) for Diablo 4 and Path of Exile 2. Check the current brief for sponsor cues, runtime and delivery settings.
+Read the current brief, then the shared guide and the game guide. Use the recording for timing. The latest approved feedback takes priority.
 
-**HQ export update** — The 30 fps reference in the guide describes an earlier cut. The final PoE2 master was 1920 × 1080 at 60 fps. Preserve native gameplay motion and repeat frames for lower frame rates. See the [handoff](projects/poe2-1.0.1/Handoff.md) for encode settings and verification.
+| Folder | Contents |
+| --- | --- |
+| [Examples](Examples/) | [PoE2 Top 10 script](Examples/PoE2-1.0.1/Script.md) and [handoff](Examples/PoE2-1.0.1/Handoff.md) with chapters, thumbnail notes and footage credits |
+| [General](General/) | [Editing](General/Editing.md) · [Export, quality checks and delivery](General/Export.md) · [Archived first guide](General/Archive/Editing-Guide-v1.md) |
+| [D4](D4/Editing.md) | Diablo 4 framing, seasonal mechanics and tooltip sequencing |
+| [PoE2](PoE2/Editing.md) | Ascendancy labels, PoE2DB screenshots and paired tooltips |
 
-## Top 10 Endgame Builds · PoE2 1.0.1
-
-- [Script and footage references](projects/poe2-1.0.1/Script.md)
-- [Handoff, chapters, creator credits and thumbnail instructions](projects/poe2-1.0.1/Handoff.md)
-
-## Maintaining the guides
-
-Keep reusable instructions in the editing guide. Add a folder under `projects/` for each video’s script, handoff and exceptions. Keep footage and renders outside Git.
-
-[Original editing guide](archive/Editing-Guide-v1.md) · retained for reference.
+Add one folder per finished video under Examples. Keep scripts, decisions and credits together. Store media separately. The PoE2 HQ master used 1080p60, superseding the earlier 30 fps cut.
