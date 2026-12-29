@@ -6,6 +6,10 @@ Read [General editing](../Editing.md) first. For build videos, label each sectio
 
 Use current English in-game screenshots or the approved Diablo 4 database. Check skill upgrades, passives, class mechanics, Legendary Aspects, Uniques, Mythic Uniques, Paragon nodes, Glyphs, runes, Tempers and seasonal powers against the version being discussed.
 
+Prefer tooltips that closely match the actual in-game UI (typography, icons, rarity colors, borders and text hierarchy). Avoid generic build-planner styling for final overlays. Manual in-game captures are useful as visual references but should not be the default requirement for every asset when reliable automated capture or rendering is available.
+
+See [Tooltip sourcing and automation](Tooltips.md) for data verification, visual validation and batch asset requirements.
+
 ## Build interactions
 
 For a skill interaction, show the skill and the effect that changes its classification together. Add the resource cost when the narration reaches spending, then the passive that turns that spend into a benefit. Verify the trigger and thresholds for the setup shown.
