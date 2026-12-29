@@ -1,12 +1,19 @@
 # Goblin Inc · Video editing
 
-Read the current brief, then the shared guide and the game guide. Use the recording for timing. The latest approved feedback takes priority.
+## Start a video
 
-| Folder | Contents |
-| --- | --- |
-| [Examples](Examples/) | [PoE2 Top 10 script](Examples/PoE2-1.0.1/Script.md) and [handoff](Examples/PoE2-1.0.1/Handoff.md) with chapters, thumbnail notes and footage credits |
-| [General](General/) | [Editing](General/Editing.md) · [Export, quality checks and delivery](General/Export.md) · [Archived first guide](General/Archive/Editing-Guide-v1.md) |
-| [D4](D4/Editing.md) | Diablo 4 framing, seasonal mechanics and tooltip sequencing |
-| [PoE2](PoE2/Editing.md) | Ascendancy labels, PoE2DB screenshots and paired tooltips |
+1. Copy [Edit sheet](General/Edit-Sheet.md) into the project workspace. Fill in the brief, recording and sponsor cues. See the [PoE2 example](Examples/PoE2-1.0.1/Edit-Sheet.md).
+2. Follow [General editing](General/Editing.md) and the [Diablo 4](D4/Editing.md) or [Path of Exile 2](PoE2/Editing.md) guide. Use the recorded delivery to time each reveal.
+3. Log feedback against a specific cut. After picture lock, follow [Export and delivery](General/Export.md). Recheck chapters after any timing change.
+4. Save the approved script, edit sheet and handoff under `Examples/Game-Version-Topic/`. Keep media outside Git.
 
-Add one folder per finished video under Examples. Keep scripts, decisions and credits together. Store media separately. The PoE2 HQ master used 1080p60, superseding the earlier 30 fps cut.
+## Which instruction wins?
+
+Apply the latest approved brief and feedback first, then game-specific guidance, then general defaults. Examples record past decisions. An old sponsor cue, patch mechanic or runtime target stays with that video.
+
+## Reference
+
+- [PoE2 Top 10 script](Examples/PoE2-1.0.1/Script.md) · [Handoff, thumbnail, chapters and credits](Examples/PoE2-1.0.1/Handoff.md)
+- [Sources and editorial decisions](General/Sources.md) · [Archived first guide](General/Archive/Editing-Guide-v1.md)
+
+Keep each recurring rule in one guide and link to it elsewhere. Update the matching example when a new convention needs a demonstration.

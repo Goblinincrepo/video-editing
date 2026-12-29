@@ -20,7 +20,11 @@ Use the approved brief for each video. The settings below reproduce the [PoE2 HQ
 | Single-pass timeline alternative | Use 17 Mbps as a starting target for the whole edit. Inspect dense combat before delivery. |
 | Audio | Preserve narration and sponsor audio. Mute source gameplay. No background music. |
 
-For a new audio encode, AAC stereo at 48 kHz and 320 kbps is a suggested starting point. Keep an approved compatible mix intact whenever possible.
+### YouTube SDR reference
+
+[YouTube’s upload guidance](https://support.google.com/youtube/answer/1722171?hl=en) recommends 8 Mbps for 1080p at 24–30 fps and 12 Mbps at 48–60 fps. The 17 Mbps gameplay target above is a channel choice for busy combat. For an entirely 30 fps recording, keep 30 fps unless the brief calls for another rate. Reserve the mixed-rate 60 fps workflow for edits that benefit from real high-frame-rate footage.
+
+For SDR use BT.709, progressive H.264 High Profile, 4:2:0 and variable bitrate. Enable Fast Start for MP4 when available. Check that footage has been converted correctly before changing color tags. For a new stereo mix use AAC-LC at 48 kHz, targeting 384 kbps where supported. Preserve an approved compatible mix without another lossy encode.
 
 ## 3. Review a short test
 
@@ -34,9 +38,13 @@ Render a busy fight with facecam, credits and grouped tooltips. Watch at normal 
 - [ ] Run both checks below from the output folder, substituting the actual filename. Investigate any decode errors before delivery.
 
 ```powershell
-ffprobe -v error -show_entries stream=codec_name,width,height,avg_frame_rate,duration,bit_rate,sample_rate,channels:format=duration,size,bit_rate -of json "Final.mp4"
+ffprobe -v error -show_entries stream=codec_name,width,height,avg_frame_rate,duration,bit_rate,sample_rate,channels,pix_fmt,color_space,color_transfer,color_primaries:format=duration,size,bit_rate -of json "Final.mp4"
 ffmpeg -v error -xerror -i "Final.mp4" -map 0:v:0 -map 0:a:0 -f null -
 ```
+
+### Chapter check
+
+For [manual YouTube chapters](https://support.google.com/youtube/answer/9884579?hl=en), start at 00:00, supply at least three titled entries in increasing order and allow at least 10 seconds per chapter. Check the last start against the full runtime. If a reminder is too short, keep it in the edit and combine its chapter with the closing section.
 
 ## 5. Deliver
 

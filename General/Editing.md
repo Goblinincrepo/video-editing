@@ -56,12 +56,6 @@ For scripts, get to the point quickly. Explain the interaction directly. Say “
 - Bracketed ad cues in the approved script are edit instructions. Insert the supplied sponsor files at those cues. Keep their audio intact and remove commentary graphics.
 - Check both the midroll and any reminder for stray background audio. Use only the audio supplied with each ad.
 
-## Delivery checklist
+## Review and export
 
-- [ ] Export at **1920 × 1080** from the original footage. Check facecam sync and tooltip legibility.
-- [ ] Watch the opening and review narration cuts, creator changes, tooltip groups, ad boundaries and sign-off.
-- [ ] Check for duplicated dialogue where split camera recordings overlap.
-- [ ] Verify final runtime, audio/video sync, levels and chapter positions after the last pacing change.
-- [ ] Deliver a downloadable MP4 and updated YouTube chapters with creator names and source links.
-
-[Export and delivery instructions](Export.md)
+Log cut-specific corrections in the [edit sheet](Edit-Sheet.md). Check for duplicated speech at camera-file joins. Review the opening, build changes, grouped tooltips and sign-off at normal speed. Follow [Export and delivery](Export.md) for technical settings, verification and chapters.
