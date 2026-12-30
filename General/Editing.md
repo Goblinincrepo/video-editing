@@ -1,5 +1,7 @@
 # Goblin Inc · ARPG video editing guide
 
+Follow [Narration and visual reference](Narration.md) for scripted edits. Only the microphone enters the mix from a reference recording. Use separate gameplay and prepared graphics.
+
 Apply these defaults to Goblin Inc videos. Use build labels, facecam, tooltips and sponsor cues only where relevant. The latest project brief and the recorded delivery take priority.
 
 ## Editing priorities

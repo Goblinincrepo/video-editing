@@ -1,5 +1,7 @@
 # [Working title]
 
+Give each section a stable ID. Keep optional hover reminders and editing directions on separate non-spoken lines. Follow [section recording](Narration.md).
+
 Use this template for new scripts. Keep a supplied spoken draft in its existing format unless the presenter requests restructuring.
 
 ## Brief · remove before recording

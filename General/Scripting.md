@@ -1,5 +1,7 @@
 # Writing Goblin Inc videos
 
+Use [the section recording workflow](Narration.md) by default. Start with text or dictation. No preliminary video or second voice pass is needed.
+
 Start with the [script template](Script-Template.md) and the brief. Identify the viewer’s question and the intended takeaway. Mention a patch or season only when it affects the answer or the brief requests it. If no host is named, omit the personal introduction.
 
 ## When a presenter supplies a script
@@ -73,4 +75,4 @@ For game-specific ranking structures and benchmarks, follow the relevant format 
 1. Check creator spelling against the channel or supplied source. Flag conflicting names instead of guessing. Verify any relevant versions, item names and breakpoints. Keep missing evidence in the review notes.
 2. Count only spoken words. Estimate seconds as spoken words × 60 ÷ narration WPM, plus timed inserts and planned silent holds. Count a spoken ad once. Use a measured read when available.
 3. Read aloud. In new copy, trim redundant explanations while keeping repetition that adds emphasis or sets up a comparison. Check the return from any sponsor break.
-4. After approval, record the voiceover and transfer cue phrases to the [edit sheet](Edit-Sheet.md). Save the approved script with its finished project under Examples.
+4. After approval, record each section with its visual references and transfer cue phrases to the [edit sheet](Edit-Sheet.md). Save the approved script with its finished project under Examples.
