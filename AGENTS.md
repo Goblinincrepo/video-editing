@@ -6,7 +6,8 @@ Start with the approved brief and [repository index](README.md). Read only the g
 
 ## Keep editors' computers available
 
-- Avoid local GPU work across the team, including hardware decoding, transcription, proxy generation, analysis, effects and encoding. Do not assume a dedicated GPU or automatically enable hardware acceleration.
+- Handle editing independently by default. Leave local GPU acceleration off unless the editor explicitly authorizes it for the current job. Do not routinely ask for GPU access.
+- “It's fine to use the GPU for whatever task you need” or equivalent permission covers all useful GPU steps for this job on that editor's machine, including decoding, transcription, analysis, proxies, effects and rendering. Respect narrower limits and revocation. Permission expires when the job ends and never transfers to another editor or machine. Use supported tools only and keep shared defaults unchanged.
 - Prefer an available, approved remote workspace for sustained processing. Check access to the originals, storage and runtime before scheduling a render. Get approval before sending private footage to a new provider or incurring new charges.
 - Keep routine local tasks light. If remote processing is unavailable, continue with scripts, cue sheets and existing analysis. Flag heavy pending work instead of automatically saturating a coworker's CPU.
 - Preserve original footage and precise source offsets. Use proxies only for review. Reuse transcripts and shot selections when their sources match. Recheck affected cues, credits, sync and chapters after timing changes.
