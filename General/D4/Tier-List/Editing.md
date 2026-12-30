@@ -2,9 +2,18 @@
 
 Inherit [General editing](../../Editing.md), [Diablo 4 editing](../Editing.md) and the [tier list guide](README.md).
 
-For tier lists with activity-specific picks, follow the spoken hierarchy: tier, class, push build, speedfarm build. Reveal the tier and add each class at its introduction; do not reveal later placements early unless the brief calls for it. Maintain the class/build/creator title hierarchy and add a clear activity label. Change that label and use activity-appropriate footage even when the build name stays the same. Show the completed ranking and recommendation summary at the conclusion when useful.
+## Opening and ranking sequence
 
-Anchor leaderboard graphics to the comparison being discussed, using verified results for the correct version, date and category. Remove them when the narration moves on. Show conditional rankings with a clear qualifier rather than presenting them as a second confirmed ranking. Use representative gameplay at normal speed to demonstrate mobility or animation frequency; avoid misleading speed changes or selectively staged failures. For uncertain or bug-dependent mechanics, show the observed behavior without speculative diagrams or automation setup instructions.
+Start teaser gameplay with the presenter in the lower left from the first frame. Vary leading builds. Retain teaser credits unless explicitly waived. When discussing ranking criteria, reveal damage in red, survivability in green and speed in gold. Listen for each spoken word before bringing it in. Clear the group promptly after the last term.
+
+1. Introduce each class with moving cinematic art, background motion and a deliberate title reveal matched to the reference.
+2. Animate its recognizable portrait into the progressive board over blurred gameplay. Keep earlier placements visible. Use only relevant rows and withhold future picks. Label conditional placements clearly and restore the main ranking afterward.
+3. Cut to relevant gameplay. Override the general title order here. Use the largest type for the build, then italic class and PUSH or SPEEDFARM on separate lines with a tiny creator credit below. Place the grade immediately right of the class/activity pair, centered between those lines. Keep tier colors consistent.
+4. Reveal push and farming answers separately on the spoken cues. Emphasize each answer and change the activity label and footage even for a repeated build. Show the completed board at the conclusion when useful.
+
+For Tower comparisons, verify the version, category and date. Crop to the heading and relevant run cards, blur gameplay lightly and keep the presenter sharp. Retain class highlights, fade conflicting headers away and restore them after the comparison. Clear the board when the discussion ends.
+
+Use representative gameplay at normal speed to demonstrate mobility or animation frequency; avoid misleading speed changes or selectively staged failures. For uncertain or bug-dependent mechanics, show the observed behavior without speculative diagrams or automation setup instructions.
 
 ## Cue sheet
 
