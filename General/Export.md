@@ -30,6 +30,12 @@ For SDR use BT.709, progressive H.264 High Profile, 4:2:0 and variable bitrate. 
 
 Render a busy fight with facecam, credits and grouped tooltips. Watch at normal speed and inspect fine text at 100% size. Check for blocky effects, stutter, clipped labels and obstructed combat. Listen across a dialogue cut and both edges of the sponsor insert.
 
+### Rendering and reviews
+
+Use GPU acceleration by default when the GPU is available and a representative test shows a benefit at comparable quality. Check other workloads first. Respect opt-outs, avoid contention and use CPU when the GPU is occupied or unsuitable. Distinguish hardware decoding, effects and encoding when reporting usage.
+
+For time-limited renders, split at exact frame boundaries into recoverable sections. Keep a common timebase and compatible encoding settings. Check each frame count and continuity, assemble once and retain continuous narration without restarting the audio at each join. Inspect the assembled master for blank or stale frames at cuts and graphic exits. Review proxies are temporary. Rebuild the master from original sources at the approved settings.
+
 ## 4. Verify the final MP4
 
 - [ ] Confirm 1080p60 and H.264. Compare audio and video durations. Check lip sync at the beginning, middle and end.
@@ -48,4 +54,10 @@ For [manual YouTube chapters](https://support.google.com/youtube/answer/9884579?
 
 ## 5. Deliver
 
-Send the verified master, chapter list and source credits. If a file limit requires splitting, provide numbered parts and a joiner. Reassemble without re-encoding and compare SHA-256 hashes of the original and reassembled MP4 with Get-FileHash. Keep footage, renders and delivery parts outside Git.
+Deliver one playable MP4 per requested version. No multipart downloads or join scripts. If transfer limits block a review, use a compact single review MP4. Keep master quality unchanged. Store assets and exports privately in the agreed cloud folders and use Frame.io for timestamped review when supported. Keep earlier approvals intact and media outside Git.
+
+Verify the remote folder, link, size and checksum when available. Report what actually rendered, transferred and passed checks. Distinguish local completion from upload and state any blocker. Release computer control as soon as UI work ends.
+
+For YouTube descriptions, use the final narration and timeline for rankings, chapter times and source credits. Verify full guide, sponsor and community URLs. Flag missing campaign links. Use a previous description for structure only.
+
+Keep future work on manifests, reusable motion presets, persistent rendering and resumable transfers separate from active edits.
