@@ -1,0 +1,17 @@
+# Goblin Inc editing workflow
+
+Start with the approved brief and [repository index](README.md). Read only the guides for the current task, game and format. Keep the existing editorial and export quality checks.
+
+## Keep editors' computers available
+
+- Avoid local GPU work across the team, including hardware decoding, transcription, proxy generation, analysis, effects and encoding. Do not assume a dedicated GPU or automatically enable hardware acceleration.
+- Prefer an available, approved remote workspace for sustained processing. Check access to the originals, storage and runtime before scheduling a render. Get approval before sending private footage to a new provider or incurring new charges.
+- Keep routine local tasks light. If remote processing is unavailable, continue with scripts, cue sheets and existing analysis. Flag heavy pending work instead of automatically saturating a coworker's CPU.
+- Preserve original footage and precise source offsets. Use proxies only for review. Reuse transcripts and shot selections when their sources match. Recheck affected cues, credits, sync and chapters after timing changes.
+
+## Preserve working versions
+
+- Keep main as the production branch. Before each batch of changes, record the current main commit and create a fresh backup/YYYY-MM-DD-shortSHA branch at that commit if one does not already exist. Leave backup branches untouched.
+- Work on a separate branch. Document what changed, what was checked and any limitations before merging. Record the commit used for each project in its handoff.
+- For recovery, create a new branch from the chosen backup or recorded commit. Compare it with main and restore the affected files through a reviewed change. Preserve later unrelated work and avoid force pushes.
+- A backup branch shares the repository's storage. Keep an independent copy of release snapshots in team-controlled storage. Keep private footage, fonts, textures and project assets outside this public repository and record their locations in the private handoff.
