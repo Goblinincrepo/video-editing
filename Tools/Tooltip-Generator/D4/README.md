@@ -1,3 +1,9 @@
+# Diablo IV tooltip generator — V12 rarity review
+
+Run `python d4_v12.py` with the same private inputs as V11 below. Outputs use separate V12 names. Compare Insatiable Fury, The Hemat Stone and Litany of Sable with the Fists of Fate reference. Compare Aspect of Metamorphosis with the warm Crushing Screamseal palette. V12 renders that aspect directly. Check that its original icon is available. The batch has no standalone Legendary equipment layout.
+
+Check the cards side by side at 1080p before approving. Keep V11 as the fallback. Use a new asset revision and renew approvals after rendering.
+
 # Diablo IV tooltip generator — V11 review baseline
 
 This directory preserves the cumulative renderer developed during Season 16 production, including the exact V11 batch script, its V3 texture helper and V10 predecessor. It is a review-stage implementation, not a fully generalized or verified production generator.

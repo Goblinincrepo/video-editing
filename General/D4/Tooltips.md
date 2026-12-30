@@ -42,6 +42,12 @@ Continue processing assets with verified icons while the missing ones remain fla
 - Cache by resolved identity, variant, language, patch and renderer revision; invalidate when relevant data or styling changes. Do not silently reuse an old patch's assets.
 - Report missing, ambiguous or unverified assets explicitly. Never substitute a similarly named effect or invent tooltip text. Review the complete batch at intended editing scale before approval.
 
+## Rarity references
+
+Use the December 30 Fists of Fate reference for Uniques. Keep the panel charcoal grey through the header, with restrained champagne trim, muted tan gold lettering and neutral affixes. Reserve the warm burnt orange header fading to near black and saturated orange lettering for Legendary equipment and Aspects, as in Crushing Screamseal. Preserve artwork, roll highlights, rarity-specific framing and the correct layout for each type. Use the references for appearance only.
+
+The [V12 review batch](../../Tools/Tooltip-Generator/D4/README.md) supersedes V11 for rarity color review. Verify against both originals before approving new outputs.
+
 ## Implementation status
 
 The [V11 review implementation](../../Tools/Tooltip-Generator/D4/README.md) is available. It preserves the original texture renderer, six category layouts, corrected text alignment, spacing refinements and a historical icon acquisition experiment. It still depends on private inputs and historical review assets; automated name resolution and production validation are incomplete. Keep implementation separate from this policy.
