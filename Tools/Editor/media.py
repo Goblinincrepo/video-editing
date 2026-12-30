@@ -8,7 +8,7 @@ import subprocess
 import tempfile
 from fractions import Fraction
 
-VERSION = 1
+VERSION = 2
 
 
 def key(data):
@@ -54,7 +54,7 @@ def probe(path):
     v = next((s for s in streams if s["codec_type"] == "video"), {})
     a = next((s for s in streams if s["codec_type"] == "audio"), {})
     duration = float(data["format"].get("duration", 0))
-    return dict(video=v, audio=a, duration=duration)
+    return dict(video=v, audio=a, tracks=[t for t in streams if t["codec_type"] == "audio"], duration=duration)
 
 
 def pauses(path, dest):
@@ -125,7 +125,7 @@ def segment(row, paths, size, fps, dest):
         f"[0:v]setpts=PTS-STARTPTS,fps={fps},scale={width}:{height}:"
         f"force_original_aspect_ratio=decrease,pad={width}:{height}:(ow-iw)/2:(oh-ih)/2,"
         f"setsar=1,format=yuv420p,trim=end_frame={frames}[v0]",
-        f"[1:a]aresample=48000,aformat=channel_layouts=stereo,atrim=end_sample={frames*(48000//fps)},"
+        f"[1:a:{row['track']}]aresample=48000,aformat=channel_layouts=stereo,atrim=end_sample={frames*(48000//fps)},"
         "asetpts=PTS-STARTPTS[a]"]
     i = 0
     for layer in row.get("layers", []):

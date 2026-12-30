@@ -1,5 +1,7 @@
 # Edit sheet · [video title]
 
+For [section recordings](Narration.md), record the mic track, kept and excluded audio ranges, hover timestamps, exact cue, approved overlay and separate gameplay range. Preserve editing notes as directions only.
+
 Copy this file for each video. Remove unused rows. Use a new cut ID for each review, for example Topic_v03. Keep earlier review copies until approval.
 
 ## Brief

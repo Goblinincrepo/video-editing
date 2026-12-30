@@ -1,5 +1,7 @@
 # Private editing worker
 
+For new scripted projects use [section recording](../../General/Narration.md). The existing example exercises the older separate host camera workflow.
+
 Experimental. Use Python 3.11+ and FFmpeg with ffprobe, libx264 and AAC on an approved CPU worker. No cloud account, automatic uploads, provisioning or GPU access are required. Run from the repository root. Keep project files outside the checkout. Use one writer per project and immutable originals. Allow disk space for lossless intermediate files.
 
 Copy [example.json](example.json) to a private project folder as project.json and replace its examples. The four-second fixture illustrates timing only. Record the actual Git commit and current status. Source paths resolve relative to project.json. Use trusted project files and local paths.

@@ -1,5 +1,7 @@
 # Goblin Inc editing workflow
 
+For scripted videos follow [Narration and visual reference](General/Narration.md). Draft from text first. Record final mic and screen cues together once per section. Use separate gameplay and approved graphics.
+
 Start with the approved brief and [repository index](README.md). Read only the guides for the current task, game and format. Keep the existing editorial and export quality checks.
 
 ## Keep editors' computers available

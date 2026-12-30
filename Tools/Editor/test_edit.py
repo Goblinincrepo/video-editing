@@ -177,6 +177,37 @@ class Editing(unittest.TestCase):
         p=self.project()
         m.verify(p.render(),240,p.size,60)
 
+    def test_reference(self):
+        import array
+        path = self.root/"obs.mkv"
+        m.ff(*m.source(self.root/"host.mp4"), *m.source(self.root/"ad.mp4"),
+             "-map","0:v","-map","0:a","-map","1:a","-c","copy",path)
+        voice=dict(path="obs.mkv",role="narration_reference")
+        self.data["assets"]["obs"]=voice
+        first=dict(id="one",video="game",audio="obs",audio_in=0,frames=30,**{"in":1})
+        second=dict(first,id="two",audio_in=1.5,**{"in":0})
+        self.data["cuts"]=[first,second]
+        with self.assertRaisesRegex(ValueError,"mic_track"):
+            self.project()
+        voice.update(mic_track=1,reviewed_track=1,reviewed_sha256=m.digest(path),exclude=[[.5,1.5]])
+        p=self.project()
+        p.prepare("obs","pauses")
+        out=p.render()
+        for t in (.05,.55):
+            samples=array.array("h",m.ff(*m.source(out,t),"-t","0.4","-ac","1","-f","s16le","-"))
+            self.assertAlmostEqual(sum(a<0<=b for a,b in zip(samples,samples[1:]))/.4,880,delta=6)
+        self.assertEqual(p.handoff()["cuts"][1]["audio_in"],1.5)
+        self.data["assets"]["alias"]=dict(path="obs.mkv")
+        for changes in [dict(video="obs"),dict(audio_in=.25),dict(audio="host"),
+                        dict(layers=[dict(asset="alias",span=[0,30],box=[0,0,30])])]:
+            self.data["cuts"]=[dict(first,**changes)]
+            with self.assertRaises(ValueError):
+                self.project().plan()
+        self.data["cuts"]=[first]
+        voice["mic_track"]=0
+        with self.assertRaisesRegex(ValueError,"Review mic"):
+            self.project().plan()
+
     def test_worker_gate(self):
         r=subprocess.run([sys.executable,Path(__file__).with_name("edit.py"),self.file,"render"],
                          capture_output=True)

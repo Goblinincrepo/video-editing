@@ -1,5 +1,7 @@
 # Goblin Inc · Video editing
 
+Default for scripted videos: [one narration take with screen references per section](General/Narration.md).
+
 Keep shared guidance presenter-neutral and reusable. Read the current project brief and only the relevant instruction hierarchy.
 
 ## Choose the task
