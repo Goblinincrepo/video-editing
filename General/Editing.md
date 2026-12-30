@@ -68,7 +68,7 @@ If a dialogue cut sounds rushed or clips a syllable, restore the continuous take
 
 ## Thumbnails
 
-Use actual class models from game captures or approved renders. Preserve recognizable faces, armor and silhouettes. Match the reference's main composition and type scale while varying the palette. For an ensemble cover, layer cutouts with natural overlap against one background and reserve clear space for oversized stacked type. When combining references, let the selected lead design control the layout. Check readability at phone size and deliver the finished images as separate files.
+Follow the approved visual reference for composition, type scale and palette. Preserve the layout and colors when only the headline or character finish changes. Favor natural expressions, believable anatomy, textured materials and restrained highlights. Use game captures or artwork that fits the reference. A request for more natural characters does not require literal in-game cutouts. For an ensemble cover, layer cutouts with natural overlap against one background and reserve clear space for oversized stacked type. When combining references, let the selected lead design control the layout. Check readability at phone size and deliver the finished images as separate files.
 
 ## Review and export
 
