@@ -11,11 +11,19 @@ Apply these defaults to Goblin Inc videos. Use build labels, facecam, tooltips a
 3. Show the actual item, skill or passive as the presenter explains it. Give viewers enough time to read and compare related effects.
 4. Keep the build and footage creator easy to identify.
 
+## Layers and revisions
+
+Keep original gameplay, presenter and each graphic on independent tracks. Save source ranges, crop settings, timing and editable overlays through approval. Rebuild from clean plates if a review copy has baked-in graphics. Never patch over old lettering. Check every frame around replacements, including the exit and next cut.
+
+Keep ordinary titles, credits, warnings and labels transparent. Use weight, shadows and subtle outlines for contrast. Reserve solid backgrounds for authentic UI, deliberate boards and designed full-screen cards. Center important warnings with selective color, light gameplay dimming and the presenter visible where practical.
+
+Lock approved sections, including intro, narration, sponsors and ending. Apply revisions only to the requested elements. Preserve unrelated cuts, timing and the approved mix through the master.
+
 ## Opening and framing
 
 - When using facecam, start with the presenter full screen for roughly **2–3 seconds**, then cut to gameplay with their facecam in the bottom left.
 - Use an exciting gameplay clip as a teaser. Credit the creator when the footage starts. Hold back the build title until the formal introduction.
-- Once the build is introduced, keep its name and class or ascendancy visible in the upper left for the entire section. Use a large, bold uppercase class name with a smaller italic build name underneath. Warm off-white or muted gold lettering against a dark gradient works well.
+- Once the build is introduced, keep its name and class or ascendancy visible in the upper left for the entire section. Use a large, bold uppercase class name with a smaller italic build name underneath. Warm off-white or muted gold lettering with a subtle shadow works well.
 - On a change of source, briefly show the incoming creator’s name prominently in the center with a red YouTube play icon and high-contrast text. Check the spelling against the channel. Credit each variant separately when two creators share one build.
 - Once the centered YouTube logo and name fade away, show the creator’s name in a smaller white line beneath the build title in the upper left. Keep that credit visible until the source changes. During an untitled gameplay teaser, show only the creator’s name there.
 - Keep the center clear for combat. Check that the title, facecam and tooltips don’t cover one another.
@@ -24,11 +32,15 @@ Apply these defaults to Goblin Inc videos. Use build labels, facecam, tooltips a
 
 Use short, understated fades between builds. Let the central credit fade out before the smaller credit appears. Keep the facecam, titles and tooltips steady when a recording is split into multiple files. Skip elaborate wipes, zooms, flashes and sound effects.
 
+Scrub consecutive reference frames to match weight, size, color, spacing, alignment, movement and pacing. Ease titles and cards in and out briefly. Reveal emphasis lines on their spoken cues, hold only long enough to read and clear them when the point lands. When the reference uses a tint or blur, apply it to gameplay beneath the presenter. Hard cuts are fine during combat.
+
 ## Gameplay selection
 
 Use the YouTube sources supplied for the project. Favor active mapping, dense packs, movement, boss kills and demonstrations of the interaction being discussed. Match the footage to the point whenever possible.
 
-For short sources, keep the creator’s video playing under the commentary and tooltips. Guide footage is acceptable when combat runs out. Reuse a clean section if needed. Avoid end screens, unrelated promos and obvious quick loops. Keep source audio muted so the commentary stays clear.
+For short sources, keep the creator’s video playing under the commentary and tooltips. Use guide footage only for a relevant demonstration. Reuse a clean section if needed. Avoid end screens, unrelated promos and obvious quick loops. Keep source audio muted so the commentary stays clear.
+
+Inspect the actual source. Trim unrelated menus, chat promos, guide screens, playback controls, ribbons and blank frames. Crop bars and distractions proportionally without stretching or moving the presenter and graphics. Check all four corners at each source change. Preserve attribution and essential HUD elements.
 
 ## Tooltip timing and layout
 
@@ -53,6 +65,10 @@ If a dialogue cut sounds rushed or clips a syllable, restore the continuous take
 - **No background music.** Keep the narration clean and mute source gameplay audio. Only include music if a future brief explicitly requests it.
 - Bracketed ad cues in the approved script are edit instructions. Insert the supplied sponsor files at those cues. Keep their audio intact and remove commentary graphics.
 - Check both the midroll and any reminder for stray background audio. Use only the audio supplied with each ad.
+
+## Thumbnails
+
+Use actual class models from game captures or approved renders. Preserve recognizable faces, armor and silhouettes. Match the reference's main composition and type scale while varying the palette. For an ensemble cover, layer cutouts with natural overlap against one background and reserve clear space for oversized stacked type. When combining references, let the selected lead design control the layout. Check readability at phone size and deliver the finished images as separate files.
 
 ## Review and export
 
