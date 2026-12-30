@@ -1,0 +1,103 @@
+{
+  "guide_commit": "record the revision used",
+  "status": {
+    "stage": "rough cut",
+    "approved": [],
+    "pending": [
+      "Verify actual cue and source credit"
+    ],
+    "next": "Review first cut"
+  },
+  "fps": 60,
+  "size": [
+    1920,
+    1080
+  ],
+  "assets": {
+    "game": {
+      "path": "game.mp4",
+      "role": "gameplay",
+      "creator": "Example"
+    },
+    "host": {
+      "path": "host.mp4",
+      "transcript": "words.json"
+    },
+    "card": {
+      "path": "card.png"
+    },
+    "ad": {
+      "path": "ad.mp4",
+      "role": "sponsor"
+    }
+  },
+  "templates": {
+    "facecam": {
+      "box": [
+        0,
+        810,
+        480
+      ]
+    },
+    "credit": {
+      "box": [
+        480,
+        360,
+        960
+      ]
+    },
+    "title": {
+      "box": [
+        40,
+        40,
+        520
+      ]
+    },
+    "tooltip": {
+      "box": [
+        1400,
+        80,
+        480
+      ]
+    }
+  },
+  "cuts": [
+    {
+      "id": "intro",
+      "chapter": "Introduction",
+      "video": "game",
+      "in": 0,
+      "audio": "host",
+      "audio_in": 0,
+      "frames": 120,
+      "cue": "Example only",
+      "layers": [
+        {
+          "template": "facecam",
+          "asset": "host",
+          "in": 0,
+          "span": [
+            0,
+            120
+          ]
+        },
+        {
+          "template": "credit",
+          "asset": "card",
+          "span": [
+            0,
+            90
+          ]
+        }
+      ]
+    },
+    {
+      "id": "insert",
+      "video": "ad",
+      "audio": "ad",
+      "in": 0,
+      "frames": 120,
+      "sponsor": true
+    }
+  ]
+}

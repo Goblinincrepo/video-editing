@@ -15,3 +15,9 @@ Start with the approved brief and [repository index](README.md). Read only the g
 - Work on a separate branch. Document what changed, what was checked and any limitations before merging. Record the commit used for each project in its handoff.
 - For recovery, create a new branch from the chosen backup or recorded commit. Compare it with main and restore the affected files through a reviewed change. Preserve later unrelated work and avoid force pushes.
 - A backup branch shares the repository's storage. Keep an independent copy of release snapshots in team-controlled storage. Keep private footage, fonts, textures and project assets outside this public repository and record their locations in the private handoff.
+
+## Limit context without cutting review
+
+- Resume from private project status, pending decisions and the affected cut IDs. Retrieve only the relevant transcript window, source ranges and review notes. Read [efficiency guidance](General/Efficiency.md) when planning a project.
+- For scripts use General/Scripting.md. For picture edits use General/Editing.md and the relevant game's Editing.md. Follow applicable format overrides. Load General/Export.md during delivery. Open examples or archived instructions only for a specific question.
+- Use the [project CLI](Tools/Editor/README.md) on an approved CPU worker. Keep full logs, media, project JSON, caches and model files outside Git. Report counts, changes and exceptions. Never infer verified gameplay, approval or token savings from automated checks.
