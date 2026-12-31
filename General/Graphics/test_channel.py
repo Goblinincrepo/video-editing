@@ -109,6 +109,14 @@ class EditorialChecks(unittest.TestCase):
         self.events.pop(3)
         self.fails("Missing visual transition")
 
+    def test_relay_default(self):
+        event = self.events[3]
+        event.pop("preset")
+        self.assertEqual(channel.check_plan(self.p), [])
+        for height in (720, 1080):
+            item = channel.intro(event, height)
+            self.assertEqual((item.id, item.cut, item.length), ("01", 16, 220))
+
     def test_retired_preset(self):
         self.events[3]["preset"] = "strip"
         self.fails("Use current preset")
@@ -141,7 +149,10 @@ class EditorialChecks(unittest.TestCase):
             self.events[3].update(preset=key, out=360+length, lines=lines)
             self.p["beats"][1]["read"] = 380
             self.events[4]["out"] = 980
-            self.assertEqual(channel.check_plan(self.p), [])
+            warnings = channel.check_plan(self.p)
+            legacy = [w for w in warnings if w.startswith("Legacy chapter")]
+            self.assertEqual(len(legacy), int(key != "01"))
+            self.assertEqual(warnings, legacy)
 
 
 if __name__ == "__main__":
