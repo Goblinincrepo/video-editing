@@ -176,7 +176,7 @@ class EditorialChecks(unittest.TestCase):
             channel.caption(Image.new("RGBA",(1280,720)),
                             {"kind":"choice","at":[10,650],"lines":["First","Second"]},1,1,1)
 
-    def test_relay_default(self):
+    def test_legacy_relay_default(self):
         event = self.events[3]
         event.pop("preset")
         self.assertEqual(channel.check_plan(self.p), [])
@@ -216,10 +216,75 @@ class EditorialChecks(unittest.TestCase):
             self.events[3].update(preset=key, out=360+length, lines=lines)
             self.p["beats"][1]["read"] = 380
             self.events[4]["out"] = 980
-            warnings = channel.check_plan(self.p)
-            legacy = [w for w in warnings if w.startswith("Legacy chapter")]
-            self.assertEqual(len(legacy), int(key != "01"))
-            self.assertEqual(warnings, legacy)
+            self.assertEqual(channel.check_plan(self.p), [])
+
+    def two_topics(self):
+        self.p["transition"] = {"preset": "02", "trigger": "new question"}
+        self.p["beats"][1].update(change="new question")
+        self.p["beats"][2].update(change="another option")
+        self.p["beats"][3].update(change="new question", read=1840)
+        self.events[3].pop("preset")
+        self.events[3]["out"] = 555
+        self.events.append({"kind": "chapter", "in": 1800, "out": 1995,
+                            "lines": ["HOW TO", "PLAY"]})
+        self.p["cuts"] = [367, 1807]
+
+    def test_video_style_applies_to_render_and_export(self):
+        self.two_topics()
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp)
+            plan = path/"plan.json"
+            plan.write_text(json.dumps(self.p), encoding="utf8")
+            film = channel.Film(plan, 720)
+            self.assertEqual(film.warnings, [])
+            self.assertNotIn("preset", self.events[3])
+            for n in (400, 1840):
+                self.assertIsNotNone(film.frame(n).getbbox())
+            with patch.object(film, "inspect"), patch.object(film, "spans", return_value=[]):
+                film.export(path/"out")
+            result = json.loads((path/"out/placement.json").read_text())
+            self.assertEqual(result["cuts"], [367, 1807])
+            self.assertEqual(result["audio"], [])
+
+    def test_cannot_switch_style(self):
+        self.two_topics()
+        self.events[-1]["preset"] = "01"
+        self.fails("Mixed chapter styles")
+
+    def test_mixed_event_presets_without_video_rule(self):
+        self.events.append({"kind": "chapter", "in":1800, "out":1995,
+                            "preset":"02", "lines":["HOW TO","PLAY"]})
+        self.fails("Mixed chapter styles")
+
+    def test_same_trigger_requires_same_treatment(self):
+        self.two_topics()
+        self.events.pop()
+        self.fails("Missing visual transition")
+
+    def test_unrelated_change_does_not_earn_a_title(self):
+        self.two_topics()
+        self.p["beats"][3]["change"] = "another option"
+        self.fails("Unexpected chapter transition")
+
+    def test_no_unmapped_title(self):
+        self.two_topics()
+        del self.p["beats"][3]["change"]
+        self.fails("no matching new question cue")
+
+    def test_no_conflicting_classifications(self):
+        self.two_topics()
+        self.p["beats"][1]["major"] = False
+        self.fails("Conflicting transition rule")
+
+    def test_style_and_trigger_are_independent(self):
+        self.two_topics()
+        self.p["transition"] = {"preset":"05", "trigger":"new build"}
+        for index in (1, 3):
+            self.p["beats"][index]["change"] = "new build"
+        for event in (self.events[3], self.events[-1]):
+            event.update(lines=["YOUR","NEXT","BUILD"], out=event["in"]+217)
+        self.p["cuts"] = [374, 1814]
+        self.assertEqual(channel.check_plan(self.p), [])
 
 
 if __name__ == "__main__":

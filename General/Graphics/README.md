@@ -25,22 +25,25 @@ Save as UTF-8 JSON. This stripped-down example needs no screenshots. Replace all
 {
   "fps": 60,
   "frames": 2400,
+  "transition": {"preset":"01","trigger":"new question"},
   "chapters": [[0,"Opening"],[610,"Which setup fits?"],[1380,"How it works"]],
   "assets": {},
   "beats": [
-    {"frame":610,"cue":"which setup fits","chapter":true,"major":true,"read":650},
-    {"frame":850,"cue":"the first setup","version":"Rapid","read":880},
+    {"frame":610,"cue":"which setup fits","chapter":true,"change":"new question","read":650},
+    {"frame":850,"cue":"the first setup","version":"Rapid","change":"another option","read":880},
     {"frame":1380,"cue":"how it works","chapter":true}
   ],
   "cuts": [626],
   "events": [
     {"kind":"open","in":0,"out":150},
-    {"kind":"chapter","in":610,"out":830,"preset":"01","lines":["WHICH SETUP","FITS YOUR GEAR?"]},
+    {"kind":"chapter","in":610,"out":830,"lines":["WHICH SETUP","FITS YOUR GEAR?"]},
     {"kind":"label","in":850,"out":1120,"lines":["RAPID","VERSION"]},
     {"kind":"close","in":2265,"out":2400}
   ]
 }
 ```
+
+For a new video with chapter graphics, set one `transition` on the plan. Choose a [preset](../Chapter-Intros/README.md) and a `trigger` that names the kind of change it marks. Classify each decision point with `change` before scheduling graphics. The checker requires a single title for every matching cue and rejects extra titles, mixed presets and titles covering other classified changes. Match the trigger text exactly. Check for missing or misclassified cues against the narration. Use the same rule in every section of a split render.
 
 All frame numbers are zero-based output frames, inclusive in and exclusive out. Use whole 30 or 60 fps. Record actual spoken **beats before events**. Start the first named chapter at zero. Add a viewer chapter for each subject worth revisiting, including relevant subtopics within one recording. Put actual incoming picture cuts in `cuts`.
 
@@ -51,7 +54,8 @@ All frame numbers are zero-based output frames, inclusive in and exclusive out. 
 | `pair` | Two card IDs in expected left-to-right order for this comparison. Repeat on each distinct spoken pair. |
 | `version` | Exact first line when an additional orientation label is needed. Omit if the image identifies the setup. |
 | `chapter` | True requires a navigation point within one second of the anchor. |
-| `major` | True requires a chapter transition in its reading hold. Set false to protect a continuation such as the second item in a comparison from a chapter graphic. Omit for unconstrained beats. |
+| `change` | Use the video’s trigger for matching changes. Give other changes a different name. Leave ordinary commentary unclassified. |
+| `major` | Older plans use true to require a title or false to keep a cue clear. With a video rule prefer `change`. |
 | `image_only` | Set true when the panel or live UI already communicates the point. The checker flags captions and chapter graphics during this cue. Native highlights and credits remain available. The editor identifies these beats by inspecting the shot. |
 | `until` | Optional exclusive end frame for the above restrictions, from `frame` through at least `read`. Defaults to one frame after `read`. |
 | `exception` | A specific reason a visual expectation cannot apply. Generates a review warning. Navigation is checked independently. |
@@ -72,7 +76,7 @@ Use a 1280 × 720 design grid. Dimensions scale with the output. Events draw in 
 | Event kind | Controls |
 | --- | --- |
 | `open`, `close` | Use one 2.5 s reveal starting at zero. Finish on a clean tail with about 2.25 s for the resolve, minimum 1.5 s. For a different approved opening, ending or a partial edit, record the specific reason under `exceptions.open` or `exceptions.close`. |
-| `chapter` | Use [01 The Relay](../Chapter-Intros/README.md) with two `lines`. Omit `preset` or specify `"01"`. Explicit legacy IDs remain available for existing timelines. Opening, closing and chapter graphics need exclusive space. Optional `hold` is the total reading hold in 60 fps frames. At 30 fps round total length up and incoming offsets to nearest, halves up. Check reports the required duration and incoming frame. |
+| `chapter` | Inherit the video's preset. Use two `lines` for 01 or 02 and three for 05. Existing plans without a video rule retain consistent event-level IDs, with 01 as the fallback for an omitted ID. Opening, closing and chapter graphics need exclusive space. Optional `hold` is the total reading hold in 60 fps frames. At 30 fps round total length up and incoming offsets to nearest, halves up. Check reports the required duration and incoming frame. |
 | `card` | `asset` ID and center `at`. For explanation pairs try [254,396] and [1026,396]. Default max `fit` is [375,530]. Optional `crop` is [left,top,right,bottom] in original image pixels. Preserve aspect ratio. Leave room for entry and 14 px of peak-to-peak travel over four seconds at 720p. Motion scales with output and settles for `hits`. |
 | `board` | Fit the entire `asset` with context intact. Verify the panel itself was captured in full. |
 | `hits` on card or board | List of [in,out,left,top,right,bottom] with absolute output frames and uncropped source coordinates. Show a clean hold first. Lift the native card line or sweep full board rows. Give grouped rows the same window. |
@@ -98,7 +102,7 @@ Legacy `compare` still renders its original unequal layout with a review warning
 
 ## Use the render
 
-Read `placement.json`. Composite each MOV over the original shot for its stated range with straight alpha. End the overlay at its out frame, with no repeated last frame. Cut the underlying picture at each listed `cuts` frame. Place each stereo WAV at `start_sample` in the 48 kHz timeline. This includes the 50 ms lead for The Relay. Keep voice continuous. The renderer produces overlays and cues only. Build and verify chapters in the actual master.
+Read `placement.json`. Composite each MOV over the original shot for its stated range with straight alpha. End the overlay at its out frame, with no repeated last frame. Cut the underlying picture at each listed `cuts` frame. Place each stereo WAV at `start_sample` in the 48 kHz timeline. This includes the 50 ms lead for 01 and 05. Cold Cut is silent. Keep voice continuous. The renderer produces overlays and cues only. Build and verify chapters in the actual master.
 
 Run the [editorial checks](../Editorial-QC.md) even on a clean plan. The tests in [test_channel.py](test_channel.py) use synthetic local data. Run `python -B General/Graphics/test_channel.py` after component changes. Update the manifest when changing a kit file.
 

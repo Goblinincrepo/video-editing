@@ -62,7 +62,7 @@ def chapter(preset, lines, height, hold):
 def intro(event, height):
     preset = event.get("preset", "01")
     if preset not in ("01", "02", "05"):
-        raise ValueError("Use current preset 01 The Relay for new chapter titles")
+        raise ValueError("Use current preset 01, 02 or 05")
     if "hold" in event and type(event["hold"]) != int:
         raise ValueError("Use integer reading frames at 60 fps")
     return chapter(preset, tuple(event["lines"]), height, event.get("hold"))
@@ -398,12 +398,38 @@ def caption(z, e, dt, left, s):
 
 
 
+def video_events(doc):
+    """Resolve one chapter style per video without modifying the supplied edit plan."""
+    rule = doc.get("transition")
+    if rule is not None:
+        if not isinstance(rule, dict) or rule.get("preset") not in ("01", "02", "05"):
+            raise ValueError("Use current preset 01, 02 or 05 for the video")
+        if not isinstance(rule.get("trigger"), str) or not rule["trigger"].strip():
+            raise ValueError("Name the change that triggers a chapter transition")
+        preset = rule["preset"]
+    else:
+        # Older plans specify a preset on each chapter, with 01 as the historical default.
+        preset = None
+    events = []
+    for event in doc["events"]:
+        if event["kind"] == "chapter":
+            selected = event.get("preset", rule["preset"] if rule else "01")
+            if preset is not None and selected != preset:
+                raise ValueError(f"Mixed chapter styles at {event['in']}. Keep preset {preset}.")
+            preset = selected
+            event = dict(event, preset=selected)
+        events.append(event)
+    return events
+
+
 def check_plan(doc):
     """Compare independent expectations with the scheduled events. No editorial inference."""
     fps, total = doc["fps"], doc["frames"]
     if type(fps) != int or fps not in (30, 60) or type(total) != int or total <= 0:
         raise ValueError("Use 30 or 60 fps and a positive frame count")
-    events = doc["events"]
+    events = video_events(doc)
+    rule = doc.get("transition")
+    matched = set()
     warnings, errors = [], []
     assets = set(doc.get("assets", {}))
     used = set()
@@ -435,8 +461,6 @@ def check_plan(doc):
                 errors.append(f"Use {count} frames for {item.name} at {a}")
             if swap not in doc.get("cuts", []):
                 errors.append(f"Schedule the incoming picture for {item.name} at {swap}")
-            if item.id != "01":
-                warnings.append(f"Legacy chapter {item.id} at {a}. Use 01 The Relay for new edits.")
             if item.id != "02" and a < .05*fps:
                 errors.append("Leave 50 ms for the chapter sound")
         elif kind == "open":
@@ -505,7 +529,17 @@ def check_plan(doc):
         if beat.get("exception", "").strip():
             warnings.append(f"{cue} — {beat['exception']}")
             continue
-        if beat.get("major") is False or beat.get("image_only"):
+        major = beat.get("major")
+        if rule and ("change" in beat or major is True):
+            change = beat.get("change")
+            if not isinstance(change, str) or not change.strip():
+                errors.append(f"Classify the change for {cue}")
+                continue
+            expected = change == rule["trigger"]
+            if major is not None and major != expected:
+                errors.append(f"Conflicting transition rule for {cue}")
+            major = expected
+        if major is False or beat.get("image_only"):
             until = beat.get("until", n+1)
             if type(until) != int or not n < until <= total:
                 errors.append(f"Check end of cue {cue} at {anchor}")
@@ -533,10 +567,22 @@ def check_plan(doc):
             if not want or not any(e["kind"] == "label" and want == e["lines"][0].casefold().strip()
                                    and min(n-e["in"],e["out"]-n) >= .18*fps for e in on):
                 errors.append(f"Missing version label for {cue}")
-        if beat.get("major") and not any(e["kind"] == "chapter" and
-                                         intro(e, 720).enter <= (n-e["in"])*60/fps
-                                         < intro(e, 720).length-intro(e, 720).exit for e in on):
-            errors.append(f"Missing visual transition for {cue}")
+        if major:
+            for e in on:
+                if e["kind"] != "chapter":
+                    continue
+                item = intro(e, 720)
+                if item.enter <= (n-e["in"])*60/fps < item.length-item.exit:
+                    if rule and e["in"] in matched:
+                        errors.append(f"Repeated transition cue for the same title at {e['in']}")
+                    matched.add(e["in"])
+                    break
+            else:
+                errors.append(f"Missing visual transition for {cue}")
+    if rule:
+        for e in events:
+            if e["kind"] == "chapter" and e["in"] not in matched:
+                errors.append(f"Chapter at {e['in']} has no matching {rule['trigger']} cue")
     if errors:
         raise ValueError("\n".join(errors))
     return warnings
@@ -556,7 +602,7 @@ class Film:
         self.height = height
         self.size = (height*16//9, height)
         self.s = height/720
-        self.events = sorted(self.doc["events"], key=lambda e: e.get("layer", 0))
+        self.events = sorted(video_events(self.doc), key=lambda e: e.get("layer", 0))
         self.cache = {}
 
     def frame(self, n):

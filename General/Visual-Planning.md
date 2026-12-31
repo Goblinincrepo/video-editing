@@ -26,7 +26,7 @@ A quick opening preview is for recognizing alternatives. Frame both names and th
 
 - Use the channel opening once over a strong, relevant moving shot. Keep speech moving. Let the image breathe briefly after it clears. Skip a redundant host or class slate when the voice already establishes the build and the next sentence calls for proof.
 - Read the opening back **noun by noun**. If it says “look at the ladder … different amulets, different seals, even different boots”, show the ladder, amulet pair, seal pair, then boot pair. That is four independent checks. Change the list with the recording. A guide without a ranking has no automatic ladder shot.
-- The pivot from listing options to the question the video will answer usually warrants a [current intro](Chapter-Intros/README.md). Cue it on the spoken promise, over fresh action. A card may precede the next navigation point. Keep the next item and its label clear until the title exits.
+- Use the chosen transition for the pivot from listing options to the main question if it matches the video’s rule. Cue it on the spoken promise, over fresh action. A card may precede the next navigation point. Keep the next item and its label clear until the title exits.
 - At each first explanation, check whether the item or interface identifies the setup. Use a short label only if it adds context. Save detailed advice for the relevant explanation. For a single setup, use one brief identification and get out of the way.
 
 ## Place the words in the shot
@@ -41,8 +41,8 @@ Check the start, middle and end of each hold. Place the takeaway beside one tool
 | --- | --- | --- |
 | Recording boundary | Did the recorder start another file? | Relink and check continuity. No automatic cut, title or marker. |
 | Viewer chapter | Would someone come back to find this explanation? | Add a precise, named jump point at the start of that thought. Split long walkthroughs at meaningful subtopics even within a file. Merge tiny fragments. |
-| Visual change | Does the viewer need to reset attention? | Major new question or subject → current preset. Another option in the same decision → clean cut or swap the evidence in place. Continuing demonstration → preserve the shot. |
+| Visual change | Does the viewer need to reset attention? | Change matches the video’s rule → chosen preset. Another option in the same decision → clean cut or swap the evidence in place. Continuing demonstration → preserve the shot. |
 
-Use **01 The Relay** for every chapter graphic. Choose a fresh shot with room for the gold goblin, vertical rule and two-line title. Keep the preset’s fonts, brush and tap, and incoming cut. Change the wording and footage with the topic. Leave navigation-only markers free of graphics.
+Before assembly, choose one [chapter design](Chapter-Intros/README.md) and define the change it marks. Classify comparable moments from the narration first. For example, a guide can use Cold Cut each time the viewer faces a new decision. Moving from one amulet to another within that decision gets a direct cut. Moving to a separate boots question gets Cold Cut again. Pick footage that works with the selected design. Leave navigation-only markers free of graphics.
 
 Name markers after the content someone will seek. Review the full chapter list against the final voice independently of the recording list. A long gear tour might have several navigation points and only one full transition. Preserve the whole demonstrated action even if its chapter begins mid-shot. See the [edit sheet](Edit-Sheet.md) and [preflight](Editorial-QC.md).
