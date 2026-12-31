@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc">
+  <title id="title">Purple Assault editable type and charcoal background</title>
+  <desc id="desc">Angled left headline with two color options. Add private artwork in the foreground group.</desc>
+  <style>
+    @font-face {
+      font-family: Anton;
+      src: local("Anton"), url("../Graphics/Fonts/Anton.ttf") format("truetype");
+      font-weight: 400;
+    }
+    text { font-family: Anton, Impact, sans-serif; font-weight: 400; }
+    .banner-red #strip { fill: #ef0809; }
+    .banner-red #verb { fill: #fff; }
+    .banner-red #result { fill: #ffe600; }
+    .number-red #strip { fill: #ffe600; }
+    .number-red #verb { fill: #050505; }
+    .number-red #result { fill: #ff1c20; }
+    .shadow { paint-order: stroke fill; stroke: #030303; stroke-width: 26; stroke-linejoin: round; }
+  </style>
+  <rect id="background" width="1920" height="1080" fill="#212121"/>
+  <!-- Set the class below to banner-red or number-red. -->
+  <g id="type" class="banner-red" text-anchor="middle" transform="matrix(1 -.132 -.075 1 67 123)">
+    <rect id="strip" width="712" height="172" stroke="#030303" stroke-width="7"/>
+    <text id="verb" x="356" y="151" font-size="150"
+          textLength="666" lengthAdjust="spacingAndGlyphs">DESTROY</text>
+    <text id="target" x="385" y="380" font-size="222" fill="#fff" class="shadow"
+          textLength="730" lengthAdjust="spacingAndGlyphs">TOWER</text>
+    <text id="result" x="421" y="721" font-size="369" class="shadow"
+          textLength="747" lengthAdjust="spacingAndGlyphs">150</text>
+  </g>
+  <g id="foreground"><!-- Add the private, checked character layer here. --></g>
+</svg>

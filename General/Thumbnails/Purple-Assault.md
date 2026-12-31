@@ -1,34 +1,34 @@
-# Purple Assault · working design
+# Purple Assault · charcoal revision
 
-Use a close action shot when the character and the achievement need equal weight. Keep this design separate from [Red Poster](Red-Poster.md). The second pass is a draft until selected.
+Make the character the focal point. Keep the name for continuity. Purple comes from the character's own gear. The latest brief replaces the painted sky and tower with flat, neutral dark gray. Keep both color options until one is selected.
 
-## Composition
+## Compose
 
-- Start from the [source and clean pose](README.md). Crop to the waist on the right, head near 62% across and 26% down. Keep both ends of the crest inside the frame. Keep the face and near hand sharper than the background.
-- Stack three tight lines on the left 42%. Tilt the whole block up about 5° toward the right. Use black condensed type on a yellow strip for the verb, white for the target and oversized yellow digits for the result. Give them a dark offset shadow. The reference reads **DESTROY** / **TOWER** / **150**. Preserve the brief when the wording changes.
-- Send a visible weapon or limb from the near hand toward the lower left. Let it skim the shadow under the digits. Keep all three lines readable. For an unarmed character use the existing gesture or motion. Never add the Warlock's flail to another character.
-- Keep the small secondary prop away from the face. Place a single distant silhouette behind the far shoulder. Give the video timestamp a quiet lower-right corner.
+1. Start from the [source and checked pose](README.md). Crop to the waist on the right. Put the face near 62% across and 28% down, tilted toward the viewer. Keep a small margin above the full headpiece. Preserve the dark in-game textures, crisp armor edges and clean silhouette.
+2. Use solid `#212121` behind the figure, including between the links and under the text. Omit the castle, clouds, haze, particles, outline and vignette. Preserve any color in the original material. Keep visible magic local to the source prop.
+3. Stack three tight lines on the left 42%. Angle the block up toward the right. Use condensed type with tight black shadows. The result is the largest line. Preserve the exact copy. Leave the bottom-right timestamp area clear.
+4. Bring an existing weapon or gesture diagonally toward the lower left, grazing the shadow under the result. Trace the connection from hand to tip. Keep every digit legible. Use the actual character's gear, including for games with no flail or offhand item.
 
-| Version | Light and depth |
-| --- | --- |
-| V1 · original | Bright purple backlight with a softer, foreshortened weapon close to the lens. |
-| V2 · draft | Black under the words, a small cold lilac opening behind the distant tower, restrained magic near the palm. Sharper flail and continuous chain. Preserve dark original armor and readable thin edges. |
+## Color comparison
 
-## Edit prompt for V2
+Use the [editable SVG](Purple-Assault.svg) in a private copy with the [kit's Anton font](../Graphics/Fonts/Anton.ttf). Keep the same character cutout and lettering positions. Change only the class on the `type` group. Place the character in the foreground group and check the full view and the 320 × 180 view.
+
+| Class | DESTROY | TOWER | 150 |
+| --- | --- | --- | --- |
+| `banner-red` | White on scarlet | White | Yellow |
+| `number-red` | Black on yellow | White | Scarlet |
+
+## Edit prompt
 
 ```text
-Make one full-bleed 16:9 action thumbnail. Take identity and materials from
-the source screenshot, movement from the clean pose and placement only from
-the prior layout. Match [distinctive details]. Crop the lunging figure at
-the waist on the right, tipping toward the viewer. Keep the face, headpiece,
-near fist and [actual weapon] crisp. Use a narrow cool highlight on the metal.
-Keep [secondary item] small. Against solid charcoal on the left, stack
-“[verb]” in black on a yellow strip, “[target]” in white, “[result]” in huge
-yellow type. Tilt together slightly upwards to the right. No other copy.
-Sweep [weapon or existing motion] diagonally below the number to the lower
-left. Keep its physical connection visible. Small patch of cold violet sky
-and a distant silhouette behind the figure. No haze over the armor, floating
-pieces, invented gear, particle field, graphic stroke, logo or border.
+Edit the same 16:9 thumbnail. Treat the existing figure and equipment as one
+locked cutout. Preserve [identifying details], pose, face, proportions, grip
+and game textures. Put solid neutral charcoal #212121 in every background gap.
+No scenery, texture, lighting gradient, mist, particles, stroke or new effects.
+Keep the crisp cutout and hard black type shadows. Preserve the same tight,
+angled, left-aligned stack. Render exactly “[verb]” in [ink] on a [color]
+strip, “[target]” in white and “[result]” in huge [color] digits.
+No other words, badges, logos or borders.
 ```
 
-Before accepting a revision, trace the weapon from hand to tip. Confirm the result still reads at feed size. Compare the face to the original screenshot again.
+For this Warlock, keep the connected square links and spiked flail sharp under the number, with the small red focus over the far palm. Check for changes in the visor and crest after the edit. Use the same base for both color passes. Keep earlier versions for comparison only. V1 had bright purple fog and a soft foreground flail. V2 sharpened the chain and retained a distant tower.
