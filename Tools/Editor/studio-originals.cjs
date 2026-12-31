@@ -1,6 +1,29 @@
 'use strict'
 const fs=require('fs'), path=require('path'), os=require('os'), {execFileSync}=require('child_process')
 const home=process.env.GOBLIN_STUDIO_HOME||path.join(os.homedir(),'AppData','Local','GoblinStudio')
+// Only select a complete export whose guide identifies this project.
+function companion(root,project){
+ const dir=path.join(root,'..','Exports')
+ if(!fs.existsSync(dir))return null
+ const hit=[]
+ for(const folder of fs.readdirSync(dir,{withFileTypes:true})){
+  if(!folder.isDirectory())continue
+  const base=path.join(dir,folder.name)
+  const batches=fs.readdirSync(base).filter(n=>/^Batch-\d+-of-\d+$/.test(n)).sort()
+  if(!batches.length)continue
+  const first=path.join(base,batches[0],'00-'+batches[0]+'-Guide.txt')
+  if(!fs.existsSync(first))continue
+  const header=fs.readFileSync(first,'utf8').replace(/^\uFEFF/,'').split(/\r?\n/,1)[0]
+  if(header!=='GOBLIN STUDIO | '+project)continue
+  const total=Number(batches[0].split('-').pop())
+  const complete=total===batches.length&&batches.every((name,i)=>{
+   const f=path.join(base,name,'00-'+name+'-Guide.txt')
+   return Number(name.split('-')[1])===i+1&&Number(name.split('-').pop())===total&&fs.existsSync(f)
+  })
+  hit.push({base,first,total,complete,modified:fs.statSync(first).mtimeMs})
+ }
+ return hit.sort((a,b)=>b.modified-a.modified)[0]||null
+}
 function scan(root,project,probe=path.join(home,'Runtime','ffprobe.exe')){
  const read=f=>JSON.parse(fs.readFileSync(f,'utf8').replace(/^\uFEFF/,''))
  const current=read(path.join(root,'current.json'))
@@ -30,7 +53,8 @@ function scan(root,project,probe=path.join(home,'Runtime','ffprobe.exe')){
   } catch(e){item.error=e.code==='ENOENT'?'Missing link or file':e.message.split('\n')[0]}
  }
  const originals=[...records.values()]
- return {host:os.hostname(),project:matches[0].name,ready:originals.length>0&&originals.every(x=>!x.error),originals}
+ const guide=companion(root,matches[0].name)
+ return {host:os.hostname(),project:matches[0].name,guide,ready:originals.length>0&&originals.every(x=>!x.error)&&guide?.complete!==false,originals}
 }
 module.exports=scan
 if(require.main===module){
