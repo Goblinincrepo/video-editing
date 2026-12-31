@@ -4,6 +4,7 @@ Read the current project brief, then the relevant general, game and format guide
 
 ## Channel-wide
 
+- [Thumbnails](Thumbnails/README.md) for character fidelity, poses and layouts
 - [Scripting](Scripting.md) and [script template](Script-Template.md)
 - [Editing](Editing.md) and [edit sheet](Edit-Sheet.md)
 - [Visual planning](Visual-Planning.md), [channel kit](Graphics/README.md), [current chapter intros](Chapter-Intros/README.md) and [editorial review](Editorial-QC.md)

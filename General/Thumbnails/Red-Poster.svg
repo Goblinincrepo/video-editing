@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc">
+  <title id="title">Red Poster editable type template</title>
+  <desc id="desc">Black headline over a red result on ivory. Add private artwork in the foreground group.</desc>
+  <style>
+    @font-face {
+      font-family: Anton;
+      src: local("Anton"), url("../Graphics/Fonts/Anton.ttf") format("truetype");
+      font-weight: 400;
+    }
+    text { font-family: Anton, Impact, sans-serif; font-weight: 400; }
+  </style>
+  <rect id="paper" width="1920" height="1080" fill="#faf4e9"/>
+  <g id="type" text-anchor="middle">
+    <text id="headline" x="960" y="198" font-size="210" fill="#080808"
+          textLength="1536" lengthAdjust="spacingAndGlyphs">DESTROY TOWER</text>
+    <text id="result" x="967" y="973" font-size="860" fill="#ed100c"
+          textLength="1848" lengthAdjust="spacingAndGlyphs">150</text>
+  </g>
+  <g id="ground"><!-- Add the small contact shadow or skid here. --></g>
+  <g id="foreground"><!-- Place the approved transparent pose here in the private copy. --></g>
+  <g id="placement-guide" display="none" fill="none" stroke="#007ca3" stroke-width="3">
+    <rect x="250" y="178" width="1410" height="882"/>
+    <circle cx="1036" cy="188" r="9"/>
+  </g>
+</svg>
