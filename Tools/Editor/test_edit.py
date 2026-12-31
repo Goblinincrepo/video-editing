@@ -204,6 +204,17 @@ class Editing(unittest.TestCase):
             with self.assertRaises(ValueError):
                 self.project().plan()
         self.data["cuts"]=[first]
+        demo = dict(first,video="obs",screen_demo=True,**{"in":0})
+        self.data["cuts"]=[demo]
+        with self.assertRaisesRegex(ValueError,"privacy"):
+            self.project().plan()
+        voice["reviewed_screen_ranges"]=[[0,.5]]
+        self.assertEqual(self.project().plan()[0]["track"],1)
+        for changes in [dict(audio_in=.1),dict(frames=31),dict(sponsor=True),dict(video="alias")]:
+            self.data["cuts"]=[dict(demo,**changes)]
+            with self.assertRaises(ValueError):
+                self.project().plan()
+        self.data["cuts"]=[first]
         voice["mic_track"]=0
         with self.assertRaisesRegex(ValueError,"Review mic"):
             self.project().plan()

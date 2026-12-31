@@ -14,8 +14,12 @@ python Tools/Editor/edit.py /private/project.json proxy game --worker
 python Tools/Editor/edit.py /private/project.json pauses host --worker
 python Tools/Editor/edit.py /private/project.json speech host --model /models/whisper --worker
 python Tools/Editor/edit.py /private/project.json words host --model /models/whisper --start 20 --worker
-python Tools/Editor/edit.py /private/project.json render --worker
+python Tools/Editor/review.py /private/project.json full --worker
 ~~~
+
+## Review workflow
+
+Use the [review worker](Review.md) for new edits. It handles parallel preparation, selected cuts, full reviews and approval checks. The older edit.py render entry point is for compatibility and lacks the review approval gate.
 
 - Start with empty cuts to inventory media. Status hashes all sources and writes .edit/latest.json and versioned project and handoff files. Save a status snapshot before editing. Restore a prior project by copying its project JSON beside the originals under a fresh name. Render receipts link revisions to master filenames. Keep review decisions in status and source attribution in assets.
 - Speech requires optional faster-whisper and a preinstalled compatible model. No model download is attempted. Alternatively supply a transcript file with source_sha256 from the handoff and words as an array of objects with word, start and end in source seconds. Omit --model for import. The words command retrieves up to 100 words starting within 20 seconds. Pauses outputs candidate silence ranges. Review all dialogue cuts by ear.

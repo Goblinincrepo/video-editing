@@ -41,7 +41,7 @@ Render a [720p review clip](#review-and-final-resolution) of a busy fight with t
 
 ### Rendering and reviews
 
-Use GPU acceleration by default when the GPU is available and a representative test shows a benefit at comparable quality. Check other workloads first. Respect opt-outs, avoid contention and use CPU when the GPU is occupied or unsuitable. Distinguish hardware decoding, effects and encoding when reporting usage.
+Use GPU acceleration when the job authorizes it, the GPU is available and a representative test shows a benefit at comparable quality. Check other workloads first. Respect opt-outs, avoid contention and use CPU when the GPU is occupied or unsuitable. Distinguish hardware decoding, effects and encoding when reporting usage.
 
 Report an ETA from measured throughput and remaining frames when asked. Account for assembly and full decode separately from transfer and platform processing.
 

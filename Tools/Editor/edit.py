@@ -30,6 +30,9 @@ def words(data, duration):
 
 
 class Project:
+    def source_digest(self, path):
+        return m.digest(path)
+
     def __init__(self, file, only=None):
         self.p = p = m.read(file)
         self.root = file.resolve().parent
@@ -44,7 +47,7 @@ class Project:
             path = (self.root / asset["path"]).resolve(strict=True)
             check(self.cache not in path.parents, "Generated files cannot be masters")
             self.paths[name] = path
-            self.ids[name] = m.digest(path)
+            self.ids[name] = self.source_digest(path)
             metadata = self.cached("probe", self.ids[name], ".json",
                                    lambda out: m.save(out, m.probe(path)))
             self.info[name] = m.read(metadata)
@@ -129,10 +132,20 @@ class Project:
             seen.add(tag)
             length = n / self.fps
             audio = row["audio"]
-            check(self.ids[video] not in self.hidden, "Reference screen cannot be background")
+            demo = row.get("screen_demo") is True
+            if demo:
+                check(video == audio and audio in self.refs and not row.get("sponsor")
+                      and row.get("audio_in") == row["in"],
+                      "A demonstration must use the same synced section recording")
+                allowed = self.p["assets"][audio].get("reviewed_screen_ranges", [])
+                check(any(number(a) and number(b) and a <= row["in"]
+                          and row["in"] + length <= b + 1e-8 for a,b in allowed),
+                      "Review the exact demonstration range for privacy first")
+            else:
+                check(self.ids[video] not in self.hidden, "Reference screen cannot be background")
             row["track"] = self.info[audio].get("track", 0)
             if self.refs and not row.get("sponsor"):
-                check(audio in self.refs and self.p["assets"][video].get("role") == "gameplay",
+                check(demo or (audio in self.refs and self.p["assets"][video].get("role") == "gameplay"),
                       "Use separate gameplay and narration_reference audio")
                 check(number(row.get("audio_in")), "Specify narration audio_in independently")
                 asset = self.p["assets"][audio]
@@ -205,7 +218,7 @@ class Project:
         summary = dict(revision=revision, fps=self.fps, frames=self.frames,
                        sources=self.ids, chapters=chapters,
                        status=self.p.get("status", {}), guide=self.p.get("guide_commit"),
-                       cuts=[{k:r[k] for k in ("id","timeline_frame","video","in","frames","cue","audio","audio_in","track","reference_at","direction")
+                       cuts=[{k:r[k] for k in ("id","timeline_frame","video","in","frames","cue","audio","audio_in","track","reference_at","direction","screen_demo")
                               if k in r} for r in rows])
         m.save(self.cache / ("handoff-"+revision+".json"), summary)
         m.save(self.cache / "latest.json", summary)
@@ -213,6 +226,9 @@ class Project:
         return summary
 
     def render(self):
+        check(not self.p.get("review_only") and not any(
+            a.get("preview") for a in self.p["assets"].values()),
+            "Relink preview assets before final delivery")
         self.handoff()
         check(self.rows, "No approved cuts")
         parts = []

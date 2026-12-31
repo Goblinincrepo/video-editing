@@ -2,7 +2,7 @@
 
 Use [the section recording workflow](Narration.md) by default. Start with text or dictation. No preliminary video or second voice pass is needed.
 
-Start with the [script template](Script-Template.md) and the brief. Identify the viewer’s question and the intended takeaway. Mention a patch or season only when it affects the answer or the brief requests it. If no host is named, omit the personal introduction.
+Start with the brief. Use the [script template](Script-Template.md) for new drafts. Identify the viewer’s question and the intended takeaway. Mention a patch or season only when it affects the answer or the brief requests it. If no host is named, omit the personal introduction.
 
 ## When a presenter supplies a script
 
@@ -38,8 +38,6 @@ Open with the topic and what viewers will learn. Organize each section around a 
 
 ### Introduce the list
 
-Start with the [script template](Script-Template.md) and the brief. Identify the viewer’s question and the intended takeaway. Mention a patch or season only when it affects the answer or the brief requests it. If no host is named, omit the personal introduction.
-
 For an unranked list, explain how you chose the builds and say they’re in no particular order. Use the actual criteria from the brief. A quick invitation to suggest overlooked builds fits here.
 
 ### Make each entry work as audio
@@ -68,11 +66,11 @@ For an unranked roundup, close briefly. Point to creator links, ask what viewers
 
 State the goal, criteria and tie-breaker before the first pick. Explain how exceptions or outliers affect placement. Announce tier changes aloud. When ranking groups and individual picks, distinguish the strongest group from the strongest single option. Explain why a runner-up loses even where it excels. Check the count, order and tier transitions against the brief.
 
-For game-specific ranking structures and benchmarks, follow the relevant format guide in the [game index](README.md).
+For game-specific ranking structures and benchmarks, see the [D4 class ranking rules](D4/Tier-List/README.md) when applicable.
 
 ## Before recording
 
 1. Check creator spelling against the channel or supplied source. Flag conflicting names instead of guessing. Verify any relevant versions, item names and breakpoints. Keep missing evidence in the review notes.
 2. Count only spoken words. Estimate seconds as spoken words × 60 ÷ narration WPM, plus timed inserts and planned silent holds. Count a spoken ad once. Use a measured read when available.
 3. Read aloud. In new copy, trim redundant explanations while keeping repetition that adds emphasis or sets up a comparison. Check the return from any sponsor break.
-4. After approval, record each section with its visual references and transfer cue phrases to the [edit sheet](Edit-Sheet.md). Save the approved script with its finished project under Examples.
+4. After approval, record each section with its visual references and transfer cue phrases to the [edit sheet](Edit-Sheet.md). Keep scripts private unless explicitly approved for publication under Examples.
