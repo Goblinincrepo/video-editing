@@ -1,0 +1,92 @@
+# Goblin Inc channel graphics
+
+Use this kit to carry the channel identity into a fresh edit. Start from the [spoken cues](../Visual-Planning.md). Keep project plans, recording paths, images and generated media local. Reuse the renderer, artwork and fonts at **one repository revision**. Never substitute the Studio icon, a traced logo, a similar system typeface or an old chapter effect.
+
+## Quick start
+
+Keep [kit.json](kit.json) and its eight files in their relative locations under `General/`. Compare the manifest to the live pinned revision before using a cached copy. Verification checks SHA-256 with LF line endings for scripts and license files. Restore any mismatched file from that same revision. The [chapter renderer](../Chapter-Intros/intros.py) is a sibling dependency.
+
+Use Python 3.10+, Pillow 10+, NumPy and, for movie export, FFmpeg with qtrle. From the directory containing `General`, with your project files in a separate working directory, run the commands below. Use a new output folder each time.
+
+```sh
+python -B General/Graphics/channel.py verify
+python -B General/Graphics/channel.py check ../work/plan.json --height 720
+python -B General/Graphics/channel.py sample ../work/plan.json --frame 650 --height 720 --out ../work/cue.png
+python -B General/Graphics/channel.py render ../work/plan.json --height 1080 --out ../work/final-art
+```
+
+The CLI defaults to 720 for review. Rebuild from source images at 1080 for delivery. Supply `--ffmpeg` if needed. For an existing Python compositor, import [channel.py](channel.py), create `Film(plan_path, height=1080)`, call `inspect()` and composite its `frame(n)` as straight-alpha RGBA at the absolute output frame. Add the chapter cues to the mix separately.
+
+## A runnable timing example
+
+Save as UTF-8 JSON. This stripped-down example needs no screenshots. Replace all copy, timings and navigation from the new recording.
+
+```json
+{
+  "fps": 60,
+  "frames": 2400,
+  "chapters": [[0,"Opening"],[610,"Which setup fits?"],[1380,"How it works"]],
+  "assets": {},
+  "beats": [
+    {"frame":610,"cue":"which setup fits","chapter":true,"major":true,"read":650},
+    {"frame":850,"cue":"the first setup","version":"Rapid","read":880},
+    {"frame":1380,"cue":"how it works","chapter":true}
+  ],
+  "cuts": [626],
+  "events": [
+    {"kind":"open","in":0,"out":150},
+    {"kind":"chapter","in":610,"out":830,"preset":"01","lines":["WHICH SETUP","FITS YOUR GEAR?"]},
+    {"kind":"label","in":850,"out":1120,"lines":["RAPID","VERSION"]},
+    {"kind":"close","in":2265,"out":2400}
+  ]
+}
+```
+
+All frame numbers are zero-based output frames, inclusive in and exclusive out. Use whole 30 or 60 fps. Record actual spoken **beats before events**. Start the first named chapter at zero. Add a viewer chapter for each subject worth revisiting, including relevant subtopics within one recording. Put actual incoming picture cuts in `cuts`.
+
+| Beat field | Meaning |
+| --- | --- |
+| `frame`, `cue` | Required anchor and short spoken phrase. Add `read` for a settled check up to one second after the anchor. Otherwise checks run on the anchor. |
+| `show` | List of asset IDs that must be readable together. For live footage, log the verified shot in the edit sheet. |
+| `pair` | Two card IDs in expected left-to-right order for this comparison. Repeat on each distinct spoken pair. |
+| `version` | Exact first line of the brief label at the first explanation. |
+| `chapter` | True requires a navigation point within one second of the anchor. |
+| `major` | True requires a current transition in its steady reading hold. Use a separate beat for the first item after it clears. |
+| `exception` | A specific reason a visual expectation cannot apply. Generates a review warning. Navigation is checked independently. |
+
+Keep a map of `assets` from unique IDs to original file paths relative to the plan or absolute. Give every unused ID a reason in `unused`. Use exact source images. For a hook preview, a beat like `{"frame":260,"read":280,"cue":"two different rolls","pair":["rollA","rollB"]}` can check two events like these.
+
+```json
+[
+  {"kind":"card","in":250,"out":370,"asset":"rollA","at":[298,382],"fit":[422,488]},
+  {"kind":"card","in":250,"out":370,"asset":"rollB","at":[982,382],"fit":[422,488]}
+]
+```
+
+## Compose the frame
+
+Use a 1280 × 720 design grid. Dimensions scale with the output. Events draw in list order, with higher optional `layer` values on top. Set `dim` to false on a treatment to omit its underlying soft shade. Keep the HUD and existing evidence visible. Review at playback speed. Fit the **real content** of each card, including any line you intend to enlarge.
+
+| Event kind | Controls |
+| --- | --- |
+| `open`, `close` | Use one 2.5 s reveal starting at zero. Finish on a clean tail with about 2.25 s for the resolve, minimum 1.5 s. For a different approved opening, ending or a partial edit, record the specific reason under `exceptions.open` or `exceptions.close`. |
+| `chapter` | Supply `preset` as a string and `lines` per [current chapter intros](../Chapter-Intros/README.md). Opening, closing and chapter graphics need exclusive space. Optional `hold` is the total reading hold in 60 fps frames. At 30 fps round total length up and incoming offsets to nearest, halves up. Check reports the required duration and incoming frame. |
+| `card` | `asset` ID and center `at`. For explanation pairs try [254,396] and [1026,396]. Default max `fit` is [375,530]. Optional `crop` is [left,top,right,bottom] in original image pixels. Preserve aspect ratio. |
+| `board` | Fit the entire `asset` with context intact. Verify the panel itself was captured in full. |
+| `hits` on card or board | List of [in,out,left,top,right,bottom] with absolute output frames and uncropped source coordinates. Show a clean hold first. Lift the native card line or sweep full board rows. Give grouped rows the same window. |
+| `spot` | Highlight a live UI state using `box` as [left,top,width,height] in the design grid. |
+| `label`, `note`, `compare` | Two `lines`, gold setup then ivory answer. Respectively upper left, open side and center gap. Fit once the panel sizes are known. |
+| `metric`, `single` | Three lines for condition, number and units or consequence. One line for a short standalone statement. |
+| `guest`, `credit` | Use `name` for the central introduction, then a one-entry `lines` array for the persistent credit. Retain exact spelling. Move the credit below any continuing header. |
+
+Text events accept optional `width` and `at` for the first line’s vertical center. Use the left edge for label, note and credit, horizontal center otherwise. Shorten overlong copy. Where a format requires custom elements, preserve its explicit rules and test against the kit.
+
+## Use the render
+
+Read `placement.json`. Composite each MOV over the original shot for its stated range with straight alpha. End the overlay at its out frame, with no repeated last frame. Cut the underlying picture at each listed `cuts` frame. Place each stereo WAV at `start_sample` in the 48 kHz timeline. This already includes the 50 ms lead for 01 and 05. Preset 02 is silent. Keep voice continuous. The renderer produces overlays and cues only. Build and verify chapters in the actual master.
+
+Run the [editorial checks](../Editorial-QC.md) even on a clean plan. The tests in [test_channel.py](test_channel.py) use synthetic local data. Run `python -B General/Graphics/test_channel.py` after component changes. Update the manifest when changing a kit file.
+
+## Assets
+
+[Gold-Goblin.png](Gold-Goblin.png) is the channel mark also used in The Relay. The bundled [Anton](Fonts/anton-OFL.txt), [Barlow and Barlow Condensed](Fonts/barlow-OFL.txt) files retain their SIL Open Font License notices. Font files match [Google Fonts at the recorded revision](https://github.com/google/fonts/tree/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl). Anton Regular is named Anton.ttf here.

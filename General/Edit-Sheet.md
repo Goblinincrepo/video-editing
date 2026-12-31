@@ -23,6 +23,16 @@ Keep this short. Link the approved reference and record only project choices tha
 | --- | --- | --- | --- | --- |
 | | | | | |
 
+## Cue and navigation pass
+
+Build the [expectations](Visual-Planning.md) from speech and originals before scheduling overlays. Keep each comparison in its own row, including each repeated use in the opening. Reuse the local [kit plan](Graphics/README.md) for timings. Annotate exceptions here.
+
+| Voice cue and output frame | What must be visible | Source ID, crop or live action | Emphasize and clear | Viewer chapter | Cut, label or preset and incoming frame |
+| --- | --- | --- | --- | --- | --- |
+| | | | | | |
+
+Reconcile the viewer chapter list with actual subjects inside long files. Keep the source file index separate. Mark unused or unverified evidence with a reason. Retain the kit revision, selected presets and technical or editorial exceptions.
+
 ## Assembly
 
 Use elapsed HH:MM:SS.mmm from the start of each named file. Source times locate footage. Timeline times locate the edit. Mark unknowns TBD until measured. Anchor graphics to spoken phrases so they survive recuts.
@@ -50,6 +60,8 @@ Identify the reviewed version alongside the cut ID. Record whether the note chan
 | | | | | |
 
 ## Handoff
+
+- [ ] Complete [editorial review](Editorial-QC.md), including the muted opening comparison, first version pivot, navigation, cue audio and branded finish.
 
 - [ ] Record the repository commit, approved review and source locations privately. Include editable layers and the remaining verification steps.
 

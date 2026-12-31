@@ -1,17 +1,17 @@
 # Export and delivery
 
-Use the approved delivery settings for this video. If the brief leaves settings open, use the defaults below for mixed-rate gameplay edits.
+Use the approved delivery settings for this video. An explicit finished local master request authorizes the original-quality final pass after internal quality checks. Preserve any requested review or approval hold. If the brief leaves settings open, use the defaults below for mixed-rate gameplay edits.
 
 ## Review and final resolution
 
 Use [linked originals](Narration.md#local-recordings-in-goblin-studio) for both visual review and final export. Low-resolution batch files are for transcription, navigation and planning. Before a long render, compare the source, edit and encoded file during motion. A 60 fps container can hold twelve distinct frames per second. Check actual motion, HUD edges and small text. If originals are unavailable, identify the affected sections before offering any explicitly labelled proxy preview. Never treat it as a quality review or final master.
 
 - **Review copies (720p)** — Render every video shown for feedback at **1280 × 720**, including short tests, chapter previews, revisions and full rough cuts. Set the review export size directly and keep the timeline frame rate and timing intact.
-- **Final version only (1080p)** — Keep the original media and full-resolution timeline. Once the edit is approved, render the final MP4 at **1920 × 1080** from the originals. Never upscale a review copy.
+- **Final version only (1080p)** — Keep the original media and full-resolution timeline. For an approved edit or a requested final master, render the final MP4 at **1920 × 1080** from the originals. Never upscale a review copy.
 
 ## 1. Prepare footage
 
-- Follow the [downloader setup](../Tools/Downloader/README.md). In Get_Gameplay_HQ.bat, check for “1920x1080 only”. Select 1 for main clips, 2 for extra demonstrations or 3 for a single source. Check failed_HQ.txt for missing clips.
+- When sourcing external gameplay, follow the [downloader setup](../Tools/Downloader/README.md). In Get_Gameplay_HQ.bat, check for “1920x1080 only”. Select 1 for main clips, 2 for extra demonstrations or 3 for a single source. Check failed_HQ.txt for missing clips.
 - Verify resolution and frame rate with MediaInfo or ffprobe. Scrub the first seconds of each clip because stream copies can start at a nearby keyframe.
 - Use original camera, gameplay and sponsor assets. Avoid upscaling, artificial sharpening and recompressing a previous render. Stream copy preserves source quality during extraction. Compositing the final video requires encoding.
 
@@ -35,7 +35,9 @@ For SDR use BT.709, progressive H.264 High Profile, 4:2:0 and variable bitrate. 
 
 ## 3. Review a short test
 
-Render a [720p review clip](#review-and-final-resolution) of a busy fight with facecam, credits and grouped tooltips. Watch at normal speed and inspect fine text at 100% size. Check for blocky effects, stutter, clipped labels and obstructed combat. Listen across a dialogue cut and both edges of the sponsor insert.
+Run the [editorial checks](Editorial-QC.md) alongside the technical pass. Build overlays at the delivery resolution from the kit and original images. Preserve deliberately placed chapter sounds in the narration mix. Never mix the gameplay track by accident.
+
+Render a [720p review clip](#review-and-final-resolution) of a busy fight with the actual layers used in this edit, including facecam, credits and grouped tooltips where applicable. Watch at normal speed and inspect fine text at 100% size. Check for blocky effects, stutter, clipped labels and obstructed combat. Listen across a dialogue cut and both edges of any sponsor insert.
 
 ### Rendering and reviews
 
@@ -59,11 +61,13 @@ ffmpeg -v error -xerror -i "Final.mp4" -map 0:v:0 -map 0:a:0 -f null -
 
 ### Chapter check
 
+Generate navigation from the actual spoken subjects. A source heading is a starting point. Check each embedded name and start against the locked frame map, then seek to long-section subdivisions and to the last entry. Regenerate the whole-second list separately after the final recut. The number of transitions can differ from both counts.
+
 For [manual YouTube chapters](https://support.google.com/youtube/answer/9884579?hl=en), start at 00:00, supply at least three titled entries in increasing order and allow at least 10 seconds per chapter. Check the last start against the full runtime. If a reminder is too short, keep it in the edit and combine its chapter with the closing section.
 
 ## 5. Deliver
 
-Deliver one playable MP4 per requested version. No multipart downloads or join scripts. If transfer limits block a review, reduce the review bitrate while keeping 720p and check text readability. Keep master quality unchanged. Store assets and exports privately in the agreed cloud folders and use Frame.io for timestamped review when supported. Keep earlier approvals intact and media outside Git.
+Deliver one playable MP4 per requested version. No multipart downloads or join scripts. If transfer limits block a review, reduce the review bitrate while keeping 720p and check text readability. Keep master quality unchanged. For a requested transfer, use the agreed private destination and Frame.io for timestamped review where supported. A local edit stays local. Keep earlier approvals intact and media outside Git.
 
 Verify the remote folder, link, size and checksum when available. Report what actually rendered, transferred and passed checks. Distinguish local completion from upload and state any blocker.
 

@@ -1,6 +1,6 @@
 # Goblin Inc · Video editing
 
-Default for scripted videos: [one narration take with screen references per section](General/Narration.md).
+For scripted videos, use [one narration take with screen references per section](General/Narration.md).
 
 Keep shared guidance presenter-neutral and reusable. Read the current project brief and only the relevant instruction hierarchy.
 
@@ -10,12 +10,18 @@ On the PC with the recordings, open the project and save it. Use Create Export f
 
 Start with [local source discovery](General/Narration.md#local-recordings-in-goblin-studio). Use the [Diablo 4 build guide](General/D4/Build-Guides/README.md) for that format and the [current chapter intros](General/Chapter-Intros/README.md) for major topic changes. Derive timing and shot choices from the new material. Keep an approved edit locked only when the user requests a revision of that edit.
 
+## First pass for a new edit
+
+Read [Editing](General/Editing.md), [Visual planning](General/Visual-Planning.md), [Edit sheet](General/Edit-Sheet.md), [Channel graphics](General/Graphics/README.md), [Editorial review](General/Editorial-QC.md) and [Export](General/Export.md) at one revision, plus only the relevant game, format and linked instructions. Prepare the [verified graphics kit](General/Graphics/kit.json) before styling. It carries the channel artwork, fonts and renderers across projects.
+
+Map the spoken comparisons before building graphics. Decide viewer chapters independently of source files and full transitions. Check the opening, first version switch and ending against the cut. A file passing technical validation still needs editorial review.
+
 ## Choose the task
 
 1. Start with [General](General/README.md): [scripting](General/Scripting.md), [script template](General/Script-Template.md), [editing](General/Editing.md) and [edit sheet](General/Edit-Sheet.md), as needed.
 2. Choose the game and format: [Diablo 4](General/D4/README.md) or [Path of Exile 2](General/PoE2/README.md). For example, a D4 class ranking adds the [tier list guide](General/D4/Tier-List/README.md), its script template and editing rules.
 3. For asset acquisition, use [Tools](Tools/README.md), including the [Windows downloader](Tools/Downloader/README.md) and [clip list instructions](Tools/Downloader/Generation.md).
-4. Follow [export and delivery](General/Export.md) after picture lock. Recheck chapters after timing changes. Save approved project documents under `Examples/<Game>/<Project-Title>/`; keep media outside Git.
+4. Apply [export and delivery](General/Export.md) at timeline setup and again after picture lock. Recheck chapters after timing changes. Save approved project documents under `Examples/<Game>/<Project-Title>/` only when requested. Keep media outside Git.
 
 ## Which instruction wins?
 
@@ -25,4 +31,4 @@ Latest approved brief and feedback → video format within the game → game-spe
 
 [Examples](Examples/README.md) · [Sources and editorial decisions](General/Sources.md) · [Archived first guide](General/Archive/Editing-Guide-v1.md)
 
-Skip examples and archives by default; open only relevant passages. Format folders without established specialized rules inherit their parent instructions.
+Skip examples and archives by default. Open only relevant passages when requested or needed. Format folders without established specialized rules inherit their parent instructions.

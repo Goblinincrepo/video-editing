@@ -21,23 +21,24 @@ Lock approved sections, including intro, narration, sponsors and ending. Apply r
 
 ## Goblin Inc guide style
 
-Use the opening, pacing and emphasis below for narrated gameplay guides. Follow any explicit format override. The treatments in the reference table are options for matching a specific video.
+For a new narrated edit, follow [visual planning](Visual-Planning.md) and use the [channel graphics kit](Graphics/README.md). Build a fresh picture and timing plan for the new material. Reuse the approved components directly. The kit includes the gold goblin, matching fonts, opening, closing, captions, item comparisons and native highlights. The Studio app icon is a different design. If the kit is unavailable, restore it from the same revision and report missing essentials. Keep working on independent tasks. Use a substitute only with explicit direction.
 
-- **Brand.** Open over active gameplay with the supplied gold goblin and GOBLIN INC only. Allow about 2.5 seconds. Spin the mark into place with slight overshoot, reveal the name horizontally from behind it, catch a brief reflection, hold and clear both together. Leave out slogans, play icons, host credits, class labels and build titles during the reveal. Keep the host’s own gameplay free of guest credits.
-- **Type.** Use heavy, slightly slanted Anton with a consistent soft shadow, including the upper-left label. For chapter intros, use the type specified in the selected preset. Pair ivory and gold with purple chapter accents. Use pale blue and white for instructional highlights and preserve native item colors. Check the finished composition at roughly 390 px wide before scaling a treatment across the edit.
-- **Density.** Give the eye one subject at a time. Let the fight play between points. Use supplied screenshots when relevant, including the opening comparison of alternatives. Remove extra icons, labels and captions that repeat visible names, types or stats. Keep a short conclusion when it explains a relationship, consequence or breakpoint the UI leaves implicit. For example, two set cards can share “ACTIVE TOGETHER”.
-- **Motion.** Ease cards in over 0.2–0.3 seconds with a small bounce and gentle float. Settle for reading. Use a quiet reflection or moving edge light to guide attention. Avoid constant oscillation, orbiting stars and heavy outlines. A soft pop may punctuate a meaningful entrance. Keep it below the voice and skip routine cut sounds.
-- **Emphasis.** Let the clean image register before lighting the target on its spoken cue. Use a thin luminous edge and a travelling glint or sweep. Enlarge only the relevant native line to about 120% of its displayed size, keeping the rest of the card steady and in context. Highlight grouped names or effects together when the voice refers to the group. Stagger only when the speaker names them separately.
+- **Opening.** Use the 2.5-second reveal over active gameplay with only the supplied gold mark and ivory GOBLIN INC. Give the next spoken claim room. Follow every named comparison in order. A comparison in the hook and its later explanation are separate cues. Save a full transition for the pivot into the main question.
+- **Type.** Use the kit’s slanted Anton, soft shadow, gold setup line and ivory takeaway. This order also applies to the short upper-left version label. Preserve native item colors. Chapter presets own their type and color order. Inherit explicit format overrides.
+- **Density.** Keep one focal point. Identify each version when its explanation begins. Let the fight breathe between teaching points. Omit icons, item labels and prose already visible on screen. Keep a short conclusion when it explains a relationship, consequence or breakpoint the UI leaves implicit.
+- **Motion.** Settle floating cards quickly with restrained overshoot and edge light. Avoid constant oscillation and heavy outlines. Keep cue audio below the voice and skip routine cut sounds.
+- **Emphasis.** Show the clean image first. Lift only the native line to about 120% on the spoken cue. Keep its context in place. Use a pale blue edge and a travelling glint. Highlight grouped names together and stagger only when individually named.
+- **Closing.** Leave the last demonstration visible through the explanation. Then resolve the same gold mark and ivory name over the last clean shot and fade to black with the kit close. Allow breathing room after the last syllable. Extend a clean picture tail if needed. Honor approved sponsor, end-screen or custom ending instructions.
 
 ## Matching an approved video
 
-Before a full render, cut a short sequence that includes a spoken emphasis, a busy fight and a change of graphic. Compare the reference and test at the same display size. Check the first visible frame, settled graphic and first clean frame after it leaves. Record the choices in the [edit sheet](Edit-Sheet.md#visual-decisions). Keep the approved font and arrangement when changing a color or moving a cue.
+When an approved reference is supplied, compare it with a short test at the same size. Record differences in the [edit sheet](Edit-Sheet.md#visual-decisions). Preserve approved locks. For a fresh cut, use the kit and the [editorial review](Editorial-QC.md). Keep the approved font and arrangement when changing one color or cue.
 
 | Element | Treatment | Timing |
 | --- | --- | --- |
-| Gameplay label | Bold, closely spaced sans serif in warm white. Use italic type for the secondary line and a small readable credit. Keep gameplay visible between letters. | Slide a short distance from the nearest edge while fading in. Keep it steady across combat cuts. |
+| Gameplay label | Use the short gold and ivory corner label for orientation. Keep a separate creator credit where applicable. | Ease in, stay through one read and clear. A continuing credit survives illustrative cuts until its source changes. |
 | Important statement | Keep the presenter sharp. Soften the gameplay and fade in a subtle dark red tint. Build a centered stack of heavy uppercase lines with a soft dark shadow. Use color for the key words. | Start the background change just before the first stressed word. Reveal each line on its own phrase. Fade the stack and tint together when the point lands. |
-| Comparison | Put the question in smaller white type above the larger answer in a contrasting accent. Reserve room for the second answer and keep the first pair stable. | Reveal answers only when spoken. If a leaderboard interrupts, restore only what viewers already know. |
+| Comparison | Use a smaller gold question or condition above the larger ivory answer. Reserve room for the second answer and keep the first pair stable. | Reveal answers only when spoken. If a leaderboard interrupts, restore only what viewers already know. |
 | Warning | Use a small gold heading, a white statement with the consequence in red and a short instruction below. Dim gameplay lightly behind the group. | Stagger the lines quickly. Remove the entire group before returning to clean gameplay. Check later cuts for stale copies. |
 | Tooltip | Preserve the native panel. Inset it from the frame edge and enlarge the useful item text before sacrificing readability. | Ease in from its side as the explanation begins. Fade related cards out together. |
 
@@ -47,9 +48,9 @@ Start with roughly 0.2–0.3 seconds for a slide or fade and a quicker reveal fo
 
 Use the relevant format override first, including the [Diablo 4 tier-list opening and header](D4/Tier-List/Editing.md#opening-and-ranking-sequence). Otherwise use these defaults.
 
-- For a presenter-led opening instead of the branded gameplay opening, start with the presenter full screen for roughly **2–3 seconds**, then cut to gameplay with their facecam in the bottom left.
+- When the brief or format calls for a presenter-led opening, start with the presenter full screen for roughly **2–3 seconds**, then cut to gameplay with their facecam in the bottom left.
 - Use an exciting gameplay clip as a teaser. Credit outside creators when their footage starts. Hold back the build title until the formal introduction.
-- For a single-build guide, briefly identify the build and class, then clear the label. For multi-build comparisons, keep the current build and class or ascendancy visible in the upper left for its section. Use a large, bold uppercase class name with a smaller italic build name underneath. Warm off-white or muted gold lettering with a subtle shadow works well.
+- For a single-build guide, identify the build briefly when helpful. If the choices are versions of that build, lead with their distinguishing names. For multi-build comparisons, keep the current build and class or ascendancy visible in the upper left for its section. Follow the format’s ranking header and credit rules.
 - When changing to another creator, briefly show the incoming creator’s name prominently in the center with a red YouTube play icon and high-contrast text. Check the spelling against the channel. Credit each variant separately when two creators share one build.
 - Once the centered YouTube logo and name fade away, show the creator’s name in a smaller white line beneath the build title in the upper left. Keep that credit visible until the source changes. During an untitled guest gameplay teaser, show only the creator’s name there.
 - Keep the center clear for combat. Check that the title, facecam and tooltips don’t cover one another.
@@ -58,11 +59,11 @@ Use the relevant format override first, including the [Diablo 4 tier-list openin
 
 Use short, understated fades between builds. Let the central credit fade out before the smaller credit appears. Keep the facecam, titles and tooltips steady when a recording is split into multiple files. Skip elaborate wipes, zooms and flashes.
 
-Cut on minor changes of thought or dip briefly toward black. For a major topic change, use one of the three [standard Goblin Inc chapter intros](Chapter-Intros/README.md) — **01 The Relay**, **02 Cold Cut** or **05 Split Screen**. Preserve the preset’s type, motion and sound cues. Cut to fresh, full-frame action under the reveal. Clear the title completely on exit. Save numbering for an actual ranking or ordered sequence. Keep the separate Goblin Inc channel opening at the start of the video.
+Cut on minor changes of thought or dip briefly toward black. For a major topic change, use one of the three [standard Goblin Inc chapter intros](Chapter-Intros/README.md) — **01 The Relay**, **02 Cold Cut** or **05 Split Screen**. Preserve the preset’s type, motion and sound cues. Cut to fresh, full-frame action under the reveal. Clear the title completely on exit. Save numbering for an actual ranking or ordered sequence. Keep the channel opening separate and follow any explicit format override.
 
 Time the **fully readable hold** in seconds as `max(1.5, 0.5 + 0.46 × word count)`. Exclude entrance and exit. Add 0.3–0.5 seconds for unfamiliar technical terms. Shorten long titles first. “WHICH SETUP / FITS YOUR GEAR?” gets 2.8 seconds steady, about 3.6 seconds including motion.
 
-Scrub consecutive reference frames to match weight, size, color, spacing, alignment, movement and pacing. Ease titles and cards in and out briefly. Reveal emphasis lines on their spoken cues, hold only long enough to read and clear them when the point lands. When the reference uses a tint or blur, apply it to gameplay beneath the presenter. Hard cuts are fine during combat.
+Where a reference is supplied, scrub consecutive reference frames to match weight, size, color, spacing, alignment, movement and pacing. Ease titles and cards in and out briefly. Reveal emphasis lines on their spoken cues, hold only long enough to read and clear them when the point lands. When the reference uses a tint or blur, apply it to gameplay beneath the presenter. Hard cuts are fine during combat.
 
 ## Gameplay selection
 
@@ -79,7 +80,7 @@ Inspect the actual source. Trim unrelated menus, promotional interludes, guide s
 Use the [D4](D4/Editing.md) or [PoE2](PoE2/Editing.md) guide for current tooltip sources.
 
 - **Trigger by meaning.** Show the tooltip when the explanation starts, even if the presenter never says the node’s name.
-- **Pair every item with its granted skill.** Check the “Grants Skill” line on the actual item. Show the item first and bring in the skill alongside it within about half a second, even when the presenter never names the skill. Keep both readable together. Apply the same rule to ascendancy nodes that grant skills.
+- **Pair instructional tooltips with granted skills.** Check the “Grants Skill” line on the actual item. Show the item first and bring in the skill alongside it within about half a second, even when the presenter never names the skill. Keep both readable together. Apply the same rule to ascendancy nodes that grant skills. During a fast like-for-like opening preview, reserve this detail for the explanation so both alternatives remain clear.
 - **Add, don’t replace.** When related effects are mentioned in quick succession, keep the first tooltip visible and add the next one alongside it.
 - **Hold through the explanation.** If the same item comes up again a few seconds later, keep it on screen continuously. Avoid blinking it off between clauses or restarting its entrance.
 - **Keep positions stable.** Plan space for the whole group before the first screenshot appears. Stack short cards down the right. For tall pairs, put one on each side, keeping the left one between the title and facecam.
@@ -104,4 +105,4 @@ Follow the approved visual reference for composition, type scale and palette. Pr
 
 ## Review and export
 
-Log cut-specific corrections in the [edit sheet](Edit-Sheet.md). Check for duplicated speech at camera-file joins. Review the opening, build changes, grouped tooltips and sign-off at normal speed. Follow [Export and delivery](Export.md) for technical settings, verification and chapters.
+Run the [editorial review](Editorial-QC.md) separately from technical verification. Log cut-specific corrections in the [edit sheet](Edit-Sheet.md). Check for duplicated speech at camera-file joins. Review the opening, build changes, grouped tooltips and sign-off at normal speed. Follow [Export and delivery](Export.md) for technical settings, verification and chapters.

@@ -24,16 +24,16 @@ Write the title for the new spoken topic. Use two lines for 01 and 02, three for
 
 ## Render an overlay
 
-Use Python 3.10+ with Pillow and NumPy. Put the appropriate font files in a local directory. Use [Barlow Condensed](https://fonts.google.com/specimen/Barlow+Condensed) as `BarlowCondensed-ExtraBoldItalic.ttf`, [Barlow](https://fonts.google.com/specimen/Barlow) as `Barlow-SemiBold.ttf` and [Anton](https://fonts.google.com/specimen/Anton) as `Anton.ttf`. Supply the approved gold goblin for 01 as a transparent PNG or the original black-backed logo.
+Use the [verified channel kit](../Graphics/README.md) for a complete timeline. These standalone commands use the same packaged fonts and mark. Use Python 3.10+ with Pillow and NumPy. Preserve the chosen preset and its sound design. The old vertical strip is retired.
 
 From this folder, use a fresh output directory outside the checkout for each run. Replace the sample paths with your local paths.
 
 ```sh
-python intros.py 01 --fonts ../fonts --logo ../gold-goblin.png --out ../../../render-01
-python intros.py 02 --fonts ../fonts --out ../../../render-02
-python intros.py 05 --fonts ../fonts --out ../../../render-05
+python intros.py 01 --fonts ../Graphics/Fonts --logo ../Graphics/Gold-Goblin.png --out ../../../render-01
+python intros.py 02 --fonts ../Graphics/Fonts --out ../../../render-02
+python intros.py 05 --fonts ../Graphics/Fonts --out ../../../render-05
 ```
 
-Omit `--lines` for the example or supply each line in quotes, e.g. `--lines "WHICH STATS" "MATTER MOST?"` for 02. Default output is 1920×1080. Use `--height 720` for review. Import the numbered PNG sequence at 60 fps with straight alpha. Place the optional stereo WAV three frames before frame 0 and keep it below the voice. For direct compositing, call `Intro("02", fonts, height=1080).frame(rgb_image, n)` with a Pillow RGB source frame and zero-based local frame number.
+Omit `--lines` for the example or supply each line in quotes, e.g. `--lines "WHICH STATS" "MATTER MOST?"` for 02. Default output is 1920×1080. Use `--height 720` for review. Import the numbered PNG sequence at 60 fps with straight alpha. Place the supplied stereo WAV for 01 or 05 three frames before frame 0 at 60 fps and keep it below the voice. For direct compositing, call `Intro("02", fonts, height=1080).frame(rgb_image, n)` with a Pillow RGB source frame and zero-based local frame number.
 
 Use original video, audio and artwork for finals. Stop if required originals are missing. Keep review clips, rendered sequences and project-specific assets outside Git.
