@@ -30,6 +30,9 @@ def words(data, duration):
 
 
 class Project:
+    def source_digest(self, path):
+        return m.digest(path)
+
     def __init__(self, file, only=None):
         self.p = p = m.read(file)
         self.root = file.resolve().parent
@@ -44,7 +47,7 @@ class Project:
             path = (self.root / asset["path"]).resolve(strict=True)
             check(self.cache not in path.parents, "Generated files cannot be masters")
             self.paths[name] = path
-            self.ids[name] = m.digest(path)
+            self.ids[name] = self.source_digest(path)
             metadata = self.cached("probe", self.ids[name], ".json",
                                    lambda out: m.save(out, m.probe(path)))
             self.info[name] = m.read(metadata)
@@ -213,6 +216,9 @@ class Project:
         return summary
 
     def render(self):
+        check(not self.p.get("review_only") and not any(
+            a.get("preview") for a in self.p["assets"].values()),
+            "Relink preview assets before final delivery")
         self.handoff()
         check(self.rows, "No approved cuts")
         parts = []

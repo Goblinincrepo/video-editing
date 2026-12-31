@@ -1,4 +1,4 @@
-"""CPU-only media helpers. All generated assets live under the private project."""
+"""Media helpers. CPU by default, with opt-in hardware encoding for reviews."""
 import hashlib
 import json
 import os
@@ -132,8 +132,20 @@ def segment(row, paths, size, fps, dest):
         args += source(paths[layer["asset"]], layer.get("in", 0))
         x, y, w = layer["box"]
         begin, end = layer["span"]
-        filters.append(f"[{i+2}:v]setpts=PTS-STARTPTS+{begin}/{fps}/TB,"
-                       f"scale={w}:-2,format=rgba[l{i}]")
+        enter, leave = layer.get("enter", 0), layer.get("exit", 0)
+        if enter or leave:
+            chain = f"setpts=PTS-STARTPTS,scale={w}:-2,format=rgba,"
+            if paths[layer["asset"]].suffix.lower() == ".png":
+                chain += f"loop=loop=-1:size=1:start=0,setpts=N/({fps}*TB),"
+            chain += f"fps={fps},trim=end_frame={end-begin},"
+            if enter:
+                chain += f"fade=in:s=0:n={enter}:alpha=1,"
+            if leave:
+                chain += f"fade=out:s={end-begin-leave}:n={leave}:alpha=1,"
+            filters.append(f"[{i+2}:v]{chain}setpts=PTS-STARTPTS+{begin}/{fps}/TB[l{i}]")
+        else:
+            filters.append(f"[{i+2}:v]setpts=PTS-STARTPTS+{begin}/{fps}/TB,"
+                           f"scale={w}:-2,format=rgba[l{i}]")
         filters.append(f"[v{i}][l{i}]overlay={x}:{y}:enable='between(n,{begin},{end-1})'"
                        f":eof_action=repeat[v{i+1}]")
         i += 1
@@ -142,13 +154,15 @@ def segment(row, paths, size, fps, dest):
        "-crf", "0", "-c:a", "pcm_s16le", dest)
 
 
-def assemble(parts, dest, bitrate):
+def assemble(parts, dest, bitrate, encoder="libx264", fast=False):
     args = []
     for part in parts:
         args += source(part)
     inputs = "".join(f"[{i}:v][{i}:a]" for i in range(len(parts)))
+    preset = ["-preset", "p5"] if encoder == "h264_nvenc" else (
+        ["-preset", "veryfast"] if fast else [])
     ff(*args, "-filter_complex", inputs + f"concat=n={len(parts)}:v=1:a=1[v][a]",
-       "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-threads", "2",
+       "-map", "[v]", "-map", "[a]", "-c:v", encoder, *preset, "-threads", "2",
        "-pix_fmt", "yuv420p", "-profile:v", "high", "-b:v", bitrate,
        "-c:a", "aac", "-b:a", "384k", "-movflags", "+faststart", dest)
 

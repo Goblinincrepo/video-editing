@@ -11,6 +11,14 @@ Apply these defaults to Goblin Inc videos. Use build labels, facecam, tooltips a
 3. Show the actual item, skill or passive as the presenter explains it. Give viewers enough time to read and compare related effects.
 4. Keep the build and footage creator easy to identify.
 
+## Graphic selection and reading time
+
+Add a graphic when it explains a mechanic, clarifies a comparison or points out evidence viewers could miss. Skip captions and icons that repeat a readable item or label. Keep one primary focal point at a time. Leave uninterrupted gameplay between dense explanations. For a branded opening, start with the logo and channel name unless the approved reference calls for more.
+
+Show the unmarked image first. Let viewers locate the subject, then introduce the highlight on its spoken cue. Keep surrounding rows visible during a zoom. Check the return to the baseline image.
+
+For text cards start with 0.5 seconds to orient plus 0.4 seconds per word at 150 words per minute. Measure from fully readable text to the start of its exit. Allow extra time for numbers and comparisons. Shorten copy or move the cue when speech leaves too little room. Check the settled hold at normal playback and phone size. Use the [review worker](../Tools/Editor/Review.md) for timing and density warnings.
+
 ## Layers and revisions
 
 Keep original gameplay, presenter and each graphic on independent tracks. Save source ranges, crop settings, timing and editable overlays through approval. Rebuild from clean plates if a review copy has baked-in graphics. Never patch over old lettering. Check every frame around replacements, including the exit and next cut.
@@ -48,7 +56,7 @@ Use the relevant format override first, including the [Diablo 4 tier-list openin
 
 Use short, understated fades between builds. Let the central credit fade out before the smaller credit appears. Keep the facecam, titles and tooltips steady when a recording is split into multiple files. Skip elaborate wipes, zooms, flashes and sound effects.
 
-Scrub consecutive reference frames to match weight, size, color, spacing, alignment, movement and pacing. Ease titles and cards in and out briefly. Reveal emphasis lines on their spoken cues, hold only long enough to read and clear them when the point lands. When the reference uses a tint or blur, apply it to gameplay beneath the presenter. Hard cuts are fine during combat.
+Scrub consecutive reference frames to match weight, size, color, spacing, alignment, movement and pacing. Ease titles and cards in and out briefly. Reveal emphasis lines on their spoken cues, allow the settled reading time above and clear them when the point lands. When the reference uses a tint or blur, apply it to gameplay beneath the presenter. Hard cuts are fine during combat.
 
 ## Gameplay selection
 
