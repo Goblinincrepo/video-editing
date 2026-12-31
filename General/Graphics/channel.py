@@ -131,7 +131,7 @@ def glint(image, t, strength):
 
 
 @lru_cache(96)
-def letters(s, height, color, width, scale):
+def letters(s, height, color, width, scale, highlight=None):
     """Fit the actual ink bounds, including the 0.14 shear. No horizontal squashing."""
     if not s.strip():
         raise ValueError("Empty caption")
@@ -140,6 +140,17 @@ def letters(s, height, color, width, scale):
     img = Image.new("RGBA", (r-l+50, b-t+50))
     ImageDraw.Draw(img).text((25-l, 25-t), s, font=f, fill=color,
                              stroke_width=6, stroke_fill=INK)
+    if highlight is not None:
+        # Copy a span of the same shaped line before shear. No new spacing or shadows.
+        index, accent = highlight
+        word = list(re.finditer(r"\S+", s))[index]
+        half_space = f.getlength(" ")/2
+        left = round(25-l+f.getlength(s[:word.start()])-half_space) if word.start() else 0
+        right = round(25-l+f.getlength(s[:word.end()])+half_space) if word.end()<len(s) else img.width
+        tinted = Image.new("RGBA", img.size)
+        ImageDraw.Draw(tinted).text((25-l, 25-t), s, font=f, fill=accent,
+                                    stroke_width=6, stroke_fill=INK)
+        img.paste(tinted.crop((left, 0, right, img.height)), (left, 0))
     img = img.transform((img.width+int(img.height*.15), img.height),
                         Image.Transform.AFFINE, (1, .14, -.14*img.height, 0, 1, 0),
                         Image.Resampling.BICUBIC)
@@ -343,6 +354,11 @@ def check_text(e):
     if count not in allowed or not all(isinstance(t, str) and t.strip() for t in lines):
         raise ValueError(f"Check {kind} line count and copy")
     if kind == "emphasis":
+        focus = e.get("focus", [None]*count)
+        if (not isinstance(focus, list) or len(focus) != count or
+                any(i is not None and (type(i) is not int or not 0 <= i < len(t.split()))
+                    for t,i in zip(lines,focus))):
+            raise ValueError("Supply a zero-based focus word index or null per emphasis line")
         cues = e.get("cues", [])
         if (len(cues) != count or any(type(n) != int for n in cues) or
                 cues != sorted(set(cues)) or not e["in"] <= cues[0] or cues[-1] >= e["out"]):
@@ -357,13 +373,16 @@ def check_text(e):
 
 
 @lru_cache(64)
-def matched_lines(lines, height, width, s):
+def matched_lines(lines, height, width, s, styles=()):
     """Use the same ink height for every peer, even when only one line hits the width limit."""
-    art = [letters(t.upper(), height, IVORY, width, s) for t in lines]
+    def render(h):
+        return tuple(letters(t.upper(), h, color, width, s, highlight)
+                     for t,(color,highlight) in zip(lines, styles or [(IVORY,None)]*len(lines)))
+    art = render(height)
     if len({im.height for im in art}) == 1:
         return tuple(art)
     target = min(im.height for im in art) - 2*round(25*s)
-    return tuple(letters(t.upper(), target/s-4, IVORY, width, s) for t in lines)
+    return render(target/s-4)
 
 
 def emphasis_layout(e, s, accents):
@@ -371,12 +390,17 @@ def emphasis_layout(e, s, accents):
     lines = tuple(e["lines"])
     x, y = e.get("at", (x, y-step*(len(lines)-1)/2))
     width = e.get("width", width)
-    images = matched_lines(lines, size, width, s)
+    styles = []
+    for line,index in zip(lines, e.get("focus", [None]*len(lines))):
+        words = line.split()
+        color = accents.get(line.casefold())
+        highlight = None
+        if color is None and index is not None:
+            highlight = (index, accents.get(words[index].casefold(), GOLD))
+        styles.append((color or IVORY, highlight))
+    images = matched_lines(lines, size, width, s, tuple(styles))
     layout = []
-    for i,(term, image) in enumerate(zip(lines, images)):
-        color = accents.get(term.casefold(), IVORY)
-        if color != IVORY:
-            image = letters(term.upper(), (image.height-2*round(25*s))/s-4, color, width, s)
+    for i,image in enumerate(images):
         cy = y+step*i
         if image.width/2 > min(x,1280-x)*s or image.height/2 > min(cy,720-cy)*s:
             raise ValueError("Move the emphasis stack inside the frame")
@@ -633,7 +657,11 @@ class Film:
         self.accents = {k.casefold():v for k,v in self.doc.get("accents", {}).items()}
         self.decisions = []
         if self.doc.get("speech"):
-            proposed, self.decisions = emphasis_module().plan(self.doc, self.root)
+            detector = emphasis_module()
+            for e in self.doc["events"]:
+                if e["kind"] == "emphasis" and "focus" not in e:
+                    e["focus"] = detector.focus_words(e["lines"], peers=e.get("peers", False))
+            proposed, self.decisions = detector.plan(self.doc, self.root)
             for e in proposed:
                 try:
                     for scale in (1, 1.5):

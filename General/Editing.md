@@ -29,6 +29,8 @@ Evaluate a complete thought in context. Give it one primary job. Apply the same 
 
 For informational candidates, add 3 for changing a decision, 3 for preventing a serious mistake, 2 for explaining an interaction, 2 for an important threshold and 1 for orientation. Subtract 5 for repeating legible evidence, 3 for an obvious demonstration and 2 for competing demands. Count each signal once per thought. At 5 or above prioritize the graphic, at 3–4 consider support, at 1–2 prefer an in-place highlight and at 0 or below omit. Treat the scores as editorial guidance. Score a structural group or stressed phrase on its role in the delivery instead of adding up isolated word scores.
 
+**Color the key word in every spoken emphasis phrase.** Choose the word that most changes the viewer’s takeaway. Give it channel gold and keep the supporting words ivory at the same size. Keep one accent across a wrapped phrase. Give each peer in a list the same treatment. Preserve established category colors. Check the choice against the narration, especially when an exception changes the outcome.
+
 Across all three jobs, protect the evidence. A term heard in narration can deserve emphasis. If the same meaning is already clear **on screen**, retain that visual or accent it in place. Avoid extra text over dense instruction. Give an explicit verdict its own beat.
 
 ## Text hierarchy

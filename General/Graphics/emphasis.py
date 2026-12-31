@@ -318,6 +318,42 @@ def duplicates(role, lines, text):
     return " "+label+" " in visible
 
 
+def focus_words(lines, *, peers=False, stress=()):
+    """One focus per idea, independent of line wrapping. Equal ideas each get one."""
+    result = [None]*len(lines)
+    groups = [[] for _ in lines] if peers else [[]]
+    for row,line in enumerate(lines):
+        for col,raw in enumerate(line.split()):
+            token = raw.casefold().replace("’", "'").strip(".,:;!?\"()")
+            groups[row if peers else 0].append((row,col,token))
+    for group in groups:
+        bounded = re.search(r"\bno (?:more|less) than\b", " ".join(t for _,_,t in group))
+
+        def priority(entry):
+            row,col,word = entry
+            if word == "no" and bounded:
+                return 0
+            if word in {"never","avoid","stop","not","no"} or word.endswith("n't"):
+                return 9
+            if re.fullmatch(NUMBER, word) or re.search(r"\d", word):
+                return 8
+            if word in {"doubles","triples","halves"}:
+                return 7
+            if word in FILLER or word in {"up","down","must","should","very","really",
+                                         "always","roughly","approximately","least","most"}:
+                return 0
+            if (row,col) in stress:
+                return 6
+            if word in {"choose","use","pick","recommend","prioritize","keep"}:
+                return 1
+            return 3
+
+        # A trailing descriptive noun usually carries more meaning than its lead-in.
+        row,col,_ = max(reversed(group), key=priority)
+        result[row] = col
+    return result
+
+
 def plan(doc, root):
     """Return additional overlay events and a private audit trail, without mutating input."""
     speech = doc.get("speech")
@@ -369,7 +405,10 @@ def plan(doc, root):
                for v in speech.get("visible", [])):
             row["decision"] = "prefer existing evidence"
             continue
-        event = {"kind":"emphasis", "in":a, "out":b, "lines":lines, "cues":cues}
+        stress = {(i,j) for i,p in enumerate(parts) for j,w in enumerate(p) if w.get("stress")}
+        row["focus"] = focus_words(lines, peers=role=="structure", stress=stress)
+        event = {"kind":"emphasis", "in":a, "out":b, "lines":lines, "cues":cues,
+                 "focus":row["focus"]}
         candidates.append((row,event))
     chosen = []
     for row,e in sorted(candidates, key=lambda p: -p[0]["score"]):

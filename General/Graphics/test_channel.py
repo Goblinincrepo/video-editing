@@ -363,11 +363,64 @@ class AutomaticEmphasis(unittest.TestCase):
             film = self.build(height)
             event, = film.events
             self.assertEqual(event["lines"], ["UP TO THREE", "UNIQUE CHARMS"])
+            self.assertEqual(event["focus"], [2, None])
             self.assertEqual(event["cues"], [192, 264])
             self.assertIsNone(film.frame(191).getbbox())
             self.assertIsNotNone(film.frame(280).getbbox())
         self.doc["speech"]["visible"] = [dict(text="Equip up to three unique charms", **{"in":200,"out":310})]
         self.assertFalse(self.build().events)
+
+    def test_focus_follows_meaning_without_topic_tags(self):
+        self.say("Never sell this!")
+        self.say("This doubles your battery life.", 10)
+        self.say("I recommend the wider lens.", 19)
+        self.say("Allow roughly 3.5 hours.", 26)
+        self.say("But we can only craft one.", 35)
+        film = self.build()
+        selected = [t.split()[i] for e in film.events for t,i in zip(e["lines"],e["focus"])
+                    if i is not None]
+        self.assertEqual(selected, ["NEVER","DOUBLES","LENS","3.5","ONE"])
+        focus = channel.emphasis_module().focus_words
+        self.assertEqual(focus(["NO MORE THAN", "12 HOURS"]), [None,0])
+        self.assertEqual(focus(["KEEP THE LID", "CLOSED"], stress={(0,2)}), [2,None])
+        self.assertEqual(focus(["KEEP THE", "LID CLOSED"], stress={(1,0)}), [None,0])
+
+    def test_each_peer_has_one_accent(self):
+        self.say("We compare lenses on focal length, aperture, and weight.")
+        film = self.build()
+        event, = film.events
+        self.assertEqual(event["focus"], [1,0,0])
+        for art,_,_ in channel.emphasis_layout(event, film.s, {}):
+            self.assertIn((255,206,60,255), {c for _,c in art.getcolors(1000000)})
+
+    def test_color_only_changes_selected_word(self):
+        event = dict(lines=["GO GO GO", "NEXT LINE"], focus=[1,None])
+        for scale in (1,1.5):
+            base = channel.emphasis_layout(dict(event,focus=[None,None]),scale,{})
+            colors = channel.emphasis_layout(event,scale,{})
+            self.assertEqual(base[1][0].tobytes(), colors[1][0].tobytes())
+            for (a,x,y),(b,u,v) in zip(base,colors):
+                self.assertEqual((a.size,x,y), (b.size,u,v))
+                self.assertEqual(a.getchannel("A").tobytes(), b.getchannel("A").tobytes())
+            line = colors[0][0]
+            for i in range(3):
+                crop = line.crop((i*line.width//3,0,(i+1)*line.width//3,line.height))
+                self.assertEqual((255,206,60,255) in {c for _,c in crop.getcolors(1000000)}, i==1)
+
+    def test_explicit_focus_and_existing_plans(self):
+        e = {"kind":"emphasis","in":120,"out":390,"lines":["USE THE WIDE LENS"],"cues":[120]}
+        self.doc["events"].append(e)
+        self.assertEqual(self.build().events[0]["focus"],[3])
+        self.doc.pop("speech")
+        self.assertNotIn("focus", self.build().events[0])
+        e["focus"] = [2]
+        self.doc["accents"] = {"wide":"#88ee44"}
+        film = self.build()
+        self.assertIn((136,238,68,255), {c for _,c in film.frame(150).getcolors(1000000)})
+        for invalid in ([True], [4], [-1], [], 1):
+            e["focus"] = invalid
+            with self.assertRaisesRegex(ValueError, "focus"):
+                self.build()
 
     def test_identify_new_subjects_without_tags(self):
         self.say("The key takeaway is keep the lid closed.")
