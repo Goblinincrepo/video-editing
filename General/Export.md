@@ -4,6 +4,8 @@ Use the approved delivery settings for this video. If the brief leaves settings 
 
 ## Review and final resolution
 
+Use [linked originals](Narration.md#local-recordings-in-goblin-studio) for both visual review and final export. Low-resolution batch files are for transcription, navigation and planning. Before a long render, compare the source, edit and encoded file during motion. A 60 fps container can hold twelve distinct frames per second. Check actual motion, HUD edges and small text. If originals are unavailable, identify the affected sections before offering any explicitly labelled proxy preview. Never treat it as a quality review or final master.
+
 - **Review copies (720p)** — Render every video shown for feedback at **1280 × 720**, including short tests, chapter previews, revisions and full rough cuts. Set the review export size directly and keep the timeline frame rate and timing intact.
 - **Final version only (1080p)** — Keep the original media and full-resolution timeline. Once the edit is approved, render the final MP4 at **1920 × 1080** from the originals. Never upscale a review copy.
 
