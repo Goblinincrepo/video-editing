@@ -4,6 +4,12 @@ Default for scripted videos: [one narration take with screen references per sect
 
 Keep shared guidance presenter-neutral and reusable. Read the current project brief and only the relevant instruction hierarchy.
 
+## Start a fresh guide from Goblin Studio
+
+On the PC with the recordings, open the project and save it. Use Create Export for the current script, notes and imported screenshots. Leave the batches on disk. In a local Codex chat, give the exact project title, this repository and the requested deliverable. No upload or previous edit is required.
+
+Start with [local source discovery](General/Narration.md#local-recordings-in-goblin-studio). Use the [Diablo 4 build guide](General/D4/Build-Guides/README.md) for that format and the [current chapter intros](General/Chapter-Intros/README.md) for major topic changes. Derive timing and shot choices from the new material. Keep an approved edit locked only when the user requests a revision of that edit.
+
 ## Choose the task
 
 1. Start with [General](General/README.md): [scripting](General/Scripting.md), [script template](General/Script-Template.md), [editing](General/Editing.md) and [edit sheet](General/Edit-Sheet.md), as needed.
