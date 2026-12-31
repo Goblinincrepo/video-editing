@@ -172,6 +172,19 @@ class Editing(unittest.TestCase):
         self.assertEqual(result["source_sha256"],p.ids["voice"])
         self.assertTrue(result["words"])
 
+    def test_studio_words(self):
+        def token(text, a, b):
+            return dict(text=text, offsets={"from":a, "to":b})
+        data = dict(transcription=[dict(tokens=[token("[_BEG_]",0,0),
+            token(" We're",30,160),token(" build",180,270),token("ing",270,360),
+            token(".",360,380),token("[_TT_19]",380,380)])])
+        items = list(m.studio_words(data))
+        self.assertEqual(items, [dict(word="We're", start=.03, end=.16),
+                                 dict(word="building.", start=.18, end=.38)])
+        data["transcription"][0]["tokens"][1]["offsets"]["from"] = -1
+        with self.assertRaises(ValueError):
+            list(m.studio_words(data))
+
     def test_example(self):
         self.data=m.read(Path(__file__).with_name("example.json"))
         p=self.project()

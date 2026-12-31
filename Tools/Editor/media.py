@@ -106,7 +106,53 @@ def proxy(path, out):
        "-crf", "26", "-c:a", "aac", out)
 
 
+def studio_speech(model_dir):
+    # Never execute a program supplied in a project or model folder.
+    if os.name != "nt":
+        return None
+    speech = Path.home() / "AppData/Local/GoblinStudio/Speech"
+    if model_dir.resolve() != speech.resolve():
+        return None
+    return speech / "whisper-cli.exe", speech / "ggml-base.en.bin"
+
+
+def studio_words(report):
+    for segment in report["transcription"]:
+        word = None
+        for token in segment["tokens"]:
+            text = token["text"]
+            if not text.strip() or re.fullmatch(r"\[_(?:.*?_|TT_\d+)\]", text):
+                continue
+            times = token["offsets"]
+            if min(times["from"], times["to"]) < 0:
+                raise ValueError("Whisper returned a token without timing")
+            if word is None or text[0].isspace():
+                if word is not None:
+                    yield word
+                word = dict(start=times["from"]/1000, word="")
+            word["word"] += text.strip()
+            word["end"] = times["to"]/1000
+        if word is not None:
+            yield word
+
+
 def transcribe(path, model_dir, out):
+    local = studio_speech(model_dir)
+    if local:
+        cli, model = local
+        with tempfile.TemporaryDirectory(dir=out.parent) as directory:
+            wav = Path(directory) / "speech.wav"
+            ff(*source(path), "-map", "0:a:0", "-vn", "-ar", "16000",
+               "-ac", "1", "-c:a", "pcm_s16le", wav)
+            args = [cli, "-ng", "-t", "2", "-l", "en", "-np", "-m", model,
+                    "-f", wav, "-ojf", "-of", wav]
+            prompt = os.getenv("EDIT_VOCABULARY", "").strip()
+            if prompt:
+                args.extend(["--prompt", prompt])
+            run(args)
+            result = read(Path(str(wav) + ".json"))
+            save(out, {"source_sha256": digest(path), "words": list(studio_words(result))})
+        return
     from faster_whisper import WhisperModel
     model = WhisperModel(str(model_dir), device="cpu", compute_type="int8",
                          cpu_threads=2, local_files_only=True)

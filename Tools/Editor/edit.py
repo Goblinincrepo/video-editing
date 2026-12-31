@@ -102,6 +102,8 @@ class Project:
             check(model.is_dir(), "Use an installed local model folder on the worker")
             fingerprint = [(str(f.relative_to(model)), m.digest(f))
                            for f in sorted(model.rglob("*")) if f.is_file()]
+            if m.studio_speech(model):
+                fingerprint.append(("studio-cli-v1", m.key(os.getenv("EDIT_VOCABULARY", "").strip())))
             def build(out):
                 m.transcribe(path, model, out)
                 data = m.read(out)
