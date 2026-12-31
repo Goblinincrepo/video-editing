@@ -109,6 +109,57 @@ class EditorialChecks(unittest.TestCase):
         self.events.pop(3)
         self.fails("Missing visual transition")
 
+    def test_legacy_comparison_warns(self):
+        self.events.append({"kind":"compare", "in":1300, "out":1600,
+                            "lines":["Extra charges", "VS. Cooldown on hit"]})
+        self.assertTrue(any("equal choices" in m for m in channel.check_plan(self.p)))
+        self.events[-1].update(kind="choice", lines=["Extra charges", "Cooldown on hit"])
+        self.assertEqual(channel.check_plan(self.p), [])
+
+    def test_peers_fit_as_one_group(self):
+        for s in (1, 1.5):
+            for lines in (("Ice", "Lightning Bolt"), ("Lightning Bolt", "Ice")):
+                full = channel.letters("LIGHTNING BOLT", 35, channel.IVORY, 600, s)
+                width = int((full.width-2*round(25*s))*.82/s)
+                a, b = channel.matched_lines(lines, 35, width, s)
+                self.assertEqual(a.height, b.height)
+                self.assertLess(a.height, full.height)
+                self.assertLessEqual(max(a.width,b.width), round(width*s)+2*round(25*s))
+
+    def test_choice_is_symmetric(self):
+        for s in (1, 1.5):
+            e = {"kind":"choice", "lines":["First", "Second"], "join":"OR"}
+            with patch.object(channel, "place") as place:
+                channel.caption(Image.new("RGBA", (round(1280*s), round(720*s))), e, .1, 1, s)
+            a, join, b = [call.args for call in place.call_args_list]
+            self.assertEqual(a[1].height, b[1].height)
+            self.assertLess(join[1].height, a[1].height)
+            self.assertEqual(a[4], b[4])
+            self.assertAlmostEqual(join[3]-a[3], b[3]-join[3])
+            self.assertEqual(a[1].tobytes(), channel.letters("FIRST",35,channel.IVORY,414,s).tobytes())
+            self.assertEqual(b[1].tobytes(), channel.letters("SECOND",35,channel.IVORY,414,s).tobytes())
+
+    def test_caption_roles(self):
+        z = Image.new("RGBA", (1280,720))
+        for kind, lines in [("steps", ["Open", "Select", "Craft"]),
+                            ("verdict", ["For speed", "Use a dash"]),
+                            ("metric", ["Target", "50%", "Cooldown"]),
+                            ("note", ["When empty", "Reset"])]:
+            with patch.object(channel, "place") as place:
+                channel.caption(z, {"kind":kind, "lines":lines}, 1, 1, 1)
+            heights = [call.args[1].height for call in place.call_args_list]
+            if kind == "steps":
+                self.assertEqual(len(set(heights)), 1)
+            else:
+                self.assertGreater(heights[1], heights[0])
+
+    def test_bad_choice_copy_and_placement(self):
+        with self.assertRaisesRegex(ValueError, "connector"):
+            channel.check_text({"kind":"choice", "lines":["A", "VS. B"]})
+        with self.assertRaisesRegex(ValueError, "inside the frame"):
+            channel.caption(Image.new("RGBA",(1280,720)),
+                            {"kind":"choice","at":[10,650],"lines":["First","Second"]},1,1,1)
+
     def test_relay_default(self):
         event = self.events[3]
         event.pop("preset")

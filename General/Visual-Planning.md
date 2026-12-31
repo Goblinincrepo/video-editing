@@ -31,6 +31,8 @@ A quick opening preview is for recognizing alternatives. Frame both names and th
 
 ## Place the words in the shot
 
+Choose the [text role](Editing.md#text-hierarchy) before placing words. Separate a neutral comparison from a later verdict. Use the same visual weight for peers even when one phrase is shorter.
+
 Check the start, middle and end of each hold. Place the takeaway beside one tooltip, in the gap between two, or across an empty part of the scene when the spoken point is the focus. Follow the viewer’s eye from the relevant action to the text. If the cursor or next panel crosses that space, change the layout or shorten the copy. Carry the arrangement through a continuing comparison. Recompose for new material.
 
 ## Make three independent decisions

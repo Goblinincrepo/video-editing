@@ -7,6 +7,7 @@ import hashlib
 import importlib.util
 import json
 import math
+import re
 import subprocess
 import wave
 from functools import lru_cache
@@ -313,20 +314,72 @@ def guest(z, name, t, left, s):
 TYPE = {"label": (36, 41, 37, 40, 53, 510),
         "note": (48, 159, 29, 39, 56, 510),
         "compare": (640, 323, 36, 54, 73, 414),
+        "choice": (640, 256, 35, 35, 56, 414),
+        "steps": (640, 267, 35, 35, 64, 540),
+        "verdict": (640, 312, 32, 48, 68, 540),
         "metric": (640, 239, 36, 120, 121, 535),
         "credit": (36, 49, 31, 31, 42, 425),
         "single": (640, 360, 44, 44, 52, 770)}
 
 
+CONNECTOR = re.compile(r"\b(?:VS\.?|VERSUS|OR)\s", re.I)
+
+
+def check_text(e):
+    kind, lines = e["kind"], e["lines"]
+    count = len(lines)
+    allowed = ((2, 3) if kind == "steps" else (1,) if kind in ("single", "credit")
+               else (3,) if kind == "metric" else (2,))
+    if count not in allowed or not all(isinstance(t, str) and t.strip() for t in lines):
+        raise ValueError(f"Check {kind} line count and copy")
+    if kind == "choice":
+        if e.get("join", "VS") not in ("VS", "OR", "AND", "+"):
+            raise ValueError("Use VS, OR, AND or + between equal terms")
+        if any(CONNECTOR.match(t.strip()) for t in lines):
+            raise ValueError("Put the connector in join, separate from both choices")
+    elif "join" in e:
+        raise ValueError("Use choice for a separate connector")
+
+
+@lru_cache(64)
+def matched_lines(lines, height, width, s):
+    """Use the same ink height for every peer, even when only one line hits the width limit."""
+    art = [letters(t.upper(), height, IVORY, width, s) for t in lines]
+    if len({im.height for im in art}) == 1:
+        return tuple(art)
+    target = min(im.height for im in art) - 2*round(25*s)
+    return tuple(letters(t.upper(), target/s-4, IVORY, width, s) for t in lines)
+
+
+def peer_caption(z, e, dt, left, s):
+    kind = e["kind"]
+    x, y, size, _, step, width = TYPE[kind]
+    x, y = e.get("at", (x, y))
+    width = e.get("width", width)
+    choice = kind == "choice"
+    lines = tuple(e["lines"]) if choice else tuple(f"{i}. {t}" for i, t in enumerate(e["lines"], 1))
+    items = list(matched_lines(lines, size, width, s))
+    if choice:
+        items.insert(1, letters(e.get("join", "VS"), 22, GOLD, width, s))
+    strength = min(ease(dt/.22), ease(left/.22))
+    for i, image in enumerate(items):
+        cy = y+step*i
+        if (image.width/2-round(25*s) > min(x, 1280-x)*s or
+                not 24 <= cy <= 688):
+            raise ValueError(f"Move {kind} inside the frame")
+        place(z, image, x*s, (cy+8*(1-ease(dt/.24)))*s, strength)
+
+
 def caption(z, e, dt, left, s):
     kind = e["kind"]
+    check_text(e)
+    if kind in ("choice", "steps"):
+        return peer_caption(z, e, dt, left, s)
     x, y, h1, h2, step, width = TYPE[kind]
     x, y = e.get("at", (x, y))
     align_left = kind in ("label", "note", "credit")
     width = e.get("width", width)
     lines = e["lines"]
-    if len(lines) != (1 if kind in ("single", "credit") else 3 if kind == "metric" else 2):
-        raise ValueError(f"Check {kind} line count")
     for i, line in enumerate(lines):
         t = dt-i*(.05 if kind == "label" else .12)
         f = min(ease(t/.22), ease(left/.22))
@@ -406,7 +459,15 @@ def check_plan(doc):
             if not e.get("name", "").strip():
                 errors.append(f"Missing guest name at {a}")
         elif kind in TYPE:
-            if kind in ("label", "note", "compare") and "at" not in e:
+            check_text(e)
+            if kind in ("label", "note", "compare", "verdict") and any(
+                    CONNECTOR.search(t.strip()) for t in e["lines"]):
+                warnings.append(f"Possible equal choices at {a}. Use choice for alternatives. "
+                                "Reserve unequal emphasis for a spoken conclusion.")
+            elif kind == "compare":
+                warnings.append(f"Classify comparison at {a}. Use choice for peers, note for "
+                                "a consequence or verdict for an explicit recommendation.")
+            if kind in ("label", "note", "compare", "choice", "steps", "verdict") and "at" not in e:
                 if kind in unplaced:
                     warnings.append(f"Repeated default {kind} at {a}. Choose 'at' for this shot "
                                     "after checking the subject, cursor and HUD through the hold.")
@@ -493,7 +554,8 @@ class Film:
         z = Image.new("RGBA", self.size)
         active = [e for e in self.events if e["in"] <= n < e["out"]]
         focus = max((min(ease((n-e["in"])/self.fps/.18), ease((e["out"]-n)/self.fps/.18))
-                     * {"card": .25, "compare": .36, "metric": .52}.get(e["kind"], 0)
+                     * {"card": .25, "compare": .36, "choice": .36, "steps": .36,
+                        "verdict": .36, "metric": .52}.get(e["kind"], 0)
                      for e in active if e.get("dim", True)), default=0)
         if focus:
             z = soft_focus(*self.size, any(e["kind"] == "card" for e in active)).copy()

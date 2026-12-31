@@ -19,6 +19,27 @@ Show the unmarked image first. Let viewers locate the subject, then introduce th
 
 For text cards use the [transition reading time](#transitions). Measure from fully readable text to the start of its exit. Allow extra time for numbers and comparisons. Shorten copy or move the cue when speech leaves too little room. Check the settled hold at normal playback and phone size. Use the [review worker](../Tools/Editor/Review.md) for timing and density warnings.
 
+## Text hierarchy
+
+Decide what the viewer needs to understand before writing a line. Use the actual spoken claim and the evidence in the shot. Apply this order across games.
+
+1. **Protect the demonstration.** Keep the action, pointer, item text, HUD and required credits legible. If viewers can already see the point, use the native highlight or leave the shot clean.
+2. **Identify the decision.** Finish “The viewer needs to…” in a few words. Choose one job from the table. If the speaker compares two options and then recommends one, use two beats.
+3. **Rank the words.** Give the decision or result first priority. Give each equal alternative that same priority. Put requirements and context next. Give connectors, units and identifiers the least emphasis that keeps their meaning legible. Keep a qualifier attached if removing it would make the claim false.
+4. **Fit the shot.** Place the group by its evidence. Preserve the same order as the panels. If one option is too wide, shorten it, widen the gap or scale both together. Keep each phrase stationary while it is being read.
+
+| What the viewer needs | Treatment | Example |
+| --- | --- | --- |
+| Know what changed | Brief orientation label near the new subject. Reserve chapter graphics for a major pivot. | Starter setup |
+| Compare alternatives or see two equal parts | Same letter height, weight, color, contrast and entrance. Keep the connector smaller. A spoken highlight may move between the items. | Charges vs. cooldown on hit |
+| Follow a sequence | Number actions with equal type. Use order and timing to show progression. For a live demo reveal each action on its cue. | Open, select, craft |
+| Understand a consequence | Small gold condition and larger ivory result. Keep cause and effect together. | Resource empty → damage drops |
+| Decide what to choose | Promote the recommendation only when the speaker makes it. Retain the condition that limits it. | For speed → pick mobility |
+| Check a threshold | Lead visually with the number and keep the unit and measured stat close. For two comparable values, match both sizes. | Target → 50% cooldown reduction |
+| Avoid a mistake | Put the action to avoid first. Use one warning accent and give the correction on its cue. | Save your craft |
+
+**Quick test.** Mute the shot. Does typography imply a winner before the voice does? Swap the two names. Their apparent importance should stay the same. For a result or warning, the viewer should instead identify one clear takeaway. Check at phone size through the full hold. Record the chosen role with the cue in the private plan.
+
 ## Layers and revisions
 
 Keep original gameplay, presenter and each graphic on independent tracks. Save source ranges, crop settings, timing and editable overlays through approval. Rebuild from clean plates if a review copy has baked-in graphics. Never patch over old lettering. Check every frame around replacements, including the exit and next cut.
@@ -32,7 +53,7 @@ Lock approved sections, including intro, narration, sponsors and ending. Apply r
 For a new narrated edit, follow [visual planning](Visual-Planning.md) and use the [channel graphics kit](Graphics/README.md). Build a fresh picture and timing plan for the new material. Reuse the approved components directly. The kit includes the gold goblin, matching fonts, opening, closing, captions, item comparisons and native highlights. The Studio app icon is a different design. If the kit is unavailable, restore it from the same revision and report missing essentials. Keep working on independent tasks. Use a substitute only with explicit direction.
 
 - **Opening.** Use the 2.5-second reveal over active gameplay with only the supplied gold mark and ivory GOBLIN INC. Give the next spoken claim room. Follow every named comparison in order. A comparison in the hook and its later explanation are separate cues. Save a full transition for the pivot into the main question.
-- **Type.** Use the kit’s slanted Anton, soft shadow, gold setup line and ivory takeaway. Use the same order for a short version label. Preserve native item colors. Chapter presets own their type and color order. Inherit explicit format overrides.
+- **Type.** Use the kit’s slanted Anton and soft shadow. Apply the [text hierarchy](#text-hierarchy) before picking size or color. Use gold over ivory for setup and payoff or a short version label. Preserve native item colors, required credits and The Relay's own type and color order. Inherit explicit format overrides.
 - **Density.** Keep one focal point. Identify each version when its explanation begins. Let the fight breathe between teaching points. Omit icons, item labels and prose already visible on screen. Keep a short conclusion when it explains a relationship, consequence or breakpoint the UI leaves implicit.
 - **Placement.** Choose the text position from each shot. Put it near the relevant evidence in clear space. Change sides, height or alignment when the subject moves between shots. Keep each phrase steady while it is read. Preserve explicit ranking and credit rules.
 - **Motion.** Give floating items a visible glide with smooth fractional-pixel movement at delivery cadence. Settle the panel for a highlighted stat. Keep the edge light attached and the gameplay, HUD and boards steady. Keep cue audio below the voice and skip routine cut sounds.
@@ -47,7 +68,7 @@ When an approved reference is supplied, compare it with a short test at the same
 | --- | --- | --- |
 | Gameplay label | Place a short gold and ivory label near its subject. Keep a separate creator credit where applicable. | Ease in, stay through one read and clear. A continuing credit survives illustrative cuts until its source changes. |
 | Important statement | Keep the presenter sharp. Soften the gameplay and fade in a subtle dark red tint. Build a centered stack of heavy uppercase lines with a soft dark shadow. Use color for the key words. | Start the background change just before the first stressed word. Reveal each line on its own phrase. Fade the stack and tint together when the point lands. |
-| Comparison | Use a smaller gold question or condition above the larger ivory answer. Reserve room for the second answer and keep the first pair stable. | Reveal answers only when spoken. If a leaderboard interrupts, restore only what viewers already know. |
+| Comparison | Match competing choices. A question or condition may sit above matched answers. Keep the first pair stable. | Reveal the comparison on its cue. Save the verdict for its own spoken beat. If a leaderboard interrupts, restore only what viewers already know. |
 | Warning | Use a small gold heading, a white statement with the consequence in red and a short instruction below. Dim gameplay lightly behind the group. | Stagger the lines quickly. Remove the entire group before returning to clean gameplay. Check later cuts for stale copies. |
 | Tooltip | Preserve the native panel. Inset it from the frame edge and enlarge the useful item text before sacrificing readability. | Ease in from its side as the explanation begins. Fade related cards out together. |
 

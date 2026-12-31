@@ -75,11 +75,24 @@ Use a 1280 × 720 design grid. Dimensions scale with the output. Events draw in 
 | `board` | Fit the entire `asset` with context intact. Verify the panel itself was captured in full. |
 | `hits` on card or board | List of [in,out,left,top,right,bottom] with absolute output frames and uncropped source coordinates. Show a clean hold first. Lift the native card line or sweep full board rows. Give grouped rows the same window. |
 | `spot` | Highlight a live UI state using `box` as [left,top,width,height] in the design grid. |
-| `label`, `note`, `compare` | Two `lines`, gold setup then ivory answer. Place near the subject, on the open side or in a comparison gap as the shot allows. Fit once the panel sizes are known. |
+| `label`, `note` | Two `lines` for orientation or condition and consequence. Use a smaller gold setup above the ivory takeaway. |
+| `choice` | Two equally important terms as separate `lines`. Shared fit and simultaneous reveal. Put the smaller connector in `join` (VS by default, OR, AND or +). |
+| `steps` | Two or three short unnumbered actions in order. The renderer adds numbers and matches text size for a recap. Time separate one-line cues to actual demonstrations. |
+| `verdict` | Two `lines` for the deciding condition and the speaker’s recommendation. Reveal separately after the comparison. |
 | `metric`, `single` | Three lines for condition, number and units or consequence. One line for a short standalone statement. |
 | `guest`, `credit` | Use `name` for the central introduction, then a one-entry `lines` array for the persistent credit. Retain exact spelling. Move the credit below any continuing header. |
 
 Choose placement for each shot. Repeated implicit label, note or comparison positions trigger a review warning. Set `at` explicitly when the same space still works. Text events accept optional `width` and `at` for the first line’s vertical center. Use the left edge for label, note and credit, horizontal center otherwise. Shorten overlong copy. Where a format requires custom elements, preserve its explicit rules and test against the kit.
+
+## Pick a text role
+
+Follow the [decision table](../Editing.md#text-hierarchy). This example puts two equal alternatives in the gap between their panels.
+
+```json
+{"kind":"choice","lines":["EXTRA CHARGES","CDR ON HIT"],"join":"VS","at":[640,256],"width":331,"in":420,"out":720}
+```
+
+Legacy `compare` still renders its original unequal layout with a review warning. Select `choice`, `note` or `verdict` for new work. Checks can flag obvious connectors in unequal layouts. Confirm the meaning with the voice before accepting or changing a layout.
 
 ## Use the render
 
