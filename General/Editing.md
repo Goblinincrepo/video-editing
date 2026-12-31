@@ -19,6 +19,16 @@ Keep ordinary titles, credits, warnings and labels transparent. Use weight, shad
 
 Lock approved sections, including intro, narration, sponsors and ending. Apply revisions only to the requested elements. Preserve unrelated cuts, timing and the approved mix through the master.
 
+## Goblin Inc guide style
+
+Use the opening, pacing and emphasis below for narrated gameplay guides. Follow any explicit format override. The treatments in the reference table are options for matching a specific video.
+
+- **Brand.** Open over active gameplay with the supplied gold goblin and GOBLIN INC only. Allow about 2.5 seconds. Spin the mark into place with slight overshoot, reveal the name horizontally from behind it, catch a brief reflection, hold and clear both together. Leave out slogans, play icons, host credits, class labels and build titles during the reveal. Keep the host’s own gameplay free of guest credits.
+- **Type.** Use heavy, slightly slanted Anton with a consistent soft shadow, including the upper-left label. Pair ivory and gold with purple chapter accents. Use pale blue and white for instructional highlights and preserve native item colors. Check the finished composition at roughly 390 px wide before scaling a treatment across the edit.
+- **Density.** Give the eye one subject at a time. Let the fight play between points. Use supplied screenshots when relevant, including the opening comparison of alternatives. Remove extra icons, labels and captions that repeat visible names, types or stats. Keep a short conclusion when it explains a relationship, consequence or breakpoint the UI leaves implicit. For example, two set cards can share “ACTIVE TOGETHER”.
+- **Motion.** Ease cards in over 0.2–0.3 seconds with a small bounce and gentle float. Settle for reading. Use a quiet reflection or moving edge light to guide attention. Avoid constant oscillation, orbiting stars and heavy outlines. A soft pop may punctuate a meaningful entrance. Keep it below the voice and skip routine cut sounds.
+- **Emphasis.** Let the clean image register before lighting the target on its spoken cue. Use a thin luminous edge and a travelling glint or sweep. Enlarge only the relevant native line to about 120% of its displayed size, keeping the rest of the card steady and in context. Highlight grouped names or effects together when the voice refers to the group. Stagger only when the speaker names them separately.
+
 ## Matching an approved video
 
 Before a full render, cut a short sequence that includes a spoken emphasis, a busy fight and a change of graphic. Compare the reference and test at the same display size. Check the first visible frame, settled graphic and first clean frame after it leaves. Record the choices in the [edit sheet](Edit-Sheet.md#visual-decisions). Keep the approved font and arrangement when changing a color or moving a cue.
@@ -37,26 +47,32 @@ Start with roughly 0.2–0.3 seconds for a slide or fade and a quicker reveal fo
 
 Use the relevant format override first, including the [Diablo 4 tier-list opening and header](D4/Tier-List/Editing.md#opening-and-ranking-sequence). Otherwise use these defaults.
 
-- When using facecam, start with the presenter full screen for roughly **2–3 seconds**, then cut to gameplay with their facecam in the bottom left.
-- Use an exciting gameplay clip as a teaser. Credit the creator when the footage starts. Hold back the build title until the formal introduction.
+- For a presenter-led opening instead of the branded gameplay opening, start with the presenter full screen for roughly **2–3 seconds**, then cut to gameplay with their facecam in the bottom left.
+- Use an exciting gameplay clip as a teaser. Credit outside creators when their footage starts. Hold back the build title until the formal introduction.
 - Once the build is introduced, keep its name and class or ascendancy visible in the upper left for the entire section. Use a large, bold uppercase class name with a smaller italic build name underneath. Warm off-white or muted gold lettering with a subtle shadow works well.
-- On a change of source, briefly show the incoming creator’s name prominently in the center with a red YouTube play icon and high-contrast text. Check the spelling against the channel. Credit each variant separately when two creators share one build.
-- Once the centered YouTube logo and name fade away, show the creator’s name in a smaller white line beneath the build title in the upper left. Keep that credit visible until the source changes. During an untitled gameplay teaser, show only the creator’s name there.
+- When changing to another creator, briefly show the incoming creator’s name prominently in the center with a red YouTube play icon and high-contrast text. Check the spelling against the channel. Credit each variant separately when two creators share one build.
+- Once the centered YouTube logo and name fade away, show the creator’s name in a smaller white line beneath the build title in the upper left. Keep that credit visible until the source changes. During an untitled guest gameplay teaser, show only the creator’s name there.
 - Keep the center clear for combat. Check that the title, facecam and tooltips don’t cover one another.
 
 ## Transitions
 
-Use short, understated fades between builds. Let the central credit fade out before the smaller credit appears. Keep the facecam, titles and tooltips steady when a recording is split into multiple files. Skip elaborate wipes, zooms, flashes and sound effects.
+Use short, understated fades between builds. Let the central credit fade out before the smaller credit appears. Keep the facecam, titles and tooltips steady when a recording is split into multiple files. Skip elaborate wipes, zooms and flashes.
+
+Cut on minor changes of thought or dip briefly toward black. Reserve an animated reveal for major topic changes. Switch to fresh action beneath a purple banner, reveal a short two-line ivory and gold title, then clear it before the next card. Carry the topic into the upper-left label where useful. Save numbering for an actual ranking or ordered sequence.
+
+Time the **fully readable hold** in seconds as `max(1.5, 0.5 + 0.46 × word count)`. Exclude entrance and exit. Add 0.3–0.5 seconds for unfamiliar technical terms. Shorten long titles first. “WHICH SETUP / FITS YOUR GEAR?” gets 2.8 seconds steady, about 3.6 seconds including motion.
 
 Scrub consecutive reference frames to match weight, size, color, spacing, alignment, movement and pacing. Ease titles and cards in and out briefly. Reveal emphasis lines on their spoken cues, hold only long enough to read and clear them when the point lands. When the reference uses a tint or blur, apply it to gameplay beneath the presenter. Hard cuts are fine during combat.
 
 ## Gameplay selection
 
-Use the YouTube sources supplied for the project. Favor active mapping, dense packs, movement, boss kills and demonstrations of the interaction being discussed. Match the footage to the point whenever possible.
+Use the supplied recordings or specified YouTube sources. Favor active mapping, dense packs, movement, boss kills and demonstrations of the interaction being discussed. Match the footage to the point whenever possible.
+
+For illustrative combat, aim for a visibly different shot within about eight seconds. Switch recordings or jump roughly 30 seconds or more in either direction when useful. Check that the action actually changes under a transition. Keep demonstrations, timed runs, resets and their results continuous and chronological when continuity matters.
 
 For short sources, keep the creator’s video playing under the commentary and tooltips. Use guide footage only for a relevant demonstration. Reuse a clean section if needed. Avoid end screens, unrelated promos and obvious quick loops. Keep source audio muted so the commentary stays clear.
 
-Inspect the actual source. Trim unrelated menus, chat promos, guide screens, playback controls, ribbons and blank frames. Crop bars and distractions proportionally without stretching or moving the presenter and graphics. Check all four corners at each source change. Preserve attribution and essential HUD elements.
+Inspect the actual source. Trim unrelated menus, promotional interludes, guide screens, playback controls and blank frames. Fit the entire gameplay frame proportionally. Preserve the HUD, attribution and ordinary chat, including the lower left. Disable zoom, fill crops, pans, stretching and automatic reframing. Leave chat visible without masks, blur, shading or overlays. Choose another shot for distractions. Apply targeted redaction only for a specific privacy need or explicit request. Compare all four corners against the source at each change.
 
 ## Tooltip timing and layout
 
