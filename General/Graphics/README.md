@@ -49,9 +49,11 @@ All frame numbers are zero-based output frames, inclusive in and exclusive out. 
 | `frame`, `cue` | Required anchor and short spoken phrase. Add `read` for a settled check up to one second after the anchor. Otherwise checks run on the anchor. |
 | `show` | List of asset IDs that must be readable together. For live footage, log the verified shot in the edit sheet. |
 | `pair` | Two card IDs in expected left-to-right order for this comparison. Repeat on each distinct spoken pair. |
-| `version` | Exact first line of the brief label at the first explanation. |
+| `version` | Exact first line when an additional orientation label is needed. Omit if the image identifies the setup. |
 | `chapter` | True requires a navigation point within one second of the anchor. |
-| `major` | True requires a current transition in its steady reading hold. Use a separate beat for the first item after it clears. |
+| `major` | True requires a chapter transition in its reading hold. Set false to protect a continuation such as the second item in a comparison from a chapter graphic. Omit for unconstrained beats. |
+| `image_only` | Set true when the panel or live UI already communicates the point. The checker flags captions and chapter graphics during this cue. Native highlights and credits remain available. The editor identifies these beats by inspecting the shot. |
+| `until` | Optional exclusive end frame for the above restrictions, from `frame` through at least `read`. Defaults to one frame after `read`. |
 | `exception` | A specific reason a visual expectation cannot apply. Generates a review warning. Navigation is checked independently. |
 
 Keep a map of `assets` from unique IDs to original file paths relative to the plan or absolute. Give every unused ID a reason in `unused`. Use exact source images. For a hook preview, a beat like `{"frame":260,"read":280,"cue":"two different rolls","pair":["rollA","rollB"]}` can check two events like these.
@@ -71,7 +73,7 @@ Use a 1280 × 720 design grid. Dimensions scale with the output. Events draw in 
 | --- | --- |
 | `open`, `close` | Use one 2.5 s reveal starting at zero. Finish on a clean tail with about 2.25 s for the resolve, minimum 1.5 s. For a different approved opening, ending or a partial edit, record the specific reason under `exceptions.open` or `exceptions.close`. |
 | `chapter` | Use [01 The Relay](../Chapter-Intros/README.md) with two `lines`. Omit `preset` or specify `"01"`. Explicit legacy IDs remain available for existing timelines. Opening, closing and chapter graphics need exclusive space. Optional `hold` is the total reading hold in 60 fps frames. At 30 fps round total length up and incoming offsets to nearest, halves up. Check reports the required duration and incoming frame. |
-| `card` | `asset` ID and center `at`. For explanation pairs try [254,396] and [1026,396]. Default max `fit` is [375,530]. Optional `crop` is [left,top,right,bottom] in original image pixels. Preserve aspect ratio. Leave room for entry and about 20 px of vertical travel at 720p. Motion scales with output and settles for `hits`. |
+| `card` | `asset` ID and center `at`. For explanation pairs try [254,396] and [1026,396]. Default max `fit` is [375,530]. Optional `crop` is [left,top,right,bottom] in original image pixels. Preserve aspect ratio. Leave room for entry and 14 px of peak-to-peak travel over four seconds at 720p. Motion scales with output and settles for `hits`. |
 | `board` | Fit the entire `asset` with context intact. Verify the panel itself was captured in full. |
 | `hits` on card or board | List of [in,out,left,top,right,bottom] with absolute output frames and uncropped source coordinates. Show a clean hold first. Lift the native card line or sweep full board rows. Give grouped rows the same window. |
 | `spot` | Highlight a live UI state using `box` as [left,top,width,height] in the design grid. |

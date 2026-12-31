@@ -15,7 +15,7 @@ Use this pass before assembly for a new narrated edit. Keep it private and proce
 | --- | --- | --- |
 | Names a result or cites a ranking | Show the actual result in context. Fit the full leaderboard including filters, surrounding rows, player, tier, times and date. Give it a clean beat. Sweep complete rows together for a collective reference or individually on each name. | Return to action after the claim. Bring the evidence back for a later numerical comparison. |
 | Lists differences | Give **each** like-for-like comparison its own moment at the named phrase. Same alternative stays on the same side. Change the whole pair at the next noun. | End the last pair before the main question. |
-| Explains how one version works | Start its brief name label at the first explanatory cue. Show the first component, then add the second in reserved space. Keep the first steady. | Clear the label after one read. Hold the evidence through the explanation. |
+| Explains how one version works | Use a brief orientation label only when the evidence leaves the setup unclear. Show the first component, then add the second in reserved space. Keep the first steady. | Clear the label after one read. Hold the evidence through the explanation. |
 | Names a property, threshold or consequence | Start with the native UI. On the stressed words lift the relevant line, outline a live indicator, or state the missing consequence. | Clear the accent when attention moves. Keep the panel if it is still relevant. |
 | Describes a process | Preserve setup → action → result in sync, including the pointer, resource state and failures that teach a contrast. | Let the viewer see the outcome before leaving. |
 | Gives a verdict or recap | Show the actual recommendation. If the speaker then describes an upgrade, change the evidence on that cue. | Return to clean action. Never leave the starter combination under the endgame verdict. |
@@ -27,7 +27,7 @@ A quick opening preview is for recognizing alternatives. Frame both names and th
 - Use the channel opening once over a strong, relevant moving shot. Keep speech moving. Let the image breathe briefly after it clears. Skip a redundant host or class slate when the voice already establishes the build and the next sentence calls for proof.
 - Read the opening back **noun by noun**. If it says “look at the ladder … different amulets, different seals, even different boots”, show the ladder, amulet pair, seal pair, then boot pair. That is four independent checks. Change the list with the recording. A guide without a ranking has no automatic ladder shot.
 - The pivot from listing options to the question the video will answer usually warrants a [current intro](Chapter-Intros/README.md). Cue it on the spoken promise, over fresh action. A card may precede the next navigation point. Keep the next item and its label clear until the title exits.
-- At each first explanation, identify that version by name. A short label belongs beside its first evidence, even if it was previewed earlier. Save detailed advice for the relevant explanation. For a single setup, use one brief identification and get out of the way.
+- At each first explanation, check whether the item or interface identifies the setup. Use a short label only if it adds context. Save detailed advice for the relevant explanation. For a single setup, use one brief identification and get out of the way.
 
 ## Place the words in the shot
 
@@ -41,7 +41,7 @@ Check the start, middle and end of each hold. Place the takeaway beside one tool
 | --- | --- | --- |
 | Recording boundary | Did the recorder start another file? | Relink and check continuity. No automatic cut, title or marker. |
 | Viewer chapter | Would someone come back to find this explanation? | Add a precise, named jump point at the start of that thought. Split long walkthroughs at meaningful subtopics even within a file. Merge tiny fragments. |
-| Visual change | Does the viewer need to reset attention? | Major new question or subject → current preset. New alternative or short subtopic → brief label or clean cut. Continuing demonstration → preserve the shot. |
+| Visual change | Does the viewer need to reset attention? | Major new question or subject → current preset. Another option in the same decision → clean cut or swap the evidence in place. Continuing demonstration → preserve the shot. |
 
 Use **01 The Relay** for every chapter graphic. Choose a fresh shot with room for the gold goblin, vertical rule and two-line title. Keep the preset’s fonts, brush and tap, and incoming cut. Change the wording and footage with the topic. Leave navigation-only markers free of graphics.
 

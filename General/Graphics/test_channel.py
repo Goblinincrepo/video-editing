@@ -65,8 +65,8 @@ class EditorialChecks(unittest.TestCase):
             def offset(n, available=50):
                 return channel.card_offset(event, n/fps, fps, available, available)
             ys = [offset(n)[1] for n in range(fps, 5*fps)]
-            self.assertAlmostEqual(max(ys)-min(ys), 20)
-            self.assertLess(max(abs(b-a) for a, b in zip(ys, ys[1:])), 16/fps)
+            self.assertAlmostEqual(max(ys)-min(ys), 14)
+            self.assertLess(max(abs(b-a) for a, b in zip(ys, ys[1:])), 11.1/fps)
             for n in range(6*fps, 8*fps):
                 self.assertEqual(offset(n), (0, 0))
             self.assertLessEqual(max(max(map(abs, offset(n, 3))) for n in range(10*fps)), 3+1e-9)
@@ -108,6 +108,22 @@ class EditorialChecks(unittest.TestCase):
     def test_no_pivot(self):
         self.events.pop(3)
         self.fails("Missing visual transition")
+
+    def test_alternative_stays_inside_current_topic(self):
+        self.p["beats"][1].update(major=False)
+        self.fails("Unexpected chapter transition")
+        self.events.pop(3)
+        self.assertEqual(channel.check_plan(self.p), [])
+
+    def test_readable_panel_needs_no_duplicate_caption(self):
+        beat = self.p["beats"][0]
+        beat.update(image_only=True, until=340)
+        self.events.append({"kind":"note", "lines":["Rare", "Amulet"], "in":280, "out":340})
+        self.fails("Remove redundant note")
+        self.events[-1].update(kind="credit", lines=["Guest"])
+        self.assertEqual(channel.check_plan(self.p), [])
+        beat.update(until=200)
+        self.fails("Check end of cue")
 
     def test_legacy_comparison_warns(self):
         self.events.append({"kind":"compare", "in":1300, "out":1600,

@@ -225,7 +225,7 @@ def card_offset(e, dt, fps, room_x, room_y):
         drift = min(drift, ease(max(start-dt, dt-end)/.70))
         entry *= ease((start-dt)/.25)
     dx = math.copysign(22, e["at"][0]-640)*entry
-    dy = 20*entry - 10*drift*math.sin(math.pi*dt/2)
+    dy = 20*entry - 7*drift*math.sin(math.pi*dt/2)
     # Scale the travel near a boundary instead of clipping or flattening peaks.
     return dx*clamp(room_x/22), dy*clamp(room_y/20)
 
@@ -505,6 +505,18 @@ def check_plan(doc):
         if beat.get("exception", "").strip():
             warnings.append(f"{cue} — {beat['exception']}")
             continue
+        if beat.get("major") is False or beat.get("image_only"):
+            until = beat.get("until", n+1)
+            if type(until) != int or not n < until <= total:
+                errors.append(f"Check end of cue {cue} at {anchor}")
+                continue
+            for e in events:
+                if e["in"] >= until or e["out"] <= anchor:
+                    continue
+                if e["kind"] == "chapter":
+                    errors.append(f"Unexpected chapter transition during {cue} at {anchor}")
+                if beat.get("image_only") and e["kind"] in TYPE and e["kind"] != "credit":
+                    errors.append(f"Remove redundant {e['kind']} during {cue} at {anchor}")
         visible = [e for e in on if e["kind"] in ("card", "board")
                    and min(n-e["in"],e["out"]-n) >= .12*fps]
         for name in beat.get("show", []):

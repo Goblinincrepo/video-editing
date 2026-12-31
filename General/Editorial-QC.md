@@ -11,7 +11,7 @@ Run this on the actual cut in addition to [technical checks](Export.md). Use the
 5. **Check chapter intent.** Compare seek points with the topics in the voice. Look inside the longest chapters. Verify every new chapter graphic uses 01 The Relay. Check the incoming shot, uninterrupted speech and reading hold. Check the first and last frames for stale letters, visible gaps or doubled animations. No retired strip, duplicate labels or forced transitions at file joins. Compare the gold goblin, vertical rule, ivory and gold lines, and motion with the preset.
 6. **Check placement in context.** Review adjacent captions at phone size. Can the viewer find the explanation and its subject together? Reposition copy that hugs a habitual corner, obscures the cursor or makes the eye cross the whole frame. Keep each thought steady while it is read.
 
-7. **Check meaning with the sound off.** Apply the [text hierarchy](Editing.md#text-hierarchy). Compare the actual letter heights after fitting. Watch for a false winner, a missing requirement, an early verdict or a number detached from its unit. Review legacy comparison warnings against the spoken cue.
+7. **Check meaning with the sound off.** Apply the [text hierarchy](Editing.md#text-hierarchy). Compare the actual letter heights after fitting. Watch for a false winner, a missing requirement, an early verdict or a number detached from its unit. Hide each caption in turn. If the image still communicates the same idea, remove the caption. Review legacy comparison warnings against the spoken cue.
 
 ## On the encoded master
 
