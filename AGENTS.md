@@ -1,6 +1,6 @@
 # Goblin Inc editing workflow
 
-Start here. For the consolidated beta pin beta/production-consolidated once per project. Skip indexes, examples and archives unless needed. Priority runs from latest approved brief and feedback to format, game, then general defaults. Never inherit old patch values, sponsor cues or timestamps.
+Start here. Pin main to a commit once per project. Skip indexes, examples and archives unless needed. Priority runs from latest approved brief and feedback to format, game, then general defaults. Never inherit old patch values, sponsor cues or timestamps.
 
 ## Read by task
 
