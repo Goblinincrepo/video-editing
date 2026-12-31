@@ -287,5 +287,132 @@ class EditorialChecks(unittest.TestCase):
         self.assertEqual(channel.check_plan(self.p), [])
 
 
+class AutomaticEmphasis(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.doc = dict(fps=60, frames=3000, chapters=[[0,"Start"],[900,"Two"],[1800,"Three"]],
+                        beats=[{"frame":0, "cue":"opening"}], assets={}, events=[],
+                        exceptions={"open":"test","close":"test"}, speech={"words":[]})
+
+    def say(self, text, start=2):
+        for i, word in enumerate(text.split()):
+            t = start+i*.4
+            self.doc["speech"]["words"].append(dict(word=word, start=t, end=t+.22))
+
+    def build(self, height=720):
+        path = self.root/"test.json"
+        path.write_text(json.dumps(self.doc))
+        return channel.Film(path, height)
+
+    def test_spoken_order_matches_pixels(self):
+        self.say("I rank them by damage, speed, and survivability.")
+        self.doc["accents"] = {"damage":"#ff5353","speed":"#ffce3c","survivability":"#6fe78d"}
+        for fps in (30,60):
+            self.doc["fps"] = fps
+            for h in (720,1080):
+                film = self.build(h)
+                e, = film.events
+                self.assertEqual(e["lines"], ["DAMAGE","SPEED","SURVIVABILITY"])
+                self.assertEqual(e["cues"], [round(t*fps) for t in (3.6,4,4.8)])
+                layout = channel.emphasis_layout(e, film.s, film.accents)
+                self.assertEqual(len({im.height for im, _, _ in layout}), 1)
+                self.assertIsNone(film.frame(e["in"]-1).getbbox())
+                for i, (im, x, y) in enumerate(layout):
+                    def colors(n):
+                        z = film.frame(n)
+                        return {color for _,color in z.crop((0,int(y-36*film.s),z.width,int(y+36*film.s))).getcolors(1_000_000)}
+                    cue = e["cues"][i]
+                    color = channel.Image.new("RGBA",(1,1),self.doc["accents"][e["lines"][i].lower()]).getpixel((0,0))
+                    if i:
+                        self.assertNotIn(color,colors(cue-1))
+                    self.assertIn(color,colors(cue+round(.2*fps)))
+                    self.assertIn(color,colors(e["out"]-round(.3*fps)))
+                self.assertIsNone(film.frame(e["out"]).getbbox())
+
+    def test_unseen_subject_and_repetition(self):
+        self.say("We compare lenses on focal length, aperture, and weight.")
+        self.say("We compare lenses on focal length, aperture, and weight.", 12)
+        film = self.build()
+        self.assertEqual([e["lines"] for e in film.events], [["FOCAL LENGTH","APERTURE","WEIGHT"]])
+        self.assertIn("repeated",film.decisions[1]["decision"])
+
+    def test_no_extra_overlay(self):
+        self.say("Three factors: cost, yield, and risk.")
+        self.doc["speech"]["visible"] = [{"in":155,"out":360,"text":"Total COST"}]
+        self.assertFalse(self.build().events)
+        self.doc["speech"]["visible"] = []
+        self.doc["beats"].append({"frame":180,"cue":"cost","image_only":True,"until":245})
+        self.assertFalse(self.build().events)
+        self.doc["beats"].pop()
+        self.doc["events"].append({"in":200,"out":400,"kind":"single","lines":["Existing title"]})
+        self.assertEqual(len(self.build().events),1)
+
+    def test_incidental_list_and_unstressed_narration(self):
+        self.say("I collected wood, stone and water. The doors are red and blue. Move forward.")
+        self.assertFalse(self.build().events)
+
+    def test_protect_negation(self):
+        self.say("Never sell this!")
+        self.assertEqual(self.build().events[0]["lines"], ["NEVER SELL THIS"])
+
+    def test_relative_mic_stress(self):
+        import wave
+        import numpy as np
+        self.say("Here is how it works. Incredible!")
+        self.assertFalse(self.build().events)
+        with wave.open(str(self.root/"mic.wav"),"wb") as w:
+            w.setparams((1,2,8000,0,"NONE","NONE"))
+            x = np.ones(5*8000,dtype="<i2")*300
+            x[4*8000:] = 3000
+            w.writeframes(x.tobytes())
+        self.doc["speech"]["mic"]="mic.wav"
+        self.assertEqual(self.build().events[0]["lines"],["INCREDIBLE"])
+
+    def test_short_window_and_bad_time(self):
+        self.say("Cost, yield, risk.",48)
+        self.assertFalse(self.build().events)
+        self.doc["speech"]["words"].reverse()
+        with self.assertRaisesRegex(ValueError, "ordered"):
+            self.build()
+
+    def test_editor_handoff_skips_retakes_and_maps_across_picture_cuts(self):
+        self.say("Never use this!", 1)
+        self.say("We judge by clarity, pace and tone.", 12)
+        source = {"source_sha256":"same", "mic_track":1, "words":self.doc["speech"]["words"]}
+        (self.root/"speech.json").write_text(json.dumps(source))
+        handoff = {"fps":60, "frames":3000, "sources":{"host":"same"}, "cuts":[
+            {"audio":"host","timeline_frame":0,"frames":240,"audio_in":10,"track":1},
+            {"audio":"host","timeline_frame":240,"frames":2760,"audio_in":14,"track":1}]}
+        self.doc["speech"] = {"handoff":"edit.json","transcripts":{"host":"speech.json"}}
+        p = self.root/"edit.json"
+        p.write_text(json.dumps(handoff))
+        film = self.build()
+        e, = film.events
+        self.assertEqual(e["lines"], ["CLARITY","PACE","TONE"])
+        self.assertEqual(e["in"], 192)
+        handoff["cuts"][1]["screen_demo"] = True
+        p.write_text(json.dumps(handoff))
+        self.assertFalse(self.build().events)
+        handoff["sources"]["host"] = "different"
+        p.write_text(json.dumps(handoff))
+        with self.assertRaisesRegex(ValueError, "another recording"):
+            self.build()
+
+    def test_pauses_without_commas(self):
+        self.say("These priorities are")
+        for i, word in enumerate(("reach","cost","reliability")):
+            self.say(word, 3.2+.65*i)
+        e, = self.build().events
+        self.assertEqual(e["lines"], ["REACH","COST","RELIABILITY"])
+
+    def test_bad_emphasis_cues(self):
+        self.doc["events"].append(dict(kind="emphasis",lines=["A","B"],cues=[120,120],
+                                       **{"in":120,"out":300}))
+        with self.assertRaisesRegex(ValueError,"ordered spoken"):
+            self.build()
+
+
 if __name__ == "__main__":
     unittest.main()

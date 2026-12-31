@@ -4,6 +4,8 @@ Use this pass before assembly for a new narrated edit. Keep it private and proce
 
 ## Listen first
 
+Before layout use the [same selection process](Editing.md#choose-text-before-laying-it-out) for every recording. Identify which phrases organize later points, where vocal delivery underlines a claim and what is already clear from the image. Plan necessary evidence and protected windows first. For a new edit pass retained word timing, available isolated speech and visible text or busy ranges to the [automatic emphasis pass](Graphics/README.md#automatic-emphasis). Use the verified handoff and cached speech transcripts when available. Keep private input paths outside the repository. The editor prepares this from the recording without asking the creator to tag words. Review the decisions with surrounding sentences. Resolve missed or ambiguous beats before the long render.
+
 1. Review the mic and screen together. Exclude notes, false starts, repeated takes and excess dead air. Keep explanations, useful improvisations, breaths and the complete last sentence. Retain pauses that show a cooldown, a hover or a change of state. Listen across splits before removing anything.
 2. Map the retained speech into output frames. Record the original in/out and the output in/out separately. Build the following list **before** choosing shots. A script hint like “show both amulets” is a minimum when the speaker goes on to name other differences.
 3. For each claim, viewer decision, comparison, demonstration and change of subject, record a short spoken cue, the actual frame, what a viewer needs to see, the proof, the release cue and the treatment. Start fresh from the current delivery. Leave conversational connective phrases over uninterrupted action.

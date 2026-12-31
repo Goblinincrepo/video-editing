@@ -12,6 +12,7 @@ Run this on the actual cut in addition to [technical checks](Export.md). Use the
 6. **Check placement in context.** Review adjacent captions at phone size. Can the viewer find the explanation and its subject together? Reposition copy that hugs a habitual corner, obscures the cursor or makes the eye cross the whole frame. Keep each thought steady while it is read.
 
 7. **Check meaning with the sound off.** Apply the [text hierarchy](Editing.md#text-hierarchy). Compare the actual letter heights after fitting. Watch for a false winner, a missing requirement, an early verdict or a number detached from its unit. Hide each caption in turn. If the image still communicates the same idea, remove the caption. Review legacy comparison warnings against the spoken cue.
+8. **Play the narration with the shot.** Check suggested and skipped emphasis against the purpose of the whole sentence. Look for casual lists, false stress, dropped qualifiers and repeated words already readable in the picture. Verify exact order, each entrance, equal visual weight, presenter clearance, a full reading hold and one exit. If the meaning remains clear but the structure or intended stress disappears when muted, assess the group with sound before dropping it.
 
 ## On the encoded master
 

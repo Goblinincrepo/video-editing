@@ -1,10 +1,11 @@
 {
   "Chapter-Intros/intros.py": "9c265a79617ee9cb894b0a188063d395e920dec01501835d972ded9f94508962",
-  "Graphics/channel.py": "e79867699a80d15f021dfafdba03bd8735a164e730f4272b30fa4785bc2fd883",
-  "Graphics/Gold-Goblin.png": "10d3799ab2546300f32ba071821ffb656cccdb90b98022ec5aa708bfcb2520c0",
   "Graphics/Fonts/Anton.ttf": "a4ba3a92350ebb031da0cb47630ac49eb265082ca1bc0450442f4a83ab947cab",
   "Graphics/Fonts/Barlow-SemiBold.ttf": "86577cb32f8abe3673db53ca0f4221e6856751a4f6730c867e00f720f8bb1fc5",
   "Graphics/Fonts/BarlowCondensed-ExtraBoldItalic.ttf": "331783dae9ec0c398f4d32c9fd5a56d4c602caa0c1628c2b9cbfe93f48eb68c9",
   "Graphics/Fonts/anton-OFL.txt": "eee1d24ff8f553eb732237c7dd9b945a78313ed49ad6de02872a47277741b44a",
-  "Graphics/Fonts/barlow-OFL.txt": "186d750eb496a4c17a76385f82be6aea2ac1cf2de074a811d63786cf374ea73f"
+  "Graphics/Fonts/barlow-OFL.txt": "186d750eb496a4c17a76385f82be6aea2ac1cf2de074a811d63786cf374ea73f",
+  "Graphics/Gold-Goblin.png": "10d3799ab2546300f32ba071821ffb656cccdb90b98022ec5aa708bfcb2520c0",
+  "Graphics/channel.py": "ac556f9a58b79553992ce916b7de89eee67194df26b7565a5b0feb6e9630d2f5",
+  "Graphics/emphasis.py": "246ab941003fd5858d6af84d9e211a718e2775bab2cb563e14b5824ec9b4b35e"
 }

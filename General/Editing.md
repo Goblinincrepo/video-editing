@@ -19,17 +19,30 @@ Show the unmarked image first. Let viewers locate the subject, then introduce th
 
 For text cards use the [transition reading time](#transitions). Measure from fully readable text to the start of its exit. Allow extra time for numbers and comparisons. Shorten copy or move the cue when speech leaves too little room. Check the settled hold at normal playback and phone size. Use the [review worker](../Tools/Editor/Review.md) for timing and density warnings.
 
+## Choose text before laying it out
+
+Evaluate a complete thought in context. Give it one primary job. Apply the same decision to every format. Keep explicit required credits and disclosure graphics independent.
+
+- **Structure.** Show a small set of concepts when they organize what follows. Test whether viewers will use the terms to understand later sections. Give peers equal weight. Build the stack in speaking order, reveal each term on its own cue, leave earlier terms in place, hold the complete group for a read and clear together. A casual inventory rarely earns this treatment.
+- **Spoken emphasis.** Reinforce a deliberate warning, contrast or surprising result when delivery and meaning support it. Keep the smallest complete phrase that preserves the speaker’s claim, including qualifiers and negation. Avoid repeating the same phrase at every mention.
+- **Information.** Prefer the existing demonstration or native evidence. Use the selection score below for a new fact, relationship or instruction.
+
+For informational candidates, add 3 for changing a decision, 3 for preventing a serious mistake, 2 for explaining an interaction, 2 for an important threshold and 1 for orientation. Subtract 5 for repeating legible evidence, 3 for an obvious demonstration and 2 for competing demands. Count each signal once per thought. At 5 or above prioritize the graphic, at 3–4 consider support, at 1–2 prefer an in-place highlight and at 0 or below omit. Treat the scores as editorial guidance. Score a structural group or stressed phrase on its role in the delivery instead of adding up isolated word scores.
+
+Across all three jobs, protect the evidence. A term heard in narration can deserve emphasis. If the same meaning is already clear **on screen**, retain that visual or accent it in place. Avoid extra text over dense instruction. Give an explicit verdict its own beat.
+
 ## Text hierarchy
 
 Decide what the viewer needs to understand before writing a line. Use the actual spoken claim and the evidence in the shot. Apply this order across games.
 
-1. **Protect the demonstration.** Keep the action, pointer, item text, HUD and required credits legible. If the image already communicates the point, skip the caption. This includes shortened or paraphrased item names and properties. Highlight the native line on the spoken cue if it is easy to miss. Add copy only for a relationship, condition or consequence the image leaves unclear.
+1. **Protect the demonstration.** Keep the action, pointer, item text, HUD and required credits legible. If the image already communicates the point, skip the caption. This includes shortened or paraphrased item names and properties. Highlight the native line on the spoken cue if it is easy to miss. Use the [selection rules](#choose-text-before-laying-it-out) to decide whether a separate graphic helps.
 2. **Identify the decision.** Finish “The viewer needs to…” in a few words. Choose one job from the table. If the speaker compares two options and then recommends one, use two beats.
 3. **Rank the words.** Give the decision or result first priority. Give each equal alternative that same priority. Put requirements and context next. Give connectors, units and identifiers the least emphasis that keeps their meaning legible. Keep a qualifier attached if removing it would make the claim false.
 4. **Fit the shot.** Place the group by its evidence. Preserve the same order as the panels. If one option is too wide, shorten it, widen the gap or scale both together. Keep each phrase stationary while it is being read.
 
 | What the viewer needs | Treatment | Example |
 | --- | --- | --- |
+| Remember a group of ideas | Equal weight, separate spoken entrances, one shared exit. Use consistent category colors where helpful. | Criteria used throughout a comparison |
 | Know what changed | Brief orientation label near the new subject. Reserve chapter graphics for a major pivot. | Starter setup |
 | Compare alternatives or see two equal parts | Same letter height, weight, color, contrast and entrance. Keep the connector smaller. A spoken highlight may move between the items. | Charges vs. cooldown on hit |
 | Follow a sequence | Number actions with equal type. Use order and timing to show progression. For a live demo reveal each action on its cue. | Open, select, craft |

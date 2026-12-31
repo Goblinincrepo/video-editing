@@ -28,7 +28,8 @@ LOGO_HASH = "10d3799ab2546300f32ba071821ffb656cccdb90b98022ec5aa708bfcb2520c0"
 
 def verify():
     hashes = json.loads((HERE / "kit.json").read_text(encoding="utf8"))
-    expected_files = {"Chapter-Intros/intros.py", "Graphics/channel.py", "Graphics/Gold-Goblin.png",
+    expected_files = {"Chapter-Intros/intros.py", "Graphics/channel.py", "Graphics/emphasis.py",
+                      "Graphics/Gold-Goblin.png",
                       "Graphics/Fonts/Anton.ttf", "Graphics/Fonts/Barlow-SemiBold.ttf",
                       "Graphics/Fonts/BarlowCondensed-ExtraBoldItalic.ttf",
                       "Graphics/Fonts/anton-OFL.txt", "Graphics/Fonts/barlow-OFL.txt"}
@@ -43,6 +44,14 @@ def verify():
     if hashlib.sha256(MARK.read_bytes()).hexdigest() != LOGO_HASH:
         raise ValueError("Wrong channel artwork")
     return len(hashes)
+
+
+@lru_cache(None)
+def emphasis_module():
+    spec = importlib.util.spec_from_file_location("channel_emphasis", HERE/"emphasis.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
 
 
 @lru_cache(None)
@@ -312,6 +321,7 @@ def guest(z, name, t, left, s):
 
 # Each tuple is x, y, first and second cap heights, baseline spacing and max width.
 TYPE = {"label": (36, 41, 37, 40, 53, 510),
+        "emphasis": (640, 335, 70, 70, 96, 740),
         "note": (48, 159, 29, 39, 56, 510),
         "compare": (640, 323, 36, 54, 73, 414),
         "choice": (640, 256, 35, 35, 56, 414),
@@ -328,10 +338,15 @@ CONNECTOR = re.compile(r"\b(?:VS\.?|VERSUS|OR)\s", re.I)
 def check_text(e):
     kind, lines = e["kind"], e["lines"]
     count = len(lines)
-    allowed = ((2, 3) if kind == "steps" else (1,) if kind in ("single", "credit")
+    allowed = ((1, 2, 3) if kind == "emphasis" else (2, 3) if kind == "steps" else (1,) if kind in ("single", "credit")
                else (3,) if kind == "metric" else (2,))
     if count not in allowed or not all(isinstance(t, str) and t.strip() for t in lines):
         raise ValueError(f"Check {kind} line count and copy")
+    if kind == "emphasis":
+        cues = e.get("cues", [])
+        if (len(cues) != count or any(type(n) != int for n in cues) or
+                cues != sorted(set(cues)) or not e["in"] <= cues[0] or cues[-1] >= e["out"]):
+            raise ValueError("Supply one ordered spoken frame per emphasis line")
     if kind == "choice":
         if e.get("join", "VS") not in ("VS", "OR", "AND", "+"):
             raise ValueError("Use VS, OR, AND or + between equal terms")
@@ -349,6 +364,24 @@ def matched_lines(lines, height, width, s):
         return tuple(art)
     target = min(im.height for im in art) - 2*round(25*s)
     return tuple(letters(t.upper(), target/s-4, IVORY, width, s) for t in lines)
+
+
+def emphasis_layout(e, s, accents):
+    x, y, size, _, step, width = TYPE["emphasis"]
+    lines = tuple(e["lines"])
+    x, y = e.get("at", (x, y-step*(len(lines)-1)/2))
+    width = e.get("width", width)
+    images = matched_lines(lines, size, width, s)
+    layout = []
+    for i,(term, image) in enumerate(zip(lines, images)):
+        color = accents.get(term.casefold(), IVORY)
+        if color != IVORY:
+            image = letters(term.upper(), (image.height-2*round(25*s))/s-4, color, width, s)
+        cy = y+step*i
+        if image.width/2 > min(x,1280-x)*s or image.height/2 > min(cy,720-cy)*s:
+            raise ValueError("Move the emphasis stack inside the frame")
+        layout.append((image, x*s, cy*s))
+    return layout
 
 
 def peer_caption(z, e, dt, left, s):
@@ -498,6 +531,8 @@ def check_plan(doc):
                 unplaced.add(kind)
             if kind == "label" and not 3*fps <= b-a <= 6.5*fps:
                 warnings.append(f"Review label duration at {a}")
+            if kind == "emphasis" and b-e["cues"][-1] < 1.84*fps:
+                warnings.append(f"Short hold after the last spoken term at {a}")
             if kind not in ("label", "credit") and b-a < fps*(1.1+.30*sum(len(s.split()) for s in e["lines"])):
                 warnings.append(f"Read aloud and check hold at {a}")
         else:
@@ -593,8 +628,23 @@ class Film:
         verify()
         plan = Path(plan)
         self.doc = json.loads(plan.read_text(encoding="utf-8-sig"))
-        self.warnings = check_plan(self.doc)
         self.root = plan.resolve().parent
+        self.warnings = check_plan(self.doc)
+        self.accents = {k.casefold():v for k,v in self.doc.get("accents", {}).items()}
+        self.decisions = []
+        if self.doc.get("speech"):
+            proposed, self.decisions = emphasis_module().plan(self.doc, self.root)
+            for e in proposed:
+                try:
+                    for scale in (1, 1.5):
+                        emphasis_layout(e, scale, self.accents)
+                except ValueError:
+                    for row in self.decisions:
+                        if row["frame"] == e["in"]:
+                            row["decision"] = "review fit"
+                    continue
+                self.doc["events"].append(e)
+            self.warnings = check_plan(self.doc)
         self.fps = self.doc["fps"]
         self.frames = self.doc["frames"]
         if height not in (720, 1080):
@@ -613,7 +663,7 @@ class Film:
         active = [e for e in self.events if e["in"] <= n < e["out"]]
         focus = max((min(ease((n-e["in"])/self.fps/.18), ease((e["out"]-n)/self.fps/.18))
                      * {"card": .25, "compare": .36, "choice": .36, "steps": .36,
-                        "verdict": .36, "metric": .52}.get(e["kind"], 0)
+                        "verdict": .36, "metric": .52, "emphasis": .48}.get(e["kind"], 0)
                      for e in active if e.get("dim", True)), default=0)
         if focus:
             z = soft_focus(*self.size, any(e["kind"] == "card" for e in active)).copy()
@@ -625,6 +675,12 @@ class Film:
                 brand(z, t, left-1/self.fps+1/60, self.s, kind == "close")
             elif kind == "guest":
                 guest(z, e["name"], t, left, self.s)
+            elif kind == "emphasis":
+                layout = emphasis_layout(e, self.s, self.accents)
+                for cue, (image, x, y) in zip(e["cues"], layout):
+                    if n >= cue:
+                        f = min(ease((n-cue+1)/self.fps/.14), ease(left/.20))
+                        place(z, image, x, y, f)
             elif kind == "chapter":
                 item = intro(e, self.height)
                 j = round(t*60)
@@ -658,6 +714,8 @@ class Film:
         return ranges
 
     def inspect(self):
+        for row in self.decisions:
+            print("Emphasis", row["frame"], row["decision"], row["lines"])
         for e in self.events:
             a, b = e["in"], e["out"]
             self.frame((a+b)//2)
@@ -671,6 +729,8 @@ class Film:
         self.inspect()
         folder = Path(folder)
         folder.mkdir(parents=True, exist_ok=False)
+        if self.decisions:
+            (folder/"emphasis.json").write_text(json.dumps(self.decisions, indent=2), encoding="utf8")
         result = {"fps": self.fps, "frames": self.frames, "overlays": [], "audio": [], "cuts": []}
         for e in self.events:
             if e["kind"] != "chapter":

@@ -4,7 +4,7 @@ Use this kit to carry the channel identity into a fresh edit. Start from the [sp
 
 ## Quick start
 
-Keep [kit.json](kit.json) and its eight files in their relative locations under `General/`. Compare the manifest to the live pinned revision before using a cached copy. Verification checks SHA-256 with LF line endings for scripts and license files. Restore any mismatched file from that same revision. The [chapter renderer](../Chapter-Intros/intros.py) is a sibling dependency.
+Keep [kit.json](kit.json) and its nine files in their relative locations under `General/`. Compare the manifest to the live pinned revision before using a cached copy. Verification checks SHA-256 with LF line endings for scripts and license files. Restore any mismatched file from that same revision. The [chapter renderer](../Chapter-Intros/intros.py) is a sibling dependency.
 
 Use Python 3.10+, Pillow 10+, NumPy and, for movie export, FFmpeg with qtrle. From the directory containing `General`, with your project files in a separate working directory, run the commands below. Use a new output folder each time.
 
@@ -69,6 +69,17 @@ Keep a map of `assets` from unique IDs to original file paths relative to the pl
 ]
 ```
 
+## Automatic emphasis
+
+For new edits supply `speech` in the private plan. The same [local pass](emphasis.py) runs during check, sample and export. It reads no game or format ID. Plans without speech retain their existing events.
+
+- **From the editor.** Set `speech.handoff` to the approved handoff JSON and `speech.transcripts` to a map of narration asset IDs to the corresponding editor speech JSON paths. The pass checks the source hashes, tracks, duration and frame rate, maps word midpoints through retained audio ranges, and protects demonstrations and unmapped tracks. Map only the intended narration. Paths are relative to the graphics plan.
+- **Already aligned.** Alternatively supply `speech.words` as ordered objects with `word`, `start` and `end` in output seconds. Preserve transcript punctuation. Do not pass raw source seconds after cutting. Optional `speech.mic` points to an aligned 16-bit PCM WAV for relative word energy.
+- **Visual evidence.** Pass inspected text or OCR windows as `speech.visible` entries with `in`, `out` (exclusive frames), and `text` or `busy: true`. Existing artwork, protected image-only beats and busy ranges take priority. The pass doesn't inspect pixels or infer paraphrases. Keep presenter and credits clear in the composite.
+- **Appearance.** Use a project-wide `accents` object mapping terms to hex colors when colors encode categories. Unassigned terms are ivory. Colors have no effect on selection. Use `at` on an explicit replacement event if the shot requires a different location.
+
+The detector groups short parallel phrases using punctuation, pauses, framing and recurrence. It checks relative mic level and short complete warnings or exclamations for delivery. These English heuristics are separate from the editorial information score. At 5 points a group can render automatically if it fits and has sufficient reading time. At 3–4 review it. Lower scores, duplicates and conflicts stay out. The check prints decisions. Export adds a private `emphasis.json` with signals and reasons. Inspect the surrounding speech and shot, especially when punctuation is unreliable. To override, supply the preferred event or protect the interval. Explicit events take precedence.
+
 ## Compose the frame
 
 Use a 1280 × 720 design grid. Dimensions scale with the output. Events draw in list order, with higher optional `layer` values on top. Set `dim` to false on a treatment to omit its underlying soft shade. Keep the HUD and existing evidence visible. Review at playback speed. Fit the **real content** of each card, including any line you intend to enlarge.
@@ -82,6 +93,7 @@ Use a 1280 × 720 design grid. Dimensions scale with the output. Events draw in 
 | `hits` on card or board | List of [in,out,left,top,right,bottom] with absolute output frames and uncropped source coordinates. Show a clean hold first. Lift the native card line or sweep full board rows. Give grouped rows the same window. |
 | `spot` | Highlight a live UI state using `box` as [left,top,width,height] in the design grid. |
 | `label`, `note` | Two `lines` for orientation or condition and consequence. Use a smaller gold setup above the ivory takeaway. |
+| `emphasis` | One to three short `lines`, with one absolute frame in `cues` for each spoken onset. Keep the same size, hold after the last word and clear together. |
 | `choice` | Two equally important terms as separate `lines`. Shared fit and simultaneous reveal. Put the smaller connector in `join` (VS by default, OR, AND or +). |
 | `steps` | Two or three short unnumbered actions in order. The renderer adds numbers and matches text size for a recap. Time separate one-line cues to actual demonstrations. |
 | `verdict` | Two `lines` for the deciding condition and the speaker’s recommendation. Reveal separately after the comparison. |
