@@ -72,9 +72,7 @@ Use the [D4](D4/Editing.md) or [PoE2](PoE2/Editing.md) guide for current tooltip
 
 ## Dialogue and pacing
 
-Cut abandoned takes, clear restarts, accidental repeats and long dead air. Preserve natural breaths, conversational pauses, emphasis and humor. Avoid stitching together tiny fragments to remove every filler word. Listen across each cut at normal speed with your eyes off the screen.
-
-If a dialogue cut sounds rushed or clips a syllable, restore the continuous take or move the cut to a natural pause. Replay the full sentence at normal speed without watching the picture. Keep the small stumble if the cleaner wording makes the delivery sound unnatural.
+Cut abandoned takes, clear restarts, accidental repeats and long dead air. Preserve natural breaths, conversational pauses, emphasis and humor. Avoid stitching together tiny fragments to remove every filler word. Listen to the full sentence across each cut at normal speed without watching the picture. If it sounds rushed or clips a syllable, restore the continuous take or move the cut to a natural pause and replay it. Keep a small stumble when the alternative sounds unnatural.
 
 ## Music and sponsors
 
