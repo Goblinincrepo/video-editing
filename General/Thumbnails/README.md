@@ -52,6 +52,7 @@ Fix a local mistake against A. If several details changed, restart from A with a
 Use A for identity, B for pose, and at most one layout reference for placement. A conflicting helmet or weapon in a layout reference has no authority. For a layout-only change, retain the B pixels when possible. Recheck the finished character against A and B. One new layout must never become the source for the next character.
 
 - [Red Poster](Red-Poster.md) uses a huge red result behind the full character. Approved design.
+- [Purple Assault](Purple-Assault.md) uses a close attack and stacked type. Working design.
 
 Keep the exact requested words and number. Use the requested style, with no automatic logo, class icon, frame or yellow stroke. If the user supplies an icon, preserve its actual artwork. Put text on a separate editable layer when exact font, spelling or placement matters.
 
