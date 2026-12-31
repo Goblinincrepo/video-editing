@@ -59,11 +59,12 @@ def chapter(preset, lines, height, hold):
 
 
 def intro(event, height):
-    if event.get("preset") not in ("01", "02", "05"):
-        raise ValueError("Use current preset 01, 02 or 05")
+    preset = event.get("preset", "01")
+    if preset not in ("01", "02", "05"):
+        raise ValueError("Use current preset 01 The Relay for new chapter titles")
     if "hold" in event and type(event["hold"]) != int:
         raise ValueError("Use integer reading frames at 60 fps")
-    return chapter(event["preset"], tuple(event["lines"]), height, event.get("hold"))
+    return chapter(preset, tuple(event["lines"]), height, event.get("hold"))
 
 
 def clamp(t):
@@ -381,7 +382,9 @@ def check_plan(doc):
                 errors.append(f"Use {count} frames for {item.name} at {a}")
             if swap not in doc.get("cuts", []):
                 errors.append(f"Schedule the incoming picture for {item.name} at {swap}")
-            if e["preset"] != "02" and a < .05*fps:
+            if item.id != "01":
+                warnings.append(f"Legacy chapter {item.id} at {a}. Use 01 The Relay for new edits.")
+            if item.id != "02" and a < .05*fps:
                 errors.append("Leave 50 ms for the chapter sound")
         elif kind == "open":
             if a != 0 or b != round(2.5*fps):

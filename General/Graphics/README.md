@@ -70,7 +70,7 @@ Use a 1280 × 720 design grid. Dimensions scale with the output. Events draw in 
 | Event kind | Controls |
 | --- | --- |
 | `open`, `close` | Use one 2.5 s reveal starting at zero. Finish on a clean tail with about 2.25 s for the resolve, minimum 1.5 s. For a different approved opening, ending or a partial edit, record the specific reason under `exceptions.open` or `exceptions.close`. |
-| `chapter` | Supply `preset` as a string and `lines` per [current chapter intros](../Chapter-Intros/README.md). Opening, closing and chapter graphics need exclusive space. Optional `hold` is the total reading hold in 60 fps frames. At 30 fps round total length up and incoming offsets to nearest, halves up. Check reports the required duration and incoming frame. |
+| `chapter` | Use [01 The Relay](../Chapter-Intros/README.md) with two `lines`. Omit `preset` or specify `"01"`. Explicit legacy IDs remain available for existing timelines. Opening, closing and chapter graphics need exclusive space. Optional `hold` is the total reading hold in 60 fps frames. At 30 fps round total length up and incoming offsets to nearest, halves up. Check reports the required duration and incoming frame. |
 | `card` | `asset` ID and center `at`. For explanation pairs try [254,396] and [1026,396]. Default max `fit` is [375,530]. Optional `crop` is [left,top,right,bottom] in original image pixels. Preserve aspect ratio. Leave room for entry and about 20 px of vertical travel at 720p. Motion scales with output and settles for `hits`. |
 | `board` | Fit the entire `asset` with context intact. Verify the panel itself was captured in full. |
 | `hits` on card or board | List of [in,out,left,top,right,bottom] with absolute output frames and uncropped source coordinates. Show a clean hold first. Lift the native card line or sweep full board rows. Give grouped rows the same window. |
@@ -83,7 +83,7 @@ Choose placement for each shot. Repeated implicit label, note or comparison posi
 
 ## Use the render
 
-Read `placement.json`. Composite each MOV over the original shot for its stated range with straight alpha. End the overlay at its out frame, with no repeated last frame. Cut the underlying picture at each listed `cuts` frame. Place each stereo WAV at `start_sample` in the 48 kHz timeline. This already includes the 50 ms lead for 01 and 05. Preset 02 is silent. Keep voice continuous. The renderer produces overlays and cues only. Build and verify chapters in the actual master.
+Read `placement.json`. Composite each MOV over the original shot for its stated range with straight alpha. End the overlay at its out frame, with no repeated last frame. Cut the underlying picture at each listed `cuts` frame. Place each stereo WAV at `start_sample` in the 48 kHz timeline. This includes the 50 ms lead for The Relay. Keep voice continuous. The renderer produces overlays and cues only. Build and verify chapters in the actual master.
 
 Run the [editorial checks](../Editorial-QC.md) even on a clean plan. The tests in [test_channel.py](test_channel.py) use synthetic local data. Run `python -B General/Graphics/test_channel.py` after component changes. Update the manifest when changing a kit file.
 

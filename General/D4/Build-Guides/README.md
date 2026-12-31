@@ -34,7 +34,7 @@ Read [narration](../../Narration.md), [general editing](../../Editing.md), [D4 e
 
 - Give viewers one focal point. Use the [channel typography, motion and emphasis](../../Editing.md#goblin-inc-guide-style). Keep a quiet moving edge or reflection on a floating card. Let the card settle before highlighting. Enlarge just the native line by about 20% when needed, leaving the context readable. Avoid stacking emphasis, a title and a new item on the same beat.
 - In a single-build guide, a brief label helps viewers orient after a change. Hold for one comfortable read, usually about 4–6 seconds, then fade. Clear it sooner if it competes with the next comparison and reintroduce it only when orientation changes. Keep genuine multi-build rankings distinct.
-- Use a [standard chapter intro](../../Chapter-Intros/README.md) only for a substantial change of topic. Use the preset's type, motion, sound and incoming cut. Choose by composition. The Relay suits a major question, Cold Cut suits a quick change during continuous speech, and Split Screen suits strong action on the right. Keep the channel opening separate. Use simple cuts within a topic.
+- Use [01 The Relay](../../Chapter-Intros/README.md) for every substantial change of topic. Preserve its typography, motion, sound and incoming cut. Keep the channel opening separate. Use simple cuts within a topic.
 - Let a slow-to-medium reader finish every graphic. Count only settled frames toward the [reading hold](../../Editing.md#transitions). Allow extra time for unfamiliar terms and comparing two values. If speech moves on, simplify or omit copy before adding more animation. Leave clean stretches of gameplay.
 
 ## Check the edit

@@ -68,7 +68,7 @@ Use the relevant format override first, including the [Diablo 4 tier-list openin
 
 Use short, understated fades between builds. Let the central credit fade out before the smaller credit appears. Keep the facecam, titles and tooltips steady when a recording is split into multiple files. Skip elaborate wipes, zooms and flashes.
 
-Cut on minor changes of thought or dip briefly toward black. For a major topic change, use one of the three [standard Goblin Inc chapter intros](Chapter-Intros/README.md) — **01 The Relay**, **02 Cold Cut** or **05 Split Screen**. Preserve the preset’s type, motion and sound cues. Cut to fresh, full-frame action under the reveal. Clear the title completely on exit. Save numbering for an actual ranking or ordered sequence. Keep the channel opening separate and follow any explicit format override.
+Cut on minor changes of thought or dip briefly toward black. For a major topic change, use [01 The Relay](Chapter-Intros/README.md) every time. The gold goblin moves left beside a vertical gold rule, with an ivory line above a gold line. Preserve the preset’s type, motion and sound cues. Cut to fresh, full-frame action under the reveal. Clear the title completely on exit. Save numbering for an actual ranking or ordered sequence. Keep the channel opening separate and follow any explicit format override.
 
 Time the **fully readable hold** in seconds as `max(1.5, 0.5 + 0.46 × word count)`. Exclude entrance and exit. Add 0.3–0.5 seconds for unfamiliar technical terms. Shorten long titles first. “WHICH SETUP / FITS YOUR GEAR?” gets 2.8 seconds steady, about 3.6 seconds including motion.
 

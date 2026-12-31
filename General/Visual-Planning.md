@@ -41,6 +41,6 @@ Check the start, middle and end of each hold. Place the takeaway beside one tool
 | Viewer chapter | Would someone come back to find this explanation? | Add a precise, named jump point at the start of that thought. Split long walkthroughs at meaningful subtopics even within a file. Merge tiny fragments. |
 | Visual change | Does the viewer need to reset attention? | Major new question or subject → current preset. New alternative or short subtopic → brief label or clean cut. Continuing demonstration → preserve the shot. |
 
-Choose **01 The Relay** for a central question with space beside the mark, **02 Cold Cut** for a quick subject change under continuous speech, or **05 Split Screen** when the right half has action worth preserving. Use the preset’s own fonts, cue audio and incoming cut. The old vertical logo strip is retired. Avoid a default applied to every chapter or a rotation for its own sake.
+Use **01 The Relay** for every chapter graphic. Choose a fresh shot with room for the gold goblin, vertical rule and two-line title. Keep the preset’s fonts, brush and tap, and incoming cut. Change the wording and footage with the topic. Leave navigation-only markers free of graphics.
 
 Name markers after the content someone will seek. Review the full chapter list against the final voice independently of the recording list. A long gear tour might have several navigation points and only one full transition. Preserve the whole demonstrated action even if its chapter begins mid-shot. See the [edit sheet](Edit-Sheet.md) and [preflight](Editorial-QC.md).
