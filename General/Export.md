@@ -2,6 +2,11 @@
 
 Use the approved delivery settings for this video. If the brief leaves settings open, use the defaults below for mixed-rate gameplay edits.
 
+## Review and final resolution
+
+- **Review copies (720p)** — Render every video shown for feedback at **1280 × 720**, including short tests, chapter previews, revisions and full rough cuts. Set the review export size directly and keep the timeline frame rate and timing intact.
+- **Final version only (1080p)** — Keep the original media and full-resolution timeline. Once the edit is approved, render the final MP4 at **1920 × 1080** from the originals. Never upscale a review copy.
+
 ## 1. Prepare footage
 
 - Follow the [downloader setup](../Tools/Downloader/README.md). In Get_Gameplay_HQ.bat, check for “1920x1080 only”. Select 1 for main clips, 2 for extra demonstrations or 3 for a single source. Check failed_HQ.txt for missing clips.
@@ -12,7 +17,7 @@ Use the approved delivery settings for this video. If the brief leaves settings 
 
 | Setting | Channel default |
 | --- | --- |
-| Frame size and rate | 1920 × 1080, progressive, constant 60 fps |
+| Timeline and final export | 1920 × 1080, progressive, constant 60 fps |
 | Motion | Preserve 60 fps gameplay. Repeat frames for 24/30 fps sources. Disable optical flow and frame blending. |
 | Output | MP4 with H.264 video |
 | Gameplay target | 17 Mbps |
@@ -28,7 +33,7 @@ For SDR use BT.709, progressive H.264 High Profile, 4:2:0 and variable bitrate. 
 
 ## 3. Review a short test
 
-Render a busy fight with facecam, credits and grouped tooltips. Watch at normal speed and inspect fine text at 100% size. Check for blocky effects, stutter, clipped labels and obstructed combat. Listen across a dialogue cut and both edges of the sponsor insert.
+Render a [720p review clip](#review-and-final-resolution) of a busy fight with facecam, credits and grouped tooltips. Watch at normal speed and inspect fine text at 100% size. Check for blocky effects, stutter, clipped labels and obstructed combat. Listen across a dialogue cut and both edges of the sponsor insert.
 
 ### Rendering and reviews
 
@@ -56,7 +61,7 @@ For [manual YouTube chapters](https://support.google.com/youtube/answer/9884579?
 
 ## 5. Deliver
 
-Deliver one playable MP4 per requested version. No multipart downloads or join scripts. If transfer limits block a review, use a compact single review MP4. Keep master quality unchanged. Store assets and exports privately in the agreed cloud folders and use Frame.io for timestamped review when supported. Keep earlier approvals intact and media outside Git.
+Deliver one playable MP4 per requested version. No multipart downloads or join scripts. If transfer limits block a review, reduce the review bitrate while keeping 720p and check text readability. Keep master quality unchanged. Store assets and exports privately in the agreed cloud folders and use Frame.io for timestamped review when supported. Keep earlier approvals intact and media outside Git.
 
 Verify the remote folder, link, size and checksum when available. Report what actually rendered, transferred and passed checks. Distinguish local completion from upload and state any blocker.
 
