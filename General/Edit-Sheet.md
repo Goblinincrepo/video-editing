@@ -31,7 +31,7 @@ Build the [expectations](Visual-Planning.md) from speech and originals before sc
 | --- | --- | --- | --- | --- | --- |
 | | | | | | |
 
-Reconcile the viewer chapter list with actual subjects inside long files. Keep the source file index separate. Mark unused or unverified evidence with a reason. Retain the kit revision, selected presets and technical or editorial exceptions.
+Reconcile the viewer chapter list with actual subjects inside long files. Keep the source file index separate. Mark unused or unverified evidence with a reason. Record the kit revision, one chapter preset for the video, the change that triggers it and one example that stays a simple cut. Carry these choices across sections and revisions. Record technical or editorial exceptions.
 
 ## Assembly
 

@@ -7,6 +7,7 @@ import hashlib
 import importlib.util
 import json
 import math
+import re
 import subprocess
 import wave
 from functools import lru_cache
@@ -61,7 +62,7 @@ def chapter(preset, lines, height, hold):
 def intro(event, height):
     preset = event.get("preset", "01")
     if preset not in ("01", "02", "05"):
-        raise ValueError("Use current preset 01 The Relay for new chapter titles")
+        raise ValueError("Use current preset 01, 02 or 05")
     if "hold" in event and type(event["hold"]) != int:
         raise ValueError("Use integer reading frames at 60 fps")
     return chapter(preset, tuple(event["lines"]), height, event.get("hold"))
@@ -224,7 +225,7 @@ def card_offset(e, dt, fps, room_x, room_y):
         drift = min(drift, ease(max(start-dt, dt-end)/.70))
         entry *= ease((start-dt)/.25)
     dx = math.copysign(22, e["at"][0]-640)*entry
-    dy = 20*entry - 10*drift*math.sin(math.pi*dt/2)
+    dy = 20*entry - 7*drift*math.sin(math.pi*dt/2)
     # Scale the travel near a boundary instead of clipping or flattening peaks.
     return dx*clamp(room_x/22), dy*clamp(room_y/20)
 
@@ -313,20 +314,72 @@ def guest(z, name, t, left, s):
 TYPE = {"label": (36, 41, 37, 40, 53, 510),
         "note": (48, 159, 29, 39, 56, 510),
         "compare": (640, 323, 36, 54, 73, 414),
+        "choice": (640, 256, 35, 35, 56, 414),
+        "steps": (640, 267, 35, 35, 64, 540),
+        "verdict": (640, 312, 32, 48, 68, 540),
         "metric": (640, 239, 36, 120, 121, 535),
         "credit": (36, 49, 31, 31, 42, 425),
         "single": (640, 360, 44, 44, 52, 770)}
 
 
+CONNECTOR = re.compile(r"\b(?:VS\.?|VERSUS|OR)\s", re.I)
+
+
+def check_text(e):
+    kind, lines = e["kind"], e["lines"]
+    count = len(lines)
+    allowed = ((2, 3) if kind == "steps" else (1,) if kind in ("single", "credit")
+               else (3,) if kind == "metric" else (2,))
+    if count not in allowed or not all(isinstance(t, str) and t.strip() for t in lines):
+        raise ValueError(f"Check {kind} line count and copy")
+    if kind == "choice":
+        if e.get("join", "VS") not in ("VS", "OR", "AND", "+"):
+            raise ValueError("Use VS, OR, AND or + between equal terms")
+        if any(CONNECTOR.match(t.strip()) for t in lines):
+            raise ValueError("Put the connector in join, separate from both choices")
+    elif "join" in e:
+        raise ValueError("Use choice for a separate connector")
+
+
+@lru_cache(64)
+def matched_lines(lines, height, width, s):
+    """Use the same ink height for every peer, even when only one line hits the width limit."""
+    art = [letters(t.upper(), height, IVORY, width, s) for t in lines]
+    if len({im.height for im in art}) == 1:
+        return tuple(art)
+    target = min(im.height for im in art) - 2*round(25*s)
+    return tuple(letters(t.upper(), target/s-4, IVORY, width, s) for t in lines)
+
+
+def peer_caption(z, e, dt, left, s):
+    kind = e["kind"]
+    x, y, size, _, step, width = TYPE[kind]
+    x, y = e.get("at", (x, y))
+    width = e.get("width", width)
+    choice = kind == "choice"
+    lines = tuple(e["lines"]) if choice else tuple(f"{i}. {t}" for i, t in enumerate(e["lines"], 1))
+    items = list(matched_lines(lines, size, width, s))
+    if choice:
+        items.insert(1, letters(e.get("join", "VS"), 22, GOLD, width, s))
+    strength = min(ease(dt/.22), ease(left/.22))
+    for i, image in enumerate(items):
+        cy = y+step*i
+        if (image.width/2-round(25*s) > min(x, 1280-x)*s or
+                not 24 <= cy <= 688):
+            raise ValueError(f"Move {kind} inside the frame")
+        place(z, image, x*s, (cy+8*(1-ease(dt/.24)))*s, strength)
+
+
 def caption(z, e, dt, left, s):
     kind = e["kind"]
+    check_text(e)
+    if kind in ("choice", "steps"):
+        return peer_caption(z, e, dt, left, s)
     x, y, h1, h2, step, width = TYPE[kind]
     x, y = e.get("at", (x, y))
     align_left = kind in ("label", "note", "credit")
     width = e.get("width", width)
     lines = e["lines"]
-    if len(lines) != (1 if kind in ("single", "credit") else 3 if kind == "metric" else 2):
-        raise ValueError(f"Check {kind} line count")
     for i, line in enumerate(lines):
         t = dt-i*(.05 if kind == "label" else .12)
         f = min(ease(t/.22), ease(left/.22))
@@ -345,12 +398,38 @@ def caption(z, e, dt, left, s):
 
 
 
+def video_events(doc):
+    """Resolve one chapter style per video without modifying the supplied edit plan."""
+    rule = doc.get("transition")
+    if rule is not None:
+        if not isinstance(rule, dict) or rule.get("preset") not in ("01", "02", "05"):
+            raise ValueError("Use current preset 01, 02 or 05 for the video")
+        if not isinstance(rule.get("trigger"), str) or not rule["trigger"].strip():
+            raise ValueError("Name the change that triggers a chapter transition")
+        preset = rule["preset"]
+    else:
+        # Older plans specify a preset on each chapter, with 01 as the historical default.
+        preset = None
+    events = []
+    for event in doc["events"]:
+        if event["kind"] == "chapter":
+            selected = event.get("preset", rule["preset"] if rule else "01")
+            if preset is not None and selected != preset:
+                raise ValueError(f"Mixed chapter styles at {event['in']}. Keep preset {preset}.")
+            preset = selected
+            event = dict(event, preset=selected)
+        events.append(event)
+    return events
+
+
 def check_plan(doc):
     """Compare independent expectations with the scheduled events. No editorial inference."""
     fps, total = doc["fps"], doc["frames"]
     if type(fps) != int or fps not in (30, 60) or type(total) != int or total <= 0:
         raise ValueError("Use 30 or 60 fps and a positive frame count")
-    events = doc["events"]
+    events = video_events(doc)
+    rule = doc.get("transition")
+    matched = set()
     warnings, errors = [], []
     assets = set(doc.get("assets", {}))
     used = set()
@@ -382,8 +461,6 @@ def check_plan(doc):
                 errors.append(f"Use {count} frames for {item.name} at {a}")
             if swap not in doc.get("cuts", []):
                 errors.append(f"Schedule the incoming picture for {item.name} at {swap}")
-            if item.id != "01":
-                warnings.append(f"Legacy chapter {item.id} at {a}. Use 01 The Relay for new edits.")
             if item.id != "02" and a < .05*fps:
                 errors.append("Leave 50 ms for the chapter sound")
         elif kind == "open":
@@ -406,7 +483,15 @@ def check_plan(doc):
             if not e.get("name", "").strip():
                 errors.append(f"Missing guest name at {a}")
         elif kind in TYPE:
-            if kind in ("label", "note", "compare") and "at" not in e:
+            check_text(e)
+            if kind in ("label", "note", "compare", "verdict") and any(
+                    CONNECTOR.search(t.strip()) for t in e["lines"]):
+                warnings.append(f"Possible equal choices at {a}. Use choice for alternatives. "
+                                "Reserve unequal emphasis for a spoken conclusion.")
+            elif kind == "compare":
+                warnings.append(f"Classify comparison at {a}. Use choice for peers, note for "
+                                "a consequence or verdict for an explicit recommendation.")
+            if kind in ("label", "note", "compare", "choice", "steps", "verdict") and "at" not in e:
                 if kind in unplaced:
                     warnings.append(f"Repeated default {kind} at {a}. Choose 'at' for this shot "
                                     "after checking the subject, cursor and HUD through the hold.")
@@ -444,6 +529,28 @@ def check_plan(doc):
         if beat.get("exception", "").strip():
             warnings.append(f"{cue} — {beat['exception']}")
             continue
+        major = beat.get("major")
+        if rule and ("change" in beat or major is True):
+            change = beat.get("change")
+            if not isinstance(change, str) or not change.strip():
+                errors.append(f"Classify the change for {cue}")
+                continue
+            expected = change == rule["trigger"]
+            if major is not None and major != expected:
+                errors.append(f"Conflicting transition rule for {cue}")
+            major = expected
+        if major is False or beat.get("image_only"):
+            until = beat.get("until", n+1)
+            if type(until) != int or not n < until <= total:
+                errors.append(f"Check end of cue {cue} at {anchor}")
+                continue
+            for e in events:
+                if e["in"] >= until or e["out"] <= anchor:
+                    continue
+                if e["kind"] == "chapter":
+                    errors.append(f"Unexpected chapter transition during {cue} at {anchor}")
+                if beat.get("image_only") and e["kind"] in TYPE and e["kind"] != "credit":
+                    errors.append(f"Remove redundant {e['kind']} during {cue} at {anchor}")
         visible = [e for e in on if e["kind"] in ("card", "board")
                    and min(n-e["in"],e["out"]-n) >= .12*fps]
         for name in beat.get("show", []):
@@ -460,10 +567,22 @@ def check_plan(doc):
             if not want or not any(e["kind"] == "label" and want == e["lines"][0].casefold().strip()
                                    and min(n-e["in"],e["out"]-n) >= .18*fps for e in on):
                 errors.append(f"Missing version label for {cue}")
-        if beat.get("major") and not any(e["kind"] == "chapter" and
-                                         intro(e, 720).enter <= (n-e["in"])*60/fps
-                                         < intro(e, 720).length-intro(e, 720).exit for e in on):
-            errors.append(f"Missing visual transition for {cue}")
+        if major:
+            for e in on:
+                if e["kind"] != "chapter":
+                    continue
+                item = intro(e, 720)
+                if item.enter <= (n-e["in"])*60/fps < item.length-item.exit:
+                    if rule and e["in"] in matched:
+                        errors.append(f"Repeated transition cue for the same title at {e['in']}")
+                    matched.add(e["in"])
+                    break
+            else:
+                errors.append(f"Missing visual transition for {cue}")
+    if rule:
+        for e in events:
+            if e["kind"] == "chapter" and e["in"] not in matched:
+                errors.append(f"Chapter at {e['in']} has no matching {rule['trigger']} cue")
     if errors:
         raise ValueError("\n".join(errors))
     return warnings
@@ -483,7 +602,7 @@ class Film:
         self.height = height
         self.size = (height*16//9, height)
         self.s = height/720
-        self.events = sorted(self.doc["events"], key=lambda e: e.get("layer", 0))
+        self.events = sorted(video_events(self.doc), key=lambda e: e.get("layer", 0))
         self.cache = {}
 
     def frame(self, n):
@@ -493,7 +612,8 @@ class Film:
         z = Image.new("RGBA", self.size)
         active = [e for e in self.events if e["in"] <= n < e["out"]]
         focus = max((min(ease((n-e["in"])/self.fps/.18), ease((e["out"]-n)/self.fps/.18))
-                     * {"card": .25, "compare": .36, "metric": .52}.get(e["kind"], 0)
+                     * {"card": .25, "compare": .36, "choice": .36, "steps": .36,
+                        "verdict": .36, "metric": .52}.get(e["kind"], 0)
                      for e in active if e.get("dim", True)), default=0)
         if focus:
             z = soft_focus(*self.size, any(e["kind"] == "card" for e in active)).copy()

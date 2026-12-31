@@ -65,8 +65,8 @@ class EditorialChecks(unittest.TestCase):
             def offset(n, available=50):
                 return channel.card_offset(event, n/fps, fps, available, available)
             ys = [offset(n)[1] for n in range(fps, 5*fps)]
-            self.assertAlmostEqual(max(ys)-min(ys), 20)
-            self.assertLess(max(abs(b-a) for a, b in zip(ys, ys[1:])), 16/fps)
+            self.assertAlmostEqual(max(ys)-min(ys), 14)
+            self.assertLess(max(abs(b-a) for a, b in zip(ys, ys[1:])), 11.1/fps)
             for n in range(6*fps, 8*fps):
                 self.assertEqual(offset(n), (0, 0))
             self.assertLessEqual(max(max(map(abs, offset(n, 3))) for n in range(10*fps)), 3+1e-9)
@@ -109,7 +109,74 @@ class EditorialChecks(unittest.TestCase):
         self.events.pop(3)
         self.fails("Missing visual transition")
 
-    def test_relay_default(self):
+    def test_alternative_stays_inside_current_topic(self):
+        self.p["beats"][1].update(major=False)
+        self.fails("Unexpected chapter transition")
+        self.events.pop(3)
+        self.assertEqual(channel.check_plan(self.p), [])
+
+    def test_readable_panel_needs_no_duplicate_caption(self):
+        beat = self.p["beats"][0]
+        beat.update(image_only=True, until=340)
+        self.events.append({"kind":"note", "lines":["Rare", "Amulet"], "in":280, "out":340})
+        self.fails("Remove redundant note")
+        self.events[-1].update(kind="credit", lines=["Guest"])
+        self.assertEqual(channel.check_plan(self.p), [])
+        beat.update(until=200)
+        self.fails("Check end of cue")
+
+    def test_legacy_comparison_warns(self):
+        self.events.append({"kind":"compare", "in":1300, "out":1600,
+                            "lines":["Extra charges", "VS. Cooldown on hit"]})
+        self.assertTrue(any("equal choices" in m for m in channel.check_plan(self.p)))
+        self.events[-1].update(kind="choice", lines=["Extra charges", "Cooldown on hit"])
+        self.assertEqual(channel.check_plan(self.p), [])
+
+    def test_peers_fit_as_one_group(self):
+        for s in (1, 1.5):
+            for lines in (("Ice", "Lightning Bolt"), ("Lightning Bolt", "Ice")):
+                full = channel.letters("LIGHTNING BOLT", 35, channel.IVORY, 600, s)
+                width = int((full.width-2*round(25*s))*.82/s)
+                a, b = channel.matched_lines(lines, 35, width, s)
+                self.assertEqual(a.height, b.height)
+                self.assertLess(a.height, full.height)
+                self.assertLessEqual(max(a.width,b.width), round(width*s)+2*round(25*s))
+
+    def test_choice_is_symmetric(self):
+        for s in (1, 1.5):
+            e = {"kind":"choice", "lines":["First", "Second"], "join":"OR"}
+            with patch.object(channel, "place") as place:
+                channel.caption(Image.new("RGBA", (round(1280*s), round(720*s))), e, .1, 1, s)
+            a, join, b = [call.args for call in place.call_args_list]
+            self.assertEqual(a[1].height, b[1].height)
+            self.assertLess(join[1].height, a[1].height)
+            self.assertEqual(a[4], b[4])
+            self.assertAlmostEqual(join[3]-a[3], b[3]-join[3])
+            self.assertEqual(a[1].tobytes(), channel.letters("FIRST",35,channel.IVORY,414,s).tobytes())
+            self.assertEqual(b[1].tobytes(), channel.letters("SECOND",35,channel.IVORY,414,s).tobytes())
+
+    def test_caption_roles(self):
+        z = Image.new("RGBA", (1280,720))
+        for kind, lines in [("steps", ["Open", "Select", "Craft"]),
+                            ("verdict", ["For speed", "Use a dash"]),
+                            ("metric", ["Target", "50%", "Cooldown"]),
+                            ("note", ["When empty", "Reset"])]:
+            with patch.object(channel, "place") as place:
+                channel.caption(z, {"kind":kind, "lines":lines}, 1, 1, 1)
+            heights = [call.args[1].height for call in place.call_args_list]
+            if kind == "steps":
+                self.assertEqual(len(set(heights)), 1)
+            else:
+                self.assertGreater(heights[1], heights[0])
+
+    def test_bad_choice_copy_and_placement(self):
+        with self.assertRaisesRegex(ValueError, "connector"):
+            channel.check_text({"kind":"choice", "lines":["A", "VS. B"]})
+        with self.assertRaisesRegex(ValueError, "inside the frame"):
+            channel.caption(Image.new("RGBA",(1280,720)),
+                            {"kind":"choice","at":[10,650],"lines":["First","Second"]},1,1,1)
+
+    def test_legacy_relay_default(self):
         event = self.events[3]
         event.pop("preset")
         self.assertEqual(channel.check_plan(self.p), [])
@@ -149,10 +216,75 @@ class EditorialChecks(unittest.TestCase):
             self.events[3].update(preset=key, out=360+length, lines=lines)
             self.p["beats"][1]["read"] = 380
             self.events[4]["out"] = 980
-            warnings = channel.check_plan(self.p)
-            legacy = [w for w in warnings if w.startswith("Legacy chapter")]
-            self.assertEqual(len(legacy), int(key != "01"))
-            self.assertEqual(warnings, legacy)
+            self.assertEqual(channel.check_plan(self.p), [])
+
+    def two_topics(self):
+        self.p["transition"] = {"preset": "02", "trigger": "new question"}
+        self.p["beats"][1].update(change="new question")
+        self.p["beats"][2].update(change="another option")
+        self.p["beats"][3].update(change="new question", read=1840)
+        self.events[3].pop("preset")
+        self.events[3]["out"] = 555
+        self.events.append({"kind": "chapter", "in": 1800, "out": 1995,
+                            "lines": ["HOW TO", "PLAY"]})
+        self.p["cuts"] = [367, 1807]
+
+    def test_video_style_applies_to_render_and_export(self):
+        self.two_topics()
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp)
+            plan = path/"plan.json"
+            plan.write_text(json.dumps(self.p), encoding="utf8")
+            film = channel.Film(plan, 720)
+            self.assertEqual(film.warnings, [])
+            self.assertNotIn("preset", self.events[3])
+            for n in (400, 1840):
+                self.assertIsNotNone(film.frame(n).getbbox())
+            with patch.object(film, "inspect"), patch.object(film, "spans", return_value=[]):
+                film.export(path/"out")
+            result = json.loads((path/"out/placement.json").read_text())
+            self.assertEqual(result["cuts"], [367, 1807])
+            self.assertEqual(result["audio"], [])
+
+    def test_cannot_switch_style(self):
+        self.two_topics()
+        self.events[-1]["preset"] = "01"
+        self.fails("Mixed chapter styles")
+
+    def test_mixed_event_presets_without_video_rule(self):
+        self.events.append({"kind": "chapter", "in":1800, "out":1995,
+                            "preset":"02", "lines":["HOW TO","PLAY"]})
+        self.fails("Mixed chapter styles")
+
+    def test_same_trigger_requires_same_treatment(self):
+        self.two_topics()
+        self.events.pop()
+        self.fails("Missing visual transition")
+
+    def test_unrelated_change_does_not_earn_a_title(self):
+        self.two_topics()
+        self.p["beats"][3]["change"] = "another option"
+        self.fails("Unexpected chapter transition")
+
+    def test_no_unmapped_title(self):
+        self.two_topics()
+        del self.p["beats"][3]["change"]
+        self.fails("no matching new question cue")
+
+    def test_no_conflicting_classifications(self):
+        self.two_topics()
+        self.p["beats"][1]["major"] = False
+        self.fails("Conflicting transition rule")
+
+    def test_style_and_trigger_are_independent(self):
+        self.two_topics()
+        self.p["transition"] = {"preset":"05", "trigger":"new build"}
+        for index in (1, 3):
+            self.p["beats"][index]["change"] = "new build"
+        for event in (self.events[3], self.events[-1]):
+            event.update(lines=["YOUR","NEXT","BUILD"], out=event["in"]+217)
+        self.p["cuts"] = [374, 1814]
+        self.assertEqual(channel.check_plan(self.p), [])
 
 
 if __name__ == "__main__":
