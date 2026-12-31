@@ -57,6 +57,42 @@ class EditorialChecks(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Wrong channel artwork"):
                 channel.verify()
 
+    def test_card_travel_and_reading_hold(self):
+        for fps in (30, 60):
+            start = 7*fps
+            event = dict(self.events[1], **{"in": start, "hits": [
+                [start+6*fps, start+8*fps, 0, 30, 80, 60]]})
+            def offset(n, available=50):
+                return channel.card_offset(event, n/fps, fps, available, available)
+            ys = [offset(n)[1] for n in range(fps, 5*fps)]
+            self.assertAlmostEqual(max(ys)-min(ys), 20)
+            self.assertLess(max(abs(b-a) for a, b in zip(ys, ys[1:])), 16/fps)
+            for n in range(6*fps, 8*fps):
+                self.assertEqual(offset(n), (0, 0))
+            self.assertLessEqual(max(max(map(abs, offset(n, 3))) for n in range(10*fps)), 3+1e-9)
+
+    def test_card_pixels_move_between_integer_positions(self):
+        for scale in (1, 1.5):
+            for fps in (30, 60):
+                positions = []
+                for i in range(6):
+                    t = 2+i/fps
+                    z = Image.new("RGBA", (180, 180))
+                    art = Image.new("RGBA", (100, 100))
+                    art.paste("white", (30, 30, 70, 70))
+                    dx, dy = channel.card_offset(self.events[1], t, fps, 50, 50)
+                    channel.moving_panel(z, art, 40, 40, 90, 90, dx*scale, dy*scale, t, scale, 1)
+                    positions.append(z.crop((88, 60, 92, 80)).tobytes())
+                self.assertEqual(len(set(positions)), 6)
+
+    def test_placement_depends_on_the_shot(self):
+        self.events.append(dict(self.events[4], **{"in": 1300, "out": 1540}))
+        self.assertTrue(any("default label" in w for w in channel.check_plan(self.p)))
+        self.events[-1]["at"] = [700, 240]
+        self.assertEqual(channel.check_plan(self.p), [])
+        self.events[4]["at"] = [700, 240]
+        self.assertEqual(channel.check_plan(self.p), [])
+
     def test_later_use_does_not_count(self):
         self.events.pop(1)
         self.fails("left and right comparison")

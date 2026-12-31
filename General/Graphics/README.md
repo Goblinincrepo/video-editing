@@ -71,15 +71,15 @@ Use a 1280 × 720 design grid. Dimensions scale with the output. Events draw in 
 | --- | --- |
 | `open`, `close` | Use one 2.5 s reveal starting at zero. Finish on a clean tail with about 2.25 s for the resolve, minimum 1.5 s. For a different approved opening, ending or a partial edit, record the specific reason under `exceptions.open` or `exceptions.close`. |
 | `chapter` | Supply `preset` as a string and `lines` per [current chapter intros](../Chapter-Intros/README.md). Opening, closing and chapter graphics need exclusive space. Optional `hold` is the total reading hold in 60 fps frames. At 30 fps round total length up and incoming offsets to nearest, halves up. Check reports the required duration and incoming frame. |
-| `card` | `asset` ID and center `at`. For explanation pairs try [254,396] and [1026,396]. Default max `fit` is [375,530]. Optional `crop` is [left,top,right,bottom] in original image pixels. Preserve aspect ratio. |
+| `card` | `asset` ID and center `at`. For explanation pairs try [254,396] and [1026,396]. Default max `fit` is [375,530]. Optional `crop` is [left,top,right,bottom] in original image pixels. Preserve aspect ratio. Leave room for entry and about 20 px of vertical travel at 720p. Motion scales with output and settles for `hits`. |
 | `board` | Fit the entire `asset` with context intact. Verify the panel itself was captured in full. |
 | `hits` on card or board | List of [in,out,left,top,right,bottom] with absolute output frames and uncropped source coordinates. Show a clean hold first. Lift the native card line or sweep full board rows. Give grouped rows the same window. |
 | `spot` | Highlight a live UI state using `box` as [left,top,width,height] in the design grid. |
-| `label`, `note`, `compare` | Two `lines`, gold setup then ivory answer. Respectively upper left, open side and center gap. Fit once the panel sizes are known. |
+| `label`, `note`, `compare` | Two `lines`, gold setup then ivory answer. Place near the subject, on the open side or in a comparison gap as the shot allows. Fit once the panel sizes are known. |
 | `metric`, `single` | Three lines for condition, number and units or consequence. One line for a short standalone statement. |
 | `guest`, `credit` | Use `name` for the central introduction, then a one-entry `lines` array for the persistent credit. Retain exact spelling. Move the credit below any continuing header. |
 
-Text events accept optional `width` and `at` for the first line’s vertical center. Use the left edge for label, note and credit, horizontal center otherwise. Shorten overlong copy. Where a format requires custom elements, preserve its explicit rules and test against the kit.
+Choose placement for each shot. Repeated implicit label, note or comparison positions trigger a review warning. Set `at` explicitly when the same space still works. Text events accept optional `width` and `at` for the first line’s vertical center. Use the left edge for label, note and credit, horizontal center otherwise. Shorten overlong copy. Where a format requires custom elements, preserve its explicit rules and test against the kit.
 
 ## Use the render
 

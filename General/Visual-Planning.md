@@ -29,13 +29,17 @@ A quick opening preview is for recognizing alternatives. Frame both names and th
 - The pivot from listing options to the question the video will answer usually warrants a [current intro](Chapter-Intros/README.md). Cue it on the spoken promise, over fresh action. A card may precede the next navigation point. Keep the next item and its label clear until the title exits.
 - At each first explanation, identify that version by name. A short label belongs beside its first evidence, even if it was previewed earlier. Save detailed advice for the relevant explanation. For a single setup, use one brief identification and get out of the way.
 
+## Place the words in the shot
+
+Check the start, middle and end of each hold. Place the takeaway beside one tooltip, in the gap between two, or across an empty part of the scene when the spoken point is the focus. Follow the viewer’s eye from the relevant action to the text. If the cursor or next panel crosses that space, change the layout or shorten the copy. Carry the arrangement through a continuing comparison. Recompose for new material.
+
 ## Make three independent decisions
 
 | Decision | Test | Result |
 | --- | --- | --- |
 | Recording boundary | Did the recorder start another file? | Relink and check continuity. No automatic cut, title or marker. |
 | Viewer chapter | Would someone come back to find this explanation? | Add a precise, named jump point at the start of that thought. Split long walkthroughs at meaningful subtopics even within a file. Merge tiny fragments. |
-| Visual change | Does the viewer need to reset attention? | Major new question or subject → current preset. New alternative or short subtopic → corner label or clean cut. Continuing demonstration → preserve the shot. |
+| Visual change | Does the viewer need to reset attention? | Major new question or subject → current preset. New alternative or short subtopic → brief label or clean cut. Continuing demonstration → preserve the shot. |
 
 Choose **01 The Relay** for a central question with space beside the mark, **02 Cold Cut** for a quick subject change under continuous speech, or **05 Split Screen** when the right half has action worth preserving. Use the preset’s own fonts, cue audio and incoming cut. The old vertical logo strip is retired. Avoid a default applied to every chapter or a rotation for its own sake.
 
