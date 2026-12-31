@@ -11,6 +11,14 @@ Apply these defaults to Goblin Inc videos. Use build labels, facecam, tooltips a
 3. Show the actual item, skill or passive as the presenter explains it. Give viewers enough time to read and compare related effects.
 4. Keep the build and footage creator easy to identify.
 
+## Graphic selection and reading time
+
+Add a graphic when it explains a mechanic, clarifies a comparison or points out evidence viewers could miss. Skip captions and icons that repeat a readable item or label. Keep one primary focal point at a time. Leave uninterrupted gameplay between dense explanations. Use the approved channel opening from the graphics kit.
+
+Show the unmarked image first. Let viewers locate the subject, then introduce the highlight on its spoken cue. Keep surrounding rows visible during a zoom. Check the return to the baseline image.
+
+For text cards use the [transition reading time](#transitions). Measure from fully readable text to the start of its exit. Allow extra time for numbers and comparisons. Shorten copy or move the cue when speech leaves too little room. Check the settled hold at normal playback and phone size. Use the [review worker](../Tools/Editor/Review.md) for timing and density warnings.
+
 ## Layers and revisions
 
 Keep original gameplay, presenter and each graphic on independent tracks. Save source ranges, crop settings, timing and editable overlays through approval. Rebuild from clean plates if a review copy has baked-in graphics. Never patch over old lettering. Check every frame around replacements, including the exit and next cut.
@@ -63,7 +71,7 @@ Cut on minor changes of thought or dip briefly toward black. For a major topic c
 
 Time the **fully readable hold** in seconds as `max(1.5, 0.5 + 0.46 × word count)`. Exclude entrance and exit. Add 0.3–0.5 seconds for unfamiliar technical terms. Shorten long titles first. “WHICH SETUP / FITS YOUR GEAR?” gets 2.8 seconds steady, about 3.6 seconds including motion.
 
-Where a reference is supplied, scrub consecutive reference frames to match weight, size, color, spacing, alignment, movement and pacing. Ease titles and cards in and out briefly. Reveal emphasis lines on their spoken cues, hold only long enough to read and clear them when the point lands. When the reference uses a tint or blur, apply it to gameplay beneath the presenter. Hard cuts are fine during combat.
+Where a reference is supplied, scrub consecutive reference frames to match weight, size, color, spacing, alignment, movement and pacing. Ease titles and cards in and out briefly. Reveal emphasis lines on their spoken cues, allow the settled reading time above and clear them when the point lands. When the reference uses a tint or blur, apply it to gameplay beneath the presenter. Hard cuts are fine during combat.
 
 ## Gameplay selection
 
@@ -89,9 +97,7 @@ Use the [D4](D4/Editing.md) or [PoE2](PoE2/Editing.md) guide for current tooltip
 
 ## Dialogue and pacing
 
-Cut abandoned takes, clear restarts, accidental repeats and long dead air. Preserve natural breaths, conversational pauses, emphasis and humor. Avoid stitching together tiny fragments to remove every filler word. Listen across each cut at normal speed with your eyes off the screen.
-
-If a dialogue cut sounds rushed or clips a syllable, restore the continuous take or move the cut to a natural pause. Replay the full sentence at normal speed without watching the picture. Keep the small stumble if the cleaner wording makes the delivery sound unnatural.
+Cut abandoned takes, clear restarts, accidental repeats and long dead air. Preserve natural breaths, conversational pauses, emphasis and humor. Avoid stitching together tiny fragments to remove every filler word. Listen to the full sentence across each cut at normal speed without watching the picture. If it sounds rushed or clips a syllable, restore the continuous take or move the cut to a natural pause and replay it. Keep a small stumble when the alternative sounds unnatural.
 
 ## Music and sponsors
 

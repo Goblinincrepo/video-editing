@@ -1,8 +1,9 @@
 # Goblin Inc · Video editing
 
-For scripted videos, use [one narration take with screen references per section](General/Narration.md).
+Start with [AGENTS.md](AGENTS.md) for task selection and rule priority. Keep shared guidance presenter-neutral. Put each reusable rule at the broadest applicable level and link to it elsewhere. Update the task list when a format gains overrides.
 
-Keep shared guidance presenter-neutral and reusable. Read the current project brief and only the relevant instruction hierarchy.
+- [Production guides](General/README.md) · [Examples](Examples/README.md) · [Archived first guide](General/Archive/Editing-Guide-v1.md)
+- [Tools](Tools/README.md) · [Windows downloader](Tools/Downloader/README.md) · [Clip lists](Tools/Downloader/Generation.md)
 
 ## Make a thumbnail
 
@@ -10,7 +11,7 @@ Start with [Thumbnails](General/Thumbnails/README.md). Supply a game screenshot,
 
 ## Start a fresh guide from Goblin Studio
 
-On the PC with the recordings, open the project and save it. Use Create Export for the current script, notes and imported screenshots. Leave the batches on disk. In a local Codex chat, give the exact project title, this repository and the requested deliverable. No upload or previous edit is required.
+On the PC with the recordings, open the project and save it. Choose Create video and prepare the requested export for the current script, notes and imported screenshots. Leave the batches on disk. In a local Codex chat, give the exact project title, this repository and the requested deliverable. No upload or previous edit is required.
 
 Start with [local source discovery](General/Narration.md#local-recordings-in-goblin-studio). Use the [Diablo 4 build guide](General/D4/Build-Guides/README.md) for that format and the [current chapter intros](General/Chapter-Intros/README.md) for major topic changes. Derive timing and shot choices from the new material. Keep an approved edit locked only when the user requests a revision of that edit.
 
@@ -20,19 +21,20 @@ Read [Editing](General/Editing.md), [Visual planning](General/Visual-Planning.md
 
 Map the spoken comparisons before building graphics. Decide viewer chapters independently of source files and full transitions. Check the opening, first version switch and ending against the cut. A file passing technical validation still needs editorial review.
 
-## Choose the task
+Save only explicitly requested, approved project documents cleared for publication under `Examples/<Game>/<Project-Title>/`.
 
-1. Start with [General](General/README.md): [scripting](General/Scripting.md), [script template](General/Script-Template.md), [editing](General/Editing.md) and [edit sheet](General/Edit-Sheet.md), as needed.
-2. Choose the game and format: [Diablo 4](General/D4/README.md) or [Path of Exile 2](General/PoE2/README.md). For example, a D4 class ranking adds the [tier list guide](General/D4/Tier-List/README.md), its script template and editing rules.
-3. For asset acquisition, use [Tools](Tools/README.md), including the [Windows downloader](Tools/Downloader/README.md) and [clip list instructions](Tools/Downloader/Generation.md).
-4. Apply [export and delivery](General/Export.md) at timeline setup and again after picture lock. Recheck chapters after timing changes. Save approved project documents under `Examples/<Game>/<Project-Title>/` only when requested. Keep media outside Git.
+## Keep editors' computers available
 
-## Which instruction wins?
+- Handle editing independently. Respect GPU opt-outs. Use hardware acceleration on a permitted machine when the job authorizes it and a representative test shows a benefit. Follow the [rendering guidance](General/Export.md#rendering-and-reviews). Respect opt-outs and other workloads. Do not assume permission to use a coworker’s machine.
+- Use the connected service first. If UI work is necessary, verify the intended browser profile and destination before acting. Release control as soon as the UI step is done. Continue rendering and monitoring without controlling the desktop whenever possible.
+- Prefer an available, approved remote workspace for sustained processing. Check access to the originals, storage and runtime before scheduling a render. Get approval before sending private footage to a new provider or incurring new charges.
+- Keep routine local tasks light. If remote processing is unavailable, continue with scripts, cue sheets and existing analysis. Flag heavy pending work instead of automatically saturating a coworker's CPU.
+- Preserve original footage and precise source offsets. Use proxies only for review.
+- Use the [project CLI](Tools/Editor/README.md) on an approved CPU worker.
 
-Latest approved brief and feedback → video format within the game → game-specific guidance → general defaults. Keep each recurring rule at the broadest applicable level and link to it elsewhere. Never carry old patch values, sponsor cues or timestamps into a new project without evidence.
+## Preserve working versions
 
-## Optional references
-
-[Examples](Examples/README.md) · [Sources and editorial decisions](General/Sources.md) · [Archived first guide](General/Archive/Editing-Guide-v1.md)
-
-Skip examples and archives by default. Open only relevant passages when requested or needed. Format folders without established specialized rules inherit their parent instructions.
+- Keep main as the production branch. Before each batch of changes, record the current main commit and create a fresh backup/YYYY-MM-DD-shortSHA branch at that commit if one does not already exist. Leave backup branches untouched.
+- Work on a separate branch. Document what changed, what was checked and any limitations before merging. Record the commit used for each project in its handoff.
+- For recovery, create a new branch from the chosen backup or recorded commit. Compare it with main and restore the affected files through a reviewed change. Preserve later unrelated work and avoid force pushes.
+- A backup branch shares the repository's storage. Keep an independent copy of release snapshots in team-controlled storage. Keep private footage, fonts, textures and project assets outside this public repository and record their locations in the private handoff.
