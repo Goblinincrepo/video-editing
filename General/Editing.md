@@ -1,6 +1,6 @@
 # Goblin Inc · ARPG video editing guide
 
-Follow [Narration and visual reference](Narration.md) for scripted edits. Only the microphone enters the mix from a reference recording. Use separate gameplay and prepared graphics.
+Follow [Narration and visual reference](Narration.md) for scripted edits. Use only the reviewed mic audio from a section recording. Keep its synchronized picture when the presenter demonstrates something useful. Use separate combat and prepared graphics for illustration. For Diablo 4 build guides, apply the [shot selection and pacing rules](D4/Build-Guides/README.md).
 
 Apply these defaults to Goblin Inc videos. Use build labels, facecam, tooltips and sponsor cues only where relevant. The latest project brief and the recorded delivery take priority.
 
