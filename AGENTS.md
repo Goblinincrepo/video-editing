@@ -10,7 +10,7 @@ Start with the approved brief and [repository index](README.md). Read only the g
 - Use the connected service first. If UI work is necessary, verify the intended browser profile and destination before acting. Release control as soon as the UI step is done. Continue rendering and monitoring without controlling the desktop whenever possible.
 - Prefer an available, approved remote workspace for sustained processing. Check access to the originals, storage and runtime before scheduling a render. Get approval before sending private footage to a new provider or incurring new charges.
 - Keep routine local tasks light. If remote processing is unavailable, continue with scripts, cue sheets and existing analysis. Flag heavy pending work instead of automatically saturating a coworker's CPU.
-- Preserve original footage and precise source offsets. Use proxies only for review. Reuse transcripts and shot selections when their sources match. Recheck affected cues, credits, sync and chapters after timing changes.
+- Preserve original footage and precise source offsets. Use proxies only for review. Follow the [review and final resolution rules](General/Export.md#review-and-final-resolution) for every preview, revision and final export. Reuse transcripts and shot selections when their sources match. Recheck affected cues, credits, sync and chapters after timing changes.
 
 ## Preserve working versions
 
