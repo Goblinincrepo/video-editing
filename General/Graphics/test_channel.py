@@ -357,6 +357,74 @@ class AutomaticEmphasis(unittest.TestCase):
         self.say("Never sell this!")
         self.assertEqual(self.build().events[0]["lines"], ["NEVER SELL THIS"])
 
+    def test_bounded_phrase_and_word_onsets(self):
+        self.say("You can equip up to three unique charms.")
+        for height in (720, 1080):
+            film = self.build(height)
+            event, = film.events
+            self.assertEqual(event["lines"], ["UP TO THREE", "UNIQUE CHARMS"])
+            self.assertEqual(event["cues"], [192, 264])
+            self.assertIsNone(film.frame(191).getbbox())
+            self.assertIsNotNone(film.frame(280).getbbox())
+        self.doc["speech"]["visible"] = [dict(text="Equip up to three unique charms", **{"in":200,"out":310})]
+        self.assertFalse(self.build().events)
+
+    def test_identify_new_subjects_without_tags(self):
+        self.say("The key takeaway is keep the lid closed.")
+        self.say("This doubles your battery life.", 12)
+        self.say("I recommend the wider lens.", 21)
+        self.say("Don't release the brake too soon.", 30)
+        self.say("It's not distance, it's time.", 39)
+        film = self.build()
+        self.assertEqual([d["role"] for d in film.decisions if d["decision"] == "show"],
+                         ["takeaway","result","decision","warning","contrast"])
+        self.assertEqual([" ".join(e["lines"]) for e in film.events],
+                         ["KEEP THE LID CLOSED", "THIS DOUBLES YOUR BATTERY LIFE",
+                          "I RECOMMEND THE WIDER LENS", "DON'T RELEASE THE BRAKE TOO SOON",
+                          "IT'S NOT DISTANCE IT'S TIME"])
+
+    def test_qualifiers_and_competing_claims(self):
+        self.say("Allow roughly 3.5 hours.")
+        self.say("But we can only craft one.", 12)
+        self.say("But you need both.", 14.5)
+        self.say("Leave at least 20% headroom.", 25)
+        self.assertEqual([" ".join(e["lines"]) for e in self.build().events],
+                         ["ROUGHLY 3.5 HOURS", "WE CAN ONLY CRAFT ONE", "AT LEAST 20% HEADROOM"])
+
+    def test_context_and_incidental_numbers(self):
+        self.say("I picked up 3 rings.")
+        self.say("Do we need more than two people?", 9)
+        self.say("You should wait unless the light changes.", 16)
+        self.say("It does not last up to ten days.", 23)
+        self.say("It takes about 50% less time, sometimes.", 30)
+        self.say("Use the longer route if it rains.", 40)
+        film = self.build()
+        self.assertFalse(film.events)
+        self.assertTrue(any("unless" in d.get("sentence", "") for d in film.decisions))
+        self.assertTrue(any("NOT LAST" in d["lines"][0] for d in film.decisions))
+
+    def test_new_name_and_visible_directive(self):
+        self.say("We call this thermal throttling.")
+        self.say("Use the copper plate.", 11)
+        self.doc["speech"]["visible"] = [{"in":600,"out":950,"text":"Copper Plate"}]
+        film = self.build()
+        self.assertEqual([e["lines"] for e in film.events], [["THERMAL THROTTLING"]])
+        self.assertEqual(film.decisions[1]["decision"], "prefer existing evidence")
+        self.doc["speech"]["visible"].append({"in":100,"out":500,"busy":True})
+        self.assertFalse(self.build().events)
+
+    def test_recurring_subjects_are_review_only(self):
+        self.say("Check the heat exchanger.")
+        self.say("The heat exchanger feels warm.", 12)
+        self.say("This heat exchanger looks old.", 24)
+        self.say("Small towns, small towns.", 36)
+        film = self.build()
+        self.assertFalse(film.events)
+        row, = [d for d in film.decisions if d["role"] == "topic"]
+        self.assertEqual(row["lines"], ["HEAT EXCHANGER"])
+        self.assertEqual(row["features"]["sentences"], 3)
+        self.assertIn("review", row["decision"])
+
     def test_relative_mic_stress(self):
         import wave
         import numpy as np

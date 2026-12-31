@@ -4,6 +4,7 @@ import math
 import re
 import wave
 from collections import Counter
+from itertools import combinations
 
 import numpy as np
 
@@ -104,7 +105,7 @@ def terms(ws):
     return parts
 
 
-def proposal(ws, recurrence):
+def delivery(ws, recurrence):
     plain = [norm(w["word"]) for w in ws]
     full = " ".join(plain)
     # Structural signals concern the *relationship* between phrases.
@@ -151,6 +152,172 @@ def proposal(ws, recurrence):
     return None
 
 
+# English discourse cues select spans of the recording. No topic vocabulary is needed.
+NUMBER = (r"(?:[+−-]?\d+(?:[.,]\d+)*%?|zero|one|two|three|four|five|six|seven|"
+          r"eight|nine|ten|eleven|twelve|twenty|half|double|triple)")
+LIMIT = re.compile(r"\b(?:up to|at least|at most|no (?:more|less) than|"
+                   r"(?:a )?(?:minimum|maximum) of|under|over|exactly|about|roughly|"
+                   r"around|nearly|almost|approximately|more than|less than) " + NUMBER + r"(?!\w)")
+INTRO = re.compile(r"^(?:(?:the (?:main |key |biggest |most important )?(?:takeaway|point|risk|problem|"
+                   r"difference|mistake|advantage|trick|reason)|the most important thing|what (?:really )?matters) "
+                   r"is(?: that)?|remember(?: that)?|keep in mind(?: that)?)[: ,]+")
+DEFINITION = re.compile(r"^(?:(?:we|i) call (?:this|that|it)|(?:this is|that's|it's) "
+                        r"(?:known as|called)|the term (?:for this )?is) ")
+CONTEXT = re.compile(r"\b(?:if|unless|until|except|when|depending|provided|assuming|"
+                     r"might|may|maybe|probably|possibly|sometimes|usually|instead|whereas|"
+                     r"however|though|although|but|or|otherwise|without|before|after)\b")
+FILLER = frozenset("""a an the is are was were do did does it its to of for from as by in
+    on at and or but with then that this these those you your i my me we our they their
+    he she them have has had can will would should could might going get got just actually
+    how where what which why when so now more really very like want need also there here
+    only if than be been being not all one two three about thing things let know little
+    bit much already good bad very quite still make some other even right look see""".split())
+
+
+def topics(ws):
+    """Index exact repeated phrases once per sentence, excluding conversational glue."""
+    tokens = [norm(w["word"]) for w in ws]
+    for i, token in enumerate(tokens):
+        if not token.isalpha() or token in FILLER:
+            continue
+        for j in range(i+1, min(i+4, len(ws))):
+            if ws[j-1]["word"].endswith((",", ";", ":")) or not tokens[j].isalpha():
+                break
+            if tokens[j] in FILLER:
+                if tokens[j] in ("of", "the", "for"):
+                    continue
+                break
+            yield " ".join(tokens[i:j+1]), ws[i:j+1]
+
+
+def recurring(groups, fps):
+    """Frequency is a review signal. Prefer specific phrases over equally frequent subsets."""
+    counts = Counter()
+    first = {}
+    for ws in groups:
+        found = dict(topics(ws))
+        counts.update(found.keys())
+        for name, span in found.items():
+            first.setdefault(name, span)
+    reported = set()
+    for name in sorted(counts, key=lambda t: (-counts[t], -len(t.split()))):
+        if counts[name] < 2:
+            break
+        span = first[name]
+        if any(t in reported for t,_ in topics(span)):
+            continue
+        reported.update(t for t,_ in topics(span))
+        yield dict(frame=math.ceil(span[0]["start"]*fps-1e-7), lines=[name.upper()],
+                   role="topic", features={"sentences":counts[name]}, score=3,
+                   decision="review recurring phrase")
+
+
+def wrap(span):
+    """Balance short lines without truncating copy or orphaning a modifier."""
+    def cost(parts):
+        widths = [len(" ".join(w["word"] for w in p).rstrip(".,!?")) for p in parts]
+        orphan = sum(norm(p[-1]["word"]) in FILLER-{"one","two","three"} or
+                     norm(p[-1]["word"]) in {"never", "avoid", "least", "most", "roughly"}
+                     for p in parts[:-1])
+        return max(widths) + 12*orphan + 9*(len(parts)-1)
+
+    if len(span) > 9 or len(" ".join(w["word"] for w in span).rstrip(".,!?")) <= 22:
+        return [span]
+    options = [[span]]
+    for count in (1, 2):
+        for cuts in combinations(range(2, len(span)-1), count):
+            parts = [span[a:b] for a,b in zip((0,)+cuts, cuts+(len(span),))]
+            if all(len(p) >= 2 for p in parts):
+                options.append(parts)
+    return min(options, key=cost)
+
+
+def phrase(ws):
+    """Take a complete claim or bounded quantity. Uncertain scope stays in review."""
+    words = [w["word"].lower().replace("’", "'").rstrip(".,;:!?") for w in ws]
+    i = 0
+    while i < len(ws)-1 and words[i] in ("well", "so", "now", "and", "but"):
+        i += 1
+    full = " ".join(words[i:])
+    intro = INTRO.match(full)
+    definition = DEFINITION.match(full)
+    limit = LIMIT.search(full)
+    start = i
+    role = None
+    if intro:
+        start += len(intro.group().split())
+        role = "takeaway"
+    elif definition:
+        start += len(definition.group().split())
+        role = "definition"
+    elif re.match(r"^(?:never|avoid|stop|don't|do not|make sure|you (?:must|should) never) ", full):
+        role = "warning"
+    elif re.match(r"^(?:(?:i|we) (?:strongly )?recommend|you (?:should|must|need to|have to)|"
+                  r"(?:choose|pick|prioritize|use|skip|always)) ", full):
+        role = "decision"
+    elif re.match(r"^(?:it's|it is|that's|that is|this is) not .+,? (?:it's|it is|but|this is|that's) ", full):
+        role = "contrast"
+    elif re.search(r"\b(?:can only|only (?:get|have|need)|requires?|needs?|must have|has to) ", full):
+        role = "requirement"
+    elif re.search(r"\b(?:doubles|triples|halves|cuts? .+ in half|lets you|"
+                   r"allows you to|(?:that|this|which) means|as a result)\b", full):
+        role = "result"
+    elif limit:
+        start += len(full[:limit.start()].split())
+        role = "limit"
+    if not role or start >= len(ws):
+        return None
+    span = ws[start:]
+    if role == "limit":
+        for j, w in enumerate(span):
+            if w["word"].endswith((",", ";")):
+                span = span[:j+1]
+                break
+    # Keep surrounding restrictions visible to the reviewer instead of rewriting the claim.
+    uncertain = (CONTEXT.search(full) or len(span) > 8 or len(span) < 2 or
+                 words[-1] in {"it", "both", "them", "that", "these", "those"} or
+                 words[-1] in {"a","an","the","to","and","of","for","is","than","as","by","with"} or
+                 any(w["word"].endswith((",", ";")) for w in span[:-1]))
+    if role == "definition" and len(span) > 4:
+        uncertain = True
+    if role == "contrast":
+        uncertain = len(span) > 8 or CONTEXT.search(full.replace(" but ", " "))
+    if role == "limit":
+        prefix = full[:limit.start()]
+        if re.search(r"\b(?:not|never|no|only|just|almost|roughly|about|nearly|around|"
+                     r"approximately|between|minus|below|above|exceeds?)\b|n't\b", prefix):
+            return role, [ws], {"check context": 3}
+        uncertain = (uncertain or start+len(span) < len(ws) or
+                     len(span) <= len(limit.group().split()) or LIMIT.search(full, limit.end())
+                     or re.search(r"\b(?:is|are|was|were|and|to get|because)\b", full[limit.end():]))
+    if uncertain:
+        return role, [span if role == "limit" else ws], {"check context": 3}
+    score = {"explicit "+role: 4, "compact phrase": 1}
+    if any(w.get("stress") for w in span):
+        score["spoken stress"] = 1
+    return role, wrap(span), score
+
+
+def proposal(ws, recurrence):
+    if "?" in ws[-1]["word"]:
+        return None
+    group = delivery(ws, recurrence)
+    if group and group[0] == "structure" and sum(group[2].values()) >= 5:
+        return group
+    return phrase(ws) or group
+
+
+def duplicates(role, lines, text):
+    """Compare whole phrases across line wraps and bare labels following a simple directive."""
+    visible = " "+norm(text)+" "
+    if role == "structure":
+        return any(" "+norm(line)+" " in visible for line in lines)
+    label = norm(" ".join(lines))
+    if role == "decision":
+        label = re.sub(r"^(?:use|pick|choose) (?:the )?", "", label)
+    return " "+label+" " in visible
+
+
 def plan(doc, root):
     """Return additional overlay events and a private audit trail, without mutating input."""
     speech = doc.get("speech")
@@ -185,6 +352,8 @@ def plan(doc, root):
         hold = max(1.5, .5+.46*sum(map(len, parts)))
         b = max(end+round(.45*fps), cues[-1]+math.ceil((hold+.34)*fps))
         row = dict(frame=a, lines=lines, role=role, features=features, score=sum(features.values()))
+        if role != "structure":
+            row["sentence"] = " ".join(w["word"] for w in ws)
         audit.append(row)
         if row["score"] < 5:
             row["decision"] = "review" if row["score"] >= 3 else "skip"
@@ -196,8 +365,8 @@ def plan(doc, root):
             row["decision"] = "skip occupied or short window"
             continue
         if any(v["in"] < b and v["out"] > a and
-               (v.get("busy") or any(" "+norm(t)+" " in " "+norm(v.get("text",""))+" "
-                                     for t in lines)) for v in speech.get("visible", [])):
+               (v.get("busy") or duplicates(role, lines, v.get("text","")))
+               for v in speech.get("visible", [])):
             row["decision"] = "prefer existing evidence"
             continue
         event = {"kind":"emphasis", "in":a, "out":b, "lines":lines, "cues":cues}
@@ -211,4 +380,5 @@ def plan(doc, root):
         else:
             row["decision"] = "show"
             chosen.append(e)
+    audit.extend(recurring(groups, fps))
     return sorted(chosen,key=lambda e:e["in"]), audit
