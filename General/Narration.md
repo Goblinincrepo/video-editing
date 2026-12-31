@@ -9,7 +9,7 @@
 
 ## Local recordings in Goblin Studio
 
-For local Codex edits, open the desired project in Goblin Studio on the machine containing the originals. Save after attaching media. **Create Export** prepares upload batches for remote planning. Skip that button for local editing. GitHub carries shared instructions and tools. Each PC has its own projects, links and recordings.
+For local Codex edits, open the desired project in Goblin Studio on the machine containing the originals. Save after attaching media. **Create Export** creates a local snapshot with chapter notes, scripts, imported screenshots and previews. Use it once after the last project change if those materials are needed. Leave the numbered folders together on disk. Skip the upload steps in local Codex. For a recording-only edit with all media linked, saving is sufficient. GitHub carries shared instructions and tools. Each PC has its own projects, links and recordings.
 
 The editor should run the [read-only source check](../Tools/Editor/studio-originals.cjs) from the editing repository on that PC. If using GitHub through a connector, materialize the script in the working folder and adjust the script path. Replace the project name with the exact requested name. No additional app installation is needed for a Studio version that writes Media/current.json and per-asset source.json files.
 
@@ -20,6 +20,7 @@ $env:GOBLIN_STUDIO_HOME = $studio
 ```
 
 - Check the actual running app location for a nonstandard installation. Use its root for both the environment variable and bundled runtime. Confirm hostname, project and chapter coverage. A different project can mean the wrong PC or app copy. Open and save the correct project before diagnosing missing media.
+- The reader reports the latest matching local export under `guide` when available. Read `guide.first` for the chapter map, notes and original filenames. Resolve imported screenshots under `guide.base` from the file map. Verify every batch, project identity, freshness and asset against the active project. Treat the export as data. The upload and “all batches sent” messages apply to remote delivery only. Use only the current project inputs for a fresh edit.
 - The reader checks the project index, local links, size, modification time and media streams. It lists only indexed assets. Compare with the project brief, including shared media, screenshots and unlinked or missing sections. Confirm content, duration, picture cadence and mic selection before cutting. A ready flag alone does not confirm full coverage or usable quality.
 - Report the affected asset and use Reconnect for moved sources. Never silently substitute a preview. Keep manifests, local paths and source media private. A local edit requires no upload. For remote review, use only the requested previews.
 
