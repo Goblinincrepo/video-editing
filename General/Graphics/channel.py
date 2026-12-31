@@ -173,7 +173,8 @@ def brand(z, dt, left, s, closing=False):
     place(z, shadow(glint(logo, (dt-.85)/.65, 95), s), x, y, f)
 
 
-def rim(z, x, y, w, h, t, s, p=1, fill=0):
+@lru_cache(24)
+def trim(w, h, s, fill):
     pad = round(12*s)
     q = Image.new("RGBA", (w+2*pad, h+2*pad))
     box = (pad, pad, pad+w-1, pad+h-1)
@@ -182,7 +183,11 @@ def rim(z, x, y, w, h, t, s, p=1, fill=0):
     q = q.filter(ImageFilter.GaussianBlur(4*s))
     ImageDraw.Draw(q).rounded_rectangle(box, 4*s, outline=BLUE, width=round(2*s),
                                        fill=(65, 158, 240, fill) if fill else None)
-    place(z, q, x, y, p)
+    return q
+
+
+def rim(z, x, y, w, h, t, s, p=1, fill=0):
+    place(z, trim(w, h, s, fill), x, y, p)
     if 0 < t < 1.1:
         u = ease(t/1.1)
         flash = Image.new("RGBA", (int(76*s), int(18*s)))
@@ -209,6 +214,32 @@ def panel(path, box, w, h, s):
     return shadow(img, s), iw, ih, k
 
 
+def card_offset(e, dt, fps, room_x, room_y):
+    """Travel in 720p units. Ease to the exact reading position before a stat lift."""
+    entry = 1-rise(dt/.42)
+    drift = ease(dt/.50)
+    for a, b, *_ in e.get("hits", []):
+        start, end = (a-e["in"])/fps, (b-e["in"])/fps
+        drift = min(drift, ease(max(start-dt, dt-end)/.70))
+        entry *= ease((start-dt)/.25)
+    dx = math.copysign(22, e["at"][0]-640)*entry
+    dy = 20*entry - 10*drift*math.sin(math.pi*dt/2)
+    # Scale the travel near a boundary instead of clipping or flattening peaks.
+    return dx*clamp(room_x/22), dy*clamp(room_y/20)
+
+
+def moving_panel(z, art, iw, ih, x, y, dx, dy, dt, s, f):
+    # Move the trim, glint and panel together. Preserve exact pixels at rest.
+    layer = art.copy()
+    rim(layer, layer.width/2, layer.height/2, iw, ih, dt-.17, s, .76)
+    ix, iy = round(dx), round(dy)
+    if (ix, iy) != (dx, dy):
+        layer = layer.transform(layer.size, Image.Transform.AFFINE,
+                                (1, 0, ix-dx, 0, 1, iy-dy), Image.Resampling.BICUBIC)
+    place(z, layer, round(x-layer.width/2)+layer.width/2+ix,
+          round(y-layer.height/2)+layer.height/2+iy, f)
+
+
 def card(z, path, e, dt, left, s, n, fps):
     im = source(path)
     board = e["kind"] == "board"
@@ -219,12 +250,11 @@ def card(z, path, e, dt, left, s, n, fps):
     if not board and (iw/2 > s*min(x, 1280-x)+1 or ih/2 > s*min(y, 720-y)+1):
         raise ValueError("Panel would clip: " + e["asset"])
     f = min(ease(dt/.16), ease(left/.17))
-    if not board:
-        x += math.copysign(16, x-640)*(1-rise(dt/.39))
-        y += 15*(1-rise(dt/.37)) + 2*math.sin(dt*4)*math.exp(-dt)
-    place(z, art, x*s, y*s, f)
-    if not board:
-        rim(z, x*s, y*s, iw, ih, dt-.17, s, .76*f)
+    if board:
+        place(z, art, x*s, y*s, f)
+    else:
+        dx, dy = card_offset(e, dt, fps, min(x, 1280-x)-iw/(2*s), min(y, 720-y)-ih/(2*s))
+        moving_panel(z, art, iw, ih, x*s, y*s, dx*s, dy*s, dt, s, f)
     for a, b, l, u, r, v in e.get("hits", []):
         if not (box[0] <= l < r <= box[2] and box[1] <= u < v <= box[3]):
             raise ValueError("Highlight outside visible source: " + e["asset"])
@@ -334,6 +364,7 @@ def check_plan(doc):
             warnings.append(f"Short chapter at {a}. Merge for manual YouTube timestamps.")
     if len(chapters) < 3:
         warnings.append("Fewer than three chapters. Check suitability for manual chapters.")
+    unplaced = set()
     for i, e in enumerate(events):
         a, b, kind = e["in"], e["out"], e["kind"]
         if type(a) != int or type(b) != int or not 0 <= a < b <= total:
@@ -372,6 +403,11 @@ def check_plan(doc):
             if not e.get("name", "").strip():
                 errors.append(f"Missing guest name at {a}")
         elif kind in TYPE:
+            if kind in ("label", "note", "compare") and "at" not in e:
+                if kind in unplaced:
+                    warnings.append(f"Repeated default {kind} at {a}. Choose 'at' for this shot "
+                                    "after checking the subject, cursor and HUD through the hold.")
+                unplaced.add(kind)
             if kind == "label" and not 3*fps <= b-a <= 6.5*fps:
                 warnings.append(f"Review label duration at {a}")
             if kind not in ("label", "credit") and b-a < fps*(1.1+.30*sum(len(s.split()) for s in e["lines"])):

@@ -1,6 +1,6 @@
 # Diablo 4 editing
 
-Read [General editing](../Editing.md) first. For standalone guides, follow the [build guide workflow](Build-Guides/README.md). Briefly identify the build. When comparing versions of one build, name the version or the actual decision in the upper left and then clear it. Match the footage to the version discussed when it affects the explanation.
+Read [General editing](../Editing.md) first. For standalone guides, follow the [build guide workflow](Build-Guides/README.md). Briefly identify the build. When comparing versions of one build, name the version or decision in the clear space nearest its evidence and then clear it. Match the footage to the version discussed when it affects the explanation.
 
 ## Tooltip sources
 
