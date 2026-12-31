@@ -4,6 +4,10 @@ For scripted videos, use [one narration take with screen references per section]
 
 Keep shared guidance presenter-neutral and reusable. Read the current project brief and only the relevant instruction hierarchy.
 
+## Make a thumbnail
+
+Start with [Thumbnails](General/Thumbnails/README.md). Supply a game screenshot, the exact headline and a pose or layout if you have one. Keep the same character through revisions. [Red Poster](General/Thumbnails/Red-Poster.md) is the approved number-led design.
+
 ## Start a fresh guide from Goblin Studio
 
 On the PC with the recordings, open the project and save it. Use Create Export for the current script, notes and imported screenshots. Leave the batches on disk. In a local Codex chat, give the exact project title, this repository and the requested deliverable. No upload or previous edit is required.
