@@ -1,5 +1,34 @@
 # Diablo 4 build guides
 
-Inherit the [game guide](../README.md), [general scripting guidance](../../Scripting.md#other-formats), [general script template](../../Script-Template.md) and [general editing](../../Editing.md).
+Read [narration](../../Narration.md), [general editing](../../Editing.md), [D4 editing](../Editing.md) and [delivery](../../Export.md). For writing, use the [script template](../../Script-Template.md). The current brief and recorded explanation determine the structure. Use these defaults for a fresh guide.
 
-No additional game-and-format-specific requirements have been established yet. Use the current project brief and inherited rules; add reusable conventions here after they have been established in production.
+## Start from the supplied material
+
+1. Confirm the local PC, project name, chapter list and original media before editing. Follow [local media setup](../../Narration.md#local-recordings-in-goblin-studio). Inventory each supplied screenshot and the point it can prove. Use relevant screenshots, especially differences between versions. Skip obsolete, duplicate or unrelated material.
+2. Listen to the take and inspect the screen together. Remove directions, false starts and duplicate takes. Preserve the explanation and natural pauses. Recompute timing after those cuts.
+3. For each point, note the spoken cue, what viewers should understand, which source proves it, what to emphasize and when to clear it. Derive the cut from this recording. For a fresh build, keep prior videos, project scripts, old shot lists and exact timestamps out of the decision process unless explicitly requested.
+4. Use the same decision order on each pass. Favor the exact demonstration when it teaches the point, paired evidence when comparing, and clean combat when the speech needs no specific visual. If a static screenshot adds information that the moving view hides, use it at that cue. Keep useful material on screen until the viewer can finish reading it.
+
+## Choose the visual by what the speaker is doing
+
+| Spoken intent | Picture and timing |
+| --- | --- |
+| Open the guide | Start in motion with the short [channel reveal](../../Editing.md#goblin-inc-guide-style). Only the mark and channel name appear during the reveal. Let combat breathe before the first proof. |
+| Establish a result | Fit the leaderboard with its heading, category, ranks, names, times and surrounding rows intact. Let it register cleanly first. Sweep a soft highlight across the relevant rows on the claim. Highlight both together for a collective reference. Stagger only for individually timed names. Preserve unfamiliar names exactly. |
+| Introduce alternatives | Show supplied differences early as the speaker frames the choice. Compare like slots side by side, keeping the same version on each side. Use a short upper-left label such as “<name> VERSION” when each variant begins. A variant of one build does not need a repeated class prefix. |
+| Explain a pairing | Introduce the first item on its cue. Keep it steady while adding the second. Leave a center gap for a short conclusion about the interaction, trade-off, requirement or breakpoint. Omit the text if the cards already explain it. Omit duplicate icons and item names. |
+| Compare rolls or mechanics | Name the actual choice in everyday terms, such as “Extra charges vs. cooldown on hit”. A generic item category rarely tells viewers what to compare. Emphasize the relevant native lines when the explanation reaches them. |
+| Walk through equipped gear | Show the recorded inventory, scrolling and pointer at full frame. Preserve the moment the tooltip opens. Briefly reinforce a hard-to-see stat or a reason to prefer it. Avoid recreating a second inventory over the first. |
+| Teach how to play | Keep the action, input, HUD change and result in sequence. Highlight a resource, cooldown or skill in place when the viewer needs to watch it. Let the result land before changing shots. A failed attempt and a successful one can teach the contrast. Never stack gameplay on gameplay. |
+| Explain skills, Paragon or mercenaries | Preserve the actual tree, node path, hover and tooltip. Put a short cause and effect, prerequisite, trade-off or summary in the open left area when it connects ideas the hover cannot show together. Follow the cursor through the whole hold. Move or drop the note if it obscures the evidence. A relevant full-frame combat cutaway can illustrate the result between explanations. Return before the next hover. |
+
+## Attention and pacing
+
+- Give viewers one focal point. Use the [channel typography, motion and emphasis](../../Editing.md#goblin-inc-guide-style). Keep a quiet moving edge or reflection on a floating card. Let the card settle before highlighting. Enlarge just the native line by about 20% when needed, leaving the context readable. Avoid stacking emphasis, a title and a new item on the same beat.
+- In a single-build guide, a corner label helps viewers orient after a change. Hold for one comfortable read, usually about 4–6 seconds, then fade. Clear it sooner if it competes with the next comparison and reintroduce it only when orientation changes. Keep genuine multi-build rankings distinct.
+- Use a [standard chapter intro](../../Chapter-Intros/README.md) only for a substantial change of topic. Use the preset's type, motion, sound and incoming cut. Choose by composition. The Relay suits a major question, Cold Cut suits a quick change during continuous speech, and Split Screen suits strong action on the right. Keep the channel opening separate. Use simple cuts within a topic.
+- Let a slow-to-medium reader finish every graphic. Count only settled frames toward the [reading hold](../../Editing.md#transitions). Allow extra time for unfamiliar terms and comparing two values. If speech moves on, simplify or omit copy before adding more animation. Leave clean stretches of gameplay.
+
+## Check the edit
+
+Spot-check the opening, the busiest comparison, a full demonstration and a tree explanation at phone size and full resolution. Watch the entrance, clean hold, spoken emphasis and exit in real time. Can a viewer identify the difference and see the result without pausing? Check for hidden HUD edges, unintended zoom, repeated labels, early highlights and quiet parts filled with unnecessary graphics. Check the mic across every cut and chapter boundary. Reuse decisions made during this edit for its approved final render. Keep project-specific timing and assets out of the shared defaults.
